@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>처음 보는 말은 어떻게 읽을까</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css"><style>
+.talk p{margin:0 0 6px}.talk p.q{color:var(--head);font-weight:600;margin-top:28px}.talk p.q:first-child{margin-top:0}.talk p.cap{margin-top:24px}
+</style></head>
+<body><article>
+<nav class="top"><a href="index.html">LLM</a> 5 / 6</nav>
+<h1>처음 보는 말은<br>어떻게 읽을까</h1>
+<p class="date">2026년 12월 24일</p>
+<p>LLM은 글을 <a href="token.html">토큰이라는 조각</a>으로 쪼개서 읽는다. 그럼 학습한 뒤에 생긴 신조어나 아예 없는 말은 어떻게 될까. "토무락"이라는 말을 지어내서 물어봤다.</p>
+<h2>"신조어는 미리 쪼개 놓지 않았을 거 아니야?"</h2>
+<p>맞다. 신조어는 목록에 통째로는 없다. 그래도 미리 만들어 둔 건 목록뿐이고, 쪼개는 일은 글을 넣는 순간에 한다. 통째로 없으면 "토 / 무 / 락"처럼 있는 조각으로 나누면 된다. 그래서 못 읽는 말은 없다. 문제는 뜻을 아느냐다.</p>
+<div class="fig"><table class="t"><thead><tr><th class="d" aria-label="왼쪽은 상황, 위쪽은 구분"><i>구분</i><u>상황</u></th><th scope="col">쪼개기</th><th scope="col">뜻</th></tr></thead><tbody><tr><th scope="row">학습할 때 많이 봤다</th><td>된다</td><td>안다. 여러 조각이어도 이어서 배웠다</td></tr><tr><th scope="row">처음 보지만 문맥이 있다</th><td>된다</td><td>짐작한다</td></tr><tr><th scope="row">처음 보고 문맥도 없다</th><td>된다</td><td>모른다. 지어낼 수도 있다</td></tr></tbody></table></div>
+<p>"요즘 갓생 사느라 새벽 5시에 일어나"라고 하면 "갓생"을 몰라도 부지런히 산다는 뜻이겠거니 한다. 알려 준 뜻은 그 대화 안에서만 통한다. 숫자표가 바뀐 게 아니라서 <a href="long.html">새 대화</a>를 열면 다시 모른다.</p>
+<h2>"유추가 안 되는 문장 사이에 신조어를 끼워 넣으면?"</h2>
+<p>뜻을 못 잡는다. 그래도 멈추지 않는다. <a href="attention.html">참고 비율</a>은 합이 항상 100%라서, 도움이 안 되는 말들끼리라도 나눠 갖는다.</p>
+<div class="fig"><div class="ctl" style="justify-content:flex-start;margin:0 0 24px"><span class="seg" id="cs" role="group" aria-label="단서"><button type="button">단서 있음</button><button type="button">단서 없음</button></span></div><div id="ab"></div><p id="am" aria-live="polite" style="margin:24px 0 0"></p><p class="cap">검은 막대는 마지막 말이 앞말과 자기 자신을 참고하는 비율이다. 점수는 지어낸 예시고 비율은 그 점수로 계산했다.</p></div>
+<p>섞기는 섞는데, 섞어 봐야 뜻을 알려 주는 내용이 없다. 남는 단서는 조각의 모양과 놓인 자리뿐이다. 그 약한 단서로도 다음 말은 골라지니까 그럴듯한 거짓말이 나올 수 있다. 이게 환각이다.</p>
+<h2>제미나이에게 물어봤다</h2>
+<div class="fig talk"><p class="q">아 배고프네 토무락?</p><p>'토마토'가 들어간 요리를 줄여 부르신 건가요?</p><p>'도시락'의 오타거나, 근처에 있는 '토무락'이라는 식당을 찾으시는 건가요?</p><p class="q">무슨 소리야 토무락?</p><p>'토무락'이라는 단어는 표준어나 흔한 유행어가 아니라서 정확한 뜻을 파악하기 어렵습니다.</p><p class="cap">2026년 12월 24일에 물은 답에서 일부만 옮겼다.</p></div>
+<p>첫 번째는 "배고프네"가 단서가 됐다. 음식 쪽으로 좁힌 다음, 모양이 닮은 토마토와 도시락을 떠올렸다. 두 번째는 기댈 말이 없고 질문의 핵심이 "토무락"이라 모른다고 했다. 속을 들여다본 것은 아니고 답을 보고 한 풀이다.</p>
+<h2>"어텐션이 낮으면 모르는 단어 취급하나?"</h2>
+<p>아니었다. 비율은 아는 말이냐가 아니라 지금 얼마나 참고할까다. "어제 버스를"의 "어제"는 27%로 낮아도 아는 말이고, "토무락이 뭐야?"의 "토무락"은 몰라도 많이 쳐다볼 수 있다.</p>
+<p>모른다는 답은 다른 데서 나온다. 2025년 Anthropic 연구진이 Claude 안을 들여다보니, 답하지 않는 쪽이 기본으로 켜져 있었다. 잘 아는 이름이 나오면 "아는 것"이라는 <a href="training.html">특징</a>이 켜지면서 그걸 끈다. 모르는데 이 특징이 잘못 켜지면 지어낸 답이 나온다.</p>
+<h2>"특징은 대표성이고 어텐션은 관계성이지?"</h2>
+<p>맞다. 다만 대표 하나를 뽑는 게 아니라 여러 성질이 함께 켜진다. "사과"는 과일도 켜지고 회사 이름도 조금 켜진다.</p>
+<div class="fig"><table class="t"><thead><tr><th class="d" aria-label="왼쪽은 이름, 위쪽은 구분"><i>구분</i><u>이름</u></th><th scope="col">무엇인가</th><th scope="col">"항구에서 배를"의 "배를"</th></tr></thead><tbody><tr><th scope="row">특징</th><td>토큰이 띠는 성질</td><td>과일, 탈것, 몸</td></tr><tr><th scope="row">어텐션</th><td>다른 토큰을 참고하는 정도</td><td>"항구에서"를 많이 본다</td></tr></tbody></table></div>
+<p>둘은 이어져 있다. "항구에서"를 참고하면 "배를"의 탈것 성질이 커진다. 바뀐 성질로 다음 층에서 다시 참고한다. 층마다 이걸 되풀이한다.</p>
+<nav class="end"><a href="training.html">이전 글</a><a href="long.html">다음: 대화가 길어지면 생기는 일</a></nav>
+</article><script>
+const $=i=>document.getElementById(i),mk=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const C=[{w:['새벽 5시에','일어나서','갓생'],s:[2.5,1,.5],m:'"새벽 5시에"에 몰린다. 부지런하다는 내용이 섞여 들어온다.'},{w:['비가 왔다','책상은','토무락'],s:[.3,.2,.5],m:'고르게 나뉜다. 셋을 합치면 여전히 100%지만 뜻을 알려 주는 말이 없다.'}],cb=[...$('cs').children];
+function at(k){const c=C[k],e=c.s.map(Math.exp),t=e.reduce((a,b)=>a+b);$('ab').replaceChildren(...c.w.map((x,i)=>{const r=mk('div',null,'row cd'),k=mk('div',null,'track'),b=mk('i',null,'bb'),p=Math.round(e[i]/t*100);b.style.width=p+'%';k.append(b);r.append(mk('span',x),k,mk('strong',p+'%'));return r}));$('am').textContent=c.m;cb.forEach((b,i)=>b.setAttribute('aria-pressed',i==k))}
+cb.forEach((b,i)=>b.onclick=()=>at(i));at(0);
+</script></body></html>

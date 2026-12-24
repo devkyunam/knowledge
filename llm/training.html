@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css"></head>
 <body><article>
-<nav class="top"><a href="index.html">LLM</a> 3 / 4</nav>
+<nav class="top"><a href="index.html">LLM</a> 4 / 6</nav>
 <h1>특징은 누가<br>만들었을까</h1>
 <p class="date">2026년 12월 24일</p>
 <p>단어마다 과일 점수, 탈것 점수 같은 게 있다고 했다. 그럼 그 채점표는 누가 적어 줬을까. 아무도 안 적어 줬다.</p>
@@ -23,7 +23,7 @@
 <h2>"그럼 저걸 건드리기도 하나, 인젝션처럼"</h2>
 <div class="fig"><table class="t"><thead><tr><th class="d" aria-label="왼쪽은 방법, 위쪽은 구분"><i>구분</i><u>방법</u></th><th scope="col">건드리는 곳</th><th scope="col">하는 일</th></tr></thead><tbody><tr><th scope="row">파인튜닝</th><td>숫자표</td><td>더 학습시켜 고친다</td></tr><tr><th scope="row">데이터 오염</th><td>학습할 글</td><td>나쁜 글을 섞어 잘못 배우게 한다</td></tr><tr><th scope="row">특징 키우기</th><td>계산 중간의 숫자</td><td>금문교 실험. 표는 그대로다</td></tr><tr><th scope="row">프롬프트 인젝션</th><td>입력하는 글</td><td>글 속에 가짜 명령을 숨긴다</td></tr></tbody></table></div>
 <p>프롬프트 인젝션은 숫자표를 안 건드린다. LLM이 내 명령과 웹페이지 내용을 <a href="how.html">이어진 글 하나로 읽는</a> 점을 노린다. 데이터가 명령처럼 처리된다는 점에서 SQL 인젝션과 닮았다. 아직 완벽한 방법이 없어서, 권한을 줄이고 위험한 일은 사람에게 확인받게 한다.</p>
-<nav class="end"><a href="attention.html">이전 글</a><a href="long.html">다음: 대화가 길어지면 생기는 일</a></nav>
+<nav class="end"><a href="attention.html">이전 글</a><a href="unknown-word.html">다음: 처음 보는 말은 어떻게 읽을까</a></nav>
 </article><script>
 const X=['사과','포도','딸기','버스','기차','택시','바지','셔츠','치마'],Y=['먹었다','땄다','탔다','세웠다','입었다','다렸다'],$=x=>document.getElementById(x),g=i=>Math.floor(i/3),ok=(i,j)=>Math.floor(j/2)===g(i);
 let E,U,n,tm=null,mark=false,seed=7,w=3;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647*2-1};

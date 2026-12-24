@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>글은 어떻게 조각날까</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css"><style>
+.ps{display:flex;flex-wrap:wrap;gap:6px;min-height:64px;margin:28px 0 20px}.ps b{font-size:32px;line-height:1;font-weight:700;letter-spacing:-.02em;color:var(--head);border:1px solid var(--line);padding:15px 16px}.ps b.m{background:#0a0a0a;border-color:#0a0a0a;color:#fff}
+#wd{font:inherit;color:var(--head);width:100%;max-width:240px;height:44px;border:0;border-bottom:1px solid var(--head);border-radius:0;background:none;padding:0 2px}#wd:focus-visible{outline:2px solid var(--b);outline-offset:4px}
+.ps.sm{min-height:0;margin:20px 0 16px}.ps.sm b{font-size:22px;padding:11px 12px}
+</style></head>
+<body><article>
+<nav class="top"><a href="index.html">LLM</a> 2 / 6</nav>
+<h1>글은 어떻게<br>조각날까</h1>
+<p class="date">2026년 12월 24일</p>
+<p>LLM은 글자를 그대로 읽지 않는다. 글을 조각으로 자르고 조각마다 번호를 붙여서 읽는다. 이 조각이 토큰이다. 무엇을 기준으로 자르는지, 그 기준은 누가 정하는지 따라가 봤다.</p>
+<h2>"자주 쓰이는 건 한 뭉탱이가 된다고?"</h2>
+<p>그렇다. 많은 글을 놓고 가장 자주 붙어 나오는 두 조각을 하나로 합친다. 이걸 수만 번 넘게 되풀이하면 조각 목록이 된다. 이 방법을 BPE라고 한다.</p>
+<div class="fig"><div class="ctl" style="justify-content:flex-start;margin:0;align-items:center;gap:8px 32px"><span class="seg" id="ws" role="group" aria-label="쪼갤 말"><button type="button">버스를</button><button type="button">도시락</button><button type="button">무지개를</button></span><input id="wd" maxlength="12" aria-label="직접 써 보기" placeholder="직접 써 보기"></div><div id="pc" class="ps" aria-live="polite"></div><div class="lab"><label for="mg">합친 횟수</label><output id="mv"></output></div><input type="range" id="mg" min="0" max="9" value="9"><p id="mt" style="margin:8px 0 0"></p><p class="cap">낱말 12개짜리 작은 글로 이 페이지가 실제로 목록을 만든다. 검은 칸이 합쳐진 조각이다. 진짜 모델은 글자보다 작은 단위에서 시작하고, 잘리는 자리도 모델마다 다르다.</p></div>
+<p>뭉탱이가 되면 번호 하나로 읽으니 토큰이 줄어든다. "습니다"나 "ing"처럼 단어가 아닌 조각도 자주 나오면 들어간다.</p>
+<h2>"언어마다 토큰으로 쪼개야겠네"</h2>
+<p>한국어도 영어도 다 쪼갠다. 다만 한국어용 목록, 영어용 목록이 따로 있는 게 아니다. 큰 목록 하나에 "버스", "the", "를"이 섞여 있고, 어떤 언어가 들어와도 거기서 찾는다. "나는 coffee를 마셔"처럼 섞어 써도 그냥 읽는다.</p>
+<p>ko.json, en.json을 골라 쓰는 로컬라이제이션과는 다르다. 목록에서 "사과"와 "apple"은 서로 관계없는 번호다. 둘이 같은 뜻이라는 것은 학습하면서 알게 된다.</p>
+<h2>"토크나이징 대상을 어떻게 잡냐는 거지"</h2>
+<p>웹에 공개된 글이 큰 비중을 차지하고 책, 논문, 코드를 더한다. 웹의 모든 글은 아니다. 로그인해야 보이는 글이나 수집을 막은 사이트는 못 가져오고, 스팸과 중복은 뺀다. 무엇을 얼마나 썼는지는 회사들이 대부분 자세히 밝히지 않는다.</p>
+<p>모은 그대로 세면 영어가 자리를 거의 다 차지한다. 그래서 언어를 자동으로 구분하고, 사람이 비율을 정해 섞는다. 적게 넣은 언어는 잘게 쪼개져서 같은 말에 토큰이 더 든다. 한국어와 독일어가 섞인 조각은 거의 안 생긴다. 붙어 나온 것만 합치기 때문이다.</p>
+<div class="fig"><table class="t"><thead><tr><th class="d" aria-label="왼쪽은 단계, 위쪽은 구분"><i>구분</i><u>단계</u></th><th scope="col">쓰는 글</th><th scope="col">하는 일</th></tr></thead><tbody><tr><th scope="row">목록 만들기</th><td>일부만 뽑아도 된다</td><td>자주 붙는 조각을 세고 고정한다</td></tr><tr><th scope="row">학습하기</th><td>모아 둔 글 전체</td><td>그 목록으로 잘라 다음 말을 맞힌다</td></tr></tbody></table></div>
+<h2>"바이트부터 한다고? 훨씬 더 정밀하게 하려나 보네"</h2>
+<p>정밀함보다는 빠지는 글자가 없게 하려는 것이다. 글자에서 시작하면 한글 11,172자에 한자와 이모지까지 전부 넣어 둬야 한다. 바이트는 256개가 전부고, 어떤 글자든 그 조합으로 저장된다.</p>
+<div class="fig"><div class="ctl" style="justify-content:flex-start;margin:0"><span class="seg" id="bs" role="group" aria-label="글자"><button type="button">a</button><button type="button">버</button><button type="button">뷁</button><button type="button">🍎</button></span></div><div id="bp" class="ps" aria-live="polite"></div><p id="bm" style="margin:0"></p><p class="cap">UTF-8로 저장했을 때의 실제 값이다. 두 자리가 1바이트다.</p></div>
+<p>바이트는 시작점일 뿐이다. 자주 나오는 "버"는 세 바이트가 합쳐지고, "버스"까지 올라간다. 드문 글자만 바이트 그대로 읽는다.</p>
+<h2>"그 나라 사전에 나온 말은 백 퍼센트 들어가나"</h2>
+<p>아니었다. 사전은 보지 않는다. 실제 글에 자주 나왔는지만 센다. 목록의 자리는 전 세계 언어를 합쳐 20만 개 안팎인 경우가 많아서 다 넣을 수도 없다.</p>
+<div class="fig"><table class="t"><thead><tr><th class="d" aria-label="왼쪽은 말, 위쪽은 구분"><i>구분</i><u>말</u></th><th scope="col">사전에 있나</th><th scope="col">한 조각이 될까</th></tr></thead><tbody><tr><th scope="row">버스</th><td>있다</td><td>되기 쉽다</td></tr><tr><th scope="row">시나브로</th><td>있다</td><td>드물어서 어렵다</td></tr><tr><th scope="row">ㅋㅋㅋ</th><td>없다</td><td>되기 쉽다</td></tr><tr><th scope="row">습니다</th><td>단어가 아니다</td><td>되기 쉽다</td></tr></tbody></table><p class="cap">원리로 짐작한 예시다. 실제 결과는 모델마다 다르다.</p></div>
+<p>한 조각이 아니어도 괜찮다. 여러 조각이 이 순서로 오면 이런 뜻이라고 학습할 때 배운다. 목록은 글을 자르는 데만 쓰고, 뜻은 학습이 맡는다.</p>
+<h2>"도시락이 되면 나중엔 쪼개서 못 다루나"</h2>
+<p>다룰 수 있다. 합쳐도 "도", "시", "락"은 목록에 그대로 남는다. "도 시 락"이라고 띄어 쓰면 따로 잘린다. 다만 그냥 "도시락"이라고 쓰면 매번 한 뭉탱이로 들어간다.</p>
+<h2>"스트로베리는 그럼 왜 그래"</h2>
+<p>LLM은 "strawberry에 r이 몇 개야?"를 자주 틀렸다. 사람은 글자를 보지만 LLM은 뭉탱이의 번호를 본다. 안에 든 철자는 외운 것을 떠올려야 한다.</p>
+<div class="fig"><div class="ctl" style="justify-content:flex-start;margin:0"><span class="seg" id="ss" role="group" aria-label="쓰는 방법"><button type="button">그냥 쓰기</button><button type="button">한 글자씩 쓰기</button></span></div><div id="sp" class="ps sm" aria-live="polite"></div><p id="sm" style="margin:0"></p><p class="cap">"그냥 쓰기"에서 잘린 자리는 예시다.</p></div>
+<p>한 글자씩 쓰면 글자가 따로 생겨서 보고 셀 수 있다. <a href="how.html">풀이를 적으면서 계산하는 것</a>과 같은 이치다. 요즘 모델은 대부분 맞힌다.</p>
+<h2>"처음에 벡터로 바꿀 때는 값이 0 0 0 0인가?"</h2>
+<p>아니었다. 번호마다 <a href="attention.html">벡터</a>를 하나씩 주는데, 처음에는 아무 숫자나 작게 넣는다. 전부 0이면 "버스"와 "도시락"이 구별되지 않는다. 숫자표까지 0이면 뭘 곱해도 0이라 어디를 고쳐야 할지도 알 수 없다.</p>
+<p>제각각 흩어 놓고 시작해서, 다음 말 맞히기를 틀릴 때마다 벡터와 숫자표를 함께 고친다. 비슷하게 쓰이는 말이 <a href="training.html">점점 모이는 모습</a>은 따로 정리했다.</p>
+<nav class="end"><a href="how.html">이전 글</a><a href="attention.html">다음: LLM은 다음 단어를 어떻게 고를까</a></nav>
+</article><script>
+const $=i=>document.getElementById(i),mk=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const T={'버스':4,'버스를':3,'버스가':3,'버스는':2,'도시락':8,'도시락을':3,'토마토':7,'토요일':5,'무지개':4,'나를':1,'너를':1,'즐거운':1};
+const join=(a,[x,y])=>{const o=[];for(let i=0;i<a.length;i++)if(a[i]==x&&a[i+1]==y){o.push(x+y);i++}else o.push(a[i]);return o};
+const M=[];{let W=Object.entries(T).map(([w,n])=>[[...w],n]);while(M.length<9){const c=new Map;for(const [a,n] of W)for(let i=0;i+1<a.length;i++){const k=a[i]+'|'+a[i+1];c.set(k,(c.get(k)||0)+n)}const b=[...c].reduce((p,q)=>q[1]>p[1]?q:p),m=b[0].split('|');M.push([m,b[1]]);W=W.map(([a,n])=>[join(a,m),n])}}
+const wb=[...$('ws').children];let w='도시락';
+function cut(){const n=+$('mg').value;$('mv').textContent=n+'번';let a=[...w.replace(/\s/g,'')];for(const [m] of M.slice(0,n))a=join(a,m);
+$('pc').replaceChildren(...a.map(x=>mk('b',x,[...x].length>1?'m':'')));wb.forEach(b=>b.setAttribute('aria-pressed',b.textContent==w));
+$('mt').textContent=n?`${n}번째로 합친 것: ${M[n-1][0].join(' + ')} (${M[n-1][1]}번 붙어 나옴)`:'아직 합친 것이 없어서 글자마다 한 조각이다.'}
+wb.forEach(b=>b.onclick=()=>{w=b.textContent;$('wd').value='';cut()});$('wd').oninput=e=>{w=e.target.value||'도시락';cut()};$('mg').oninput=cut;cut();
+const pick=(id,f)=>{const b=[...$(id).children],go=k=>{b.forEach((x,i)=>x.setAttribute('aria-pressed',i==k));f(b[k].textContent,k)};b.forEach((x,i)=>x.onclick=()=>go(i));return go};
+pick('bs',c=>{const h=[...new TextEncoder().encode(c)].map(x=>x.toString(16).toUpperCase().padStart(2,'0'));$('bp').replaceChildren(...h.map(x=>mk('b',x)));$('bm').textContent=`"${c}"는 ${h.length}바이트다.`})(1);
+pick('ss',(t,k)=>{const a=k?[...'strawberry']:['st','raw','berry'];$('sp').replaceChildren(...a.map(x=>mk('b',x,k&&x=='r'?'m':'')));$('sm').textContent=k?`r은 ${a.filter(x=>x=='r').length}개다. 세면 된다.`:'조각 세 개로 보인다. r이 몇 개인지는 외운 철자로 답해야 한다.'})(0);
+</script></body></html>
