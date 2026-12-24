@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>반도체 칩 만드는 과정</title>
+<meta name="claude:search" content="모래에서 반도체 칩이 완성되기까지의 과정을 그림으로 한 단계씩 설명하는 페이지입니다. 실리콘 정제(트리클로로실레인 증류, 폴리실리콘), 다결정과 단결정, 씨앗 결정, 잉곳, 웨이퍼, 증착, 감광액, 노광, 현상, 식각, 이온 주입, 배선, 검사, 절단, 패키징을 단면 그림과 쉬운 비유로 보여 줍니다. 반도체 8대 공정, 칩 제조 공정 입문 설명서.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1f8);--soft:light-dark(#4a5d75,#9fb4c8);
+--sky:light-dark(#4fb3e8,#14395a);--panel:light-dark(#eef7fd,#102236);
+--acc:#ff7a1a;--accpale:light-dark(#ffd2ad,#7a4216);
+--si:light-dark(#b9c8d8,#3a5470);--sitop:light-dark(#dfe8f1,#5a7896);--film:light-dark(#f4d35e,#a8892a);
+--dope:light-dark(#3d8fd1,#5fb0ee);--metal:light-dark(#8a96a4,#a9b6c4);--copper:#c8743a;
+--light:#d6127e;--sand:light-dark(#e3c27e,#a88a4c);--melt:#ff9a3c;--dark:light-dark(#1d2b3a,#0a121c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.top{background:var(--sky)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font:800 clamp(28px,4.4vw,46px)/1.12 Outfit,"Noto Sans KR",sans-serif;margin:0 0 10px}
+h2{font:800 clamp(22px,3vw,30px)/1.25 "Noto Sans KR",sans-serif;margin:0 0 6px}
+h3{font:800 19px/1.35 "Noto Sans KR",sans-serif;margin:0 0 6px}
+.lead{font-size:17px;max-width:64ch;margin:0}
+svg{display:block;width:100%;height:auto}
+.hero{background:var(--bg);border-radius:14px;padding:10px;margin-top:22px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.links a{background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600;padding:10px 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.links a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.phase{color:var(--soft);margin:0 0 22px;max-width:64ch}
+.steps{display:grid;gap:18px}
+.step{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;align-items:center;background:var(--panel);border-radius:14px;padding:18px}
+@media(max-width:700px){.step{grid-template-columns:minmax(0,1fr)}}
+.step svg{background:var(--bg);border-radius:10px}
+.step p{margin:0 0 8px}
+.like{color:var(--soft);font-size:15px}
+.like b{color:var(--acc)}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--acc);margin-bottom:2px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:18px}
+.sum div{background:var(--panel);border-radius:12px;padding:18px}
+.sum b{display:block;font-size:22px;color:var(--acc)}
+.note{color:var(--soft);font-size:14px;margin-top:18px}
+text{font-family:"Noto Sans KR",system-ui,sans-serif}
+.sitenav{display:flex;justify-content:space-between;gap:12px;padding:6px max(5vw,16px);background:var(--bg)}.sitenav span{display:flex;gap:18px}.sitenav a{color:var(--ink);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+</style>
+<meta name="description" content="모래에서 웨이퍼를 만들고, 회로를 새기고, 잘라서 포장하는 16단계를 그림으로 봅니다."></head>
+<body>
+<nav class="sitenav" aria-label="문서 이동"><a href="./">목차</a><span><a href="transistor.html">다음 →</a></span></nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--acc)"/></marker>
+<marker id="ari" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker>
+<marker id="arl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--light)"/></marker>
+<linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--sitop)"/><stop offset="1" stop-color="var(--si)"/></linearGradient>
+<linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc46b"/><stop offset="1" stop-color="#ff6a1a"/></linearGradient>
+</defs>
+</svg>
+
+<section class="band top">
+<div class="wrap">
+<h1>모래가 칩이 되기까지</h1>
+<p class="lead">반도체 칩은 모래에서 뽑은 실리콘으로 둥근 판(웨이퍼)을 만들고, 그 위에 빛과 가스로 회로를 한 층씩 새겨서 만듭니다. 회로를 새기는 가운데 과정을 수백 번 반복하는 것이 핵심입니다.</p>
+<div class="hero">
+<svg viewBox="0 0 1000 250" role="img" aria-label="모래에서 실리콘 기둥, 웨이퍼를 만들고, 막 입히기부터 감광액 제거까지를 수백 번 반복한 뒤 잘라서 포장하면 칩이 된다">
+<!-- 모래 -->
+<path d="M30 170Q75 95 120 170Z" fill="var(--sand)"/>
+<g fill="var(--sand)" opacity=".7"><circle cx="128" cy="166" r="3"/><circle cx="138" cy="169" r="2.5"/><circle cx="24" cy="167" r="2.5"/></g>
+<text x="75" y="205" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">모래</text>
+<line x1="145" y1="140" x2="185" y2="140" stroke="var(--acc)" stroke-width="3" marker-end="url(#ar)"/>
+<!-- 잉곳 -->
+<rect x="200" y="70" width="56" height="110" rx="8" fill="url(#shine)"/>
+<ellipse cx="228" cy="70" rx="28" ry="8" fill="var(--sitop)"/>
+<path d="M210 74V176" stroke="#fff" stroke-width="4" opacity=".5"/>
+<text x="228" y="205" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">실리콘 기둥</text>
+<line x1="275" y1="140" x2="315" y2="140" stroke="var(--acc)" stroke-width="3" marker-end="url(#ar)"/>
+<!-- 웨이퍼 -->
+<ellipse cx="385" cy="140" rx="60" ry="22" fill="var(--si)"/>
+<ellipse cx="385" cy="135" rx="60" ry="22" fill="url(#shine)"/>
+<path d="M350 128Q385 118 420 128" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>
+<text x="385" y="205" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">웨이퍼</text>
+<line x1="455" y1="140" x2="505" y2="140" stroke="var(--acc)" stroke-width="3" marker-end="url(#ar)"/>
+<!-- 반복 고리 -->
+<circle cx="640" cy="125" r="78" fill="none" stroke="var(--acc)" stroke-width="3" stroke-dasharray="7 6"/>
+<path d="M712 95l6 12 10-10" fill="none" stroke="var(--acc)" stroke-width="3"/>
+<text x="640" y="120" text-anchor="middle" font-size="17" font-weight="800" fill="var(--ink)">수백 번</text>
+<text x="640" y="142" text-anchor="middle" font-size="17" font-weight="800" fill="var(--ink)">반복</text>
+<g font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">
+<text x="640" y="38">막 입히기</text>
+<text x="742" y="82">감광액</text>
+<text x="745" y="182">노광</text>
+<text x="640" y="225">현상·식각</text>
+<text x="536" y="182">감광액 제거</text>
+<text x="536" y="82">불순물·배선</text>
+</g>
+<line x1="780" y1="140" x2="830" y2="140" stroke="var(--acc)" stroke-width="3" marker-end="url(#ar)"/>
+<!-- 칩 -->
+<g>
+<rect x="850" y="95" width="100" height="90" rx="6" fill="var(--dark)"/>
+<g stroke="var(--metal)" stroke-width="4">
+<path d="M865 95v-10M885 95v-10M905 95v-10M925 95v-10M865 185v10M885 185v10M905 185v10M925 185v10M850 110h-10M850 130h-10M850 150h-10M850 170h-10M950 110h10M950 130h10M950 150h10M950 170h10"/>
+</g>
+<rect x="875" y="115" width="50" height="50" rx="3" fill="none" stroke="var(--metal)" stroke-width="2" opacity=".6"/>
+</g>
+<text x="900" y="225" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">칩</text>
+</svg>
+</div>
+<div class="links">
+<a href="#wafer">1부 · 웨이퍼 만들기</a>
+<a href="#pattern">2부 · 회로 새기기</a>
+<a href="#finish">3부 · 자르고 포장하기</a>
+</div>
+</div>
+</section>
+
+<!-- 1부 -->
+<section class="band" id="wafer">
+<div class="wrap">
+<h2>1부 · 모래를 거울 같은 원판으로</h2>
+<p class="phase">칩을 새길 바탕을 만드는 단계입니다. <b>아주 순수하고</b>(1~3단계), <b>원자가 한 방향으로 가지런히 줄 선</b>(4단계) 실리콘 판이 필요합니다.</p>
+<div class="steps">
+
+<article class="step">
+<svg viewBox="0 0 400 220" role="img" aria-label="모래와 탄소를 약 2,000도 전기로에 넣으면 산소가 일산화탄소로 빠져나가고 순도 98~99%의 규소가 남는다">
+<path d="M15 150Q52 88 90 150Z" fill="var(--sand)"/>
+<text x="52" y="175" text-anchor="middle" font-size="13" fill="var(--ink)">모래</text>
+<text x="52" y="192" text-anchor="middle" font-size="12" fill="var(--soft)">규소+산소</text>
+<text x="103" y="134" text-anchor="middle" font-size="20" font-weight="800" fill="var(--ink)">+</text>
+<g fill="var(--dark)"><rect x="116" y="126" width="18" height="14" rx="3"/><rect x="138" y="122" width="16" height="18" rx="3"/><rect x="124" y="110" width="20" height="14" rx="3"/></g>
+<text x="135" y="175" text-anchor="middle" font-size="13" fill="var(--ink)">탄소</text>
+<text x="135" y="192" text-anchor="middle" font-size="12" fill="var(--soft)">숯·석탄</text>
+<line x1="160" y1="125" x2="182" y2="125" stroke="var(--acc)" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="188" y="70" width="84" height="100" rx="8" fill="var(--metal)"/>
+<rect x="198" y="96" width="64" height="64" rx="6" fill="url(#glow)"/>
+<line x1="214" y1="40" x2="214" y2="110" stroke="var(--dark)" stroke-width="7"/>
+<line x1="246" y1="40" x2="246" y2="110" stroke="var(--dark)" stroke-width="7"/>
+<text x="230" y="190" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">약 2,000℃</text>
+<line x1="285" y1="85" x2="285" y2="35" stroke="var(--soft)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ari)"/>
+<text x="292" y="30" font-size="12" fill="var(--soft)">산소는 CO로 빠짐</text>
+<line x1="278" y1="125" x2="300" y2="125" stroke="var(--acc)" stroke-width="3" marker-end="url(#ar)"/>
+<polygon points="310,150 322,108 352,100 380,118 384,150 350,160" fill="url(#shine)" stroke="var(--metal)" stroke-width="2"/>
+<text x="347" y="182" text-anchor="middle" font-size="13" fill="var(--ink)">규소</text>
+<text x="347" y="199" text-anchor="middle" font-size="12" fill="var(--soft)">순도 98~99%</text>
+</svg>
+<div>
+<span class="tag">정제 ① 산소 떼기</span>
+<h3>1. 모래에서 산소를 떼어 낸다</h3>
+<p>모래(석영)의 주성분은 <b>이산화규소</b>, 즉 규소 원자 하나에 산소 원자 두 개가 붙은 물질입니다. 이걸 숯이나 석탄 같은 <b>탄소</b>와 함께 약 2,000℃ 전기로에 넣으면, 탄소가 산소를 끌어가 <b>일산화탄소</b>로 빠져나가고 규소가 남습니다.</p>
+<p>이때 순도는 <b>98~99%</b>입니다. 아직 철, 알루미늄, 붕소, 인 같은 원소가 조금씩 섞여 있습니다.</p>
+<p class="like"><b>비유</b> 철광석에서 산소를 떼어 내 쇠를 얻는 제철과 같은 원리입니다.</p>
+</div>
+</article>
+
+<article class="step">
+<svg viewBox="0 0 400 240" role="img" aria-label="규소를 트리클로로실레인으로 바꿔 증류탑에 넣으면 붕소 화합물은 위로 먼저 빠지고 금속 화합물은 아래에 남으며 트리클로로실레인만 가운데서 골라 받는다">
+<text x="10" y="118" font-size="12" fill="var(--ink)">규소+염화수소</text>
+<text x="10" y="135" font-size="12" fill="var(--soft)">→ 트리클로로</text>
+<text x="10" y="150" font-size="12" fill="var(--soft)">실레인+불순물</text>
+<line x1="96" y1="160" x2="140" y2="160" stroke="var(--acc)" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="145" y="15" width="64" height="195" rx="12" fill="var(--panel)" stroke="var(--metal)" stroke-width="3"/>
+<g stroke="var(--metal)" stroke-width="2"><line x1="150" y1="50" x2="204" y2="50"/><line x1="150" y1="80" x2="204" y2="80"/><line x1="150" y1="110" x2="204" y2="110"/><line x1="150" y1="140" x2="204" y2="140"/><line x1="150" y1="170" x2="204" y2="170"/></g>
+<text x="177" y="232" text-anchor="middle" font-size="12" fill="var(--soft)">증류탑</text>
+<line x1="212" y1="30" x2="240" y2="30" stroke="var(--soft)" stroke-width="2" marker-end="url(#ari)"/>
+<text x="246" y="27" font-size="12" font-weight="600" fill="var(--ink)">붕소 화합물 등</text>
+<text x="246" y="42" font-size="12" fill="var(--soft)">약 12℃ · 위로 먼저 빠짐</text>
+<line x1="212" y1="110" x2="240" y2="110" stroke="var(--acc)" stroke-width="3" marker-end="url(#ar)"/>
+<text x="246" y="106" font-size="13" font-weight="800" fill="var(--acc)">트리클로로실레인</text>
+<text x="246" y="122" font-size="12" fill="var(--ink)">약 32℃ · 이것만 받음</text>
+<line x1="212" y1="195" x2="240" y2="195" stroke="var(--soft)" stroke-width="2" marker-end="url(#ari)"/>
+<text x="246" y="192" font-size="12" font-weight="600" fill="var(--ink)">인·금속 화합물</text>
+<text x="246" y="207" font-size="12" fill="var(--soft)">더 높음 · 아래에 남음</text>
+</svg>
+<div>
+<span class="tag">정제 ② 걸러 내기</span>
+<h3>2. 액체로 바꿔 끓는점으로 걸러 낸다</h3>
+<p>98% 규소를 <b>염화수소</b>와 반응시키면 <b>트리클로로실레인</b>이라는 화합물이 됩니다. 상온에서 액체이고 약 32℃면 끓습니다. 규소가 이 화합물 안에 들어가서 함께 옮겨지는 겁니다.</p>
+<p>불순물도 각자 다른 화합물이 되는데, <b>끓는점이 서로 다릅니다.</b> 증류탑에서 데우면 붕소 화합물처럼 가벼운 것은 위로 먼저 빠지고, 인이나 금속 화합물처럼 무거운 것은 아래에 남습니다. 가운데서 트리클로로실레인만 골라 받습니다. 붕소와 인은 나중에 일부러 넣을 원소라 특히 철저히 없애야 해서 증류를 여러 번 반복합니다.</p>
+<p class="like"><b>비유</b> 술을 증류해서 알코올만 뽑아내는 것과 같은 원리입니다.</p>
+</div>
+</article>
+
+<article class="step">
+<svg viewBox="0 0 400 220" role="img" aria-label="종 모양 용기 안의 달군 실리콘 막대에 트리클로로실레인과 수소를 흘리면 규소만 막대에 쌓여 폴리실리콘이 된다">
+<path d="M50 195V85Q50 20 140 20Q230 20 230 85V195" fill="none" stroke="var(--metal)" stroke-width="3"/>
+<rect x="40" y="195" width="200" height="12" rx="3" fill="var(--metal)"/>
+<path d="M100 195V60H180V195" fill="none" stroke="var(--si)" stroke-width="24"/>
+<path d="M100 195V60H180V195" fill="none" stroke="var(--melt)" stroke-width="6"/>
+<text x="140" y="110" text-anchor="middle" font-size="12" fill="var(--ink)">달군 막대</text>
+<text x="140" y="126" text-anchor="middle" font-size="12" fill="var(--soft)">약 1,100℃</text>
+<line x1="8" y1="180" x2="60" y2="180" stroke="var(--acc)" stroke-width="2.5" marker-end="url(#ar)"/>
+<text x="8" y="168" font-size="11" fill="var(--ink)">트리클로로</text>
+<text x="8" y="156" font-size="11" fill="var(--ink)">실레인+수소</text>
+<line x1="215" y1="40" x2="255" y2="15" stroke="var(--soft)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ari)"/>
+<text x="258" y="20" font-size="11" fill="var(--soft)">염화수소 → 재사용</text>
+<line x1="245" y1="130" x2="275" y2="130" stroke="var(--acc)" stroke-width="3" marker-end="url(#ar)"/>
+<g fill="url(#shine)" stroke="var(--metal)" stroke-width="2">
+<polygon points="285,140 295,110 320,104 330,130 318,150"/>
+<polygon points="330,152 340,118 368,112 390,132 378,158"/>
+</g>
+<text x="338" y="182" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">폴리실리콘</text>
+<text x="338" y="199" text-anchor="middle" font-size="12" fill="var(--soft)">아주 순수 · 다결정</text>
+</svg>
+<div>
+<span class="tag">정제 ③ 다시 굳히기</span>
+<h3>3. 다시 굳혀 폴리실리콘을 얻는다</h3>
+<p>걸러 낸 트리클로로실레인을 <b>수소</b>와 함께 약 1,100℃로 달군 실리콘 막대 위로 흘립니다. 그러면 반응이 거꾸로 일어나 <b>규소만 막대에 쌓입니다.</b> 이때 나온 염화수소는 2단계에서 다시 씁니다. 이 방법을 <b>지멘스 공정</b>이라고 합니다.</p>
+<p>이렇게 얻은 것이 순도 99.9999999% 이상의 <b>폴리실리콘</b>입니다. 아주 순수하지만, 원자 방향은 아직 제각각인 <b>다결정</b>입니다.</p>
+<p class="like"><b>정리</b> 염화수소와 수소는 규소를 잠깐 다른 모양으로 바꿨다 되돌리는 도구라 계속 돌려 쓰고, 버려지는 건 처음 섞여 있던 불순물입니다.</p>
+</div>
+</article>
+
+<article class="step">
+<svg viewBox="0 0 400 220" role="img" aria-label="다결정은 방향이 다른 결정 덩어리들이 경계를 사이에 두고 붙어 있어 전자가 지그재그로 부딪히고, 단결정은 원자가 한 방향으로 줄 서 있어 전자가 곧게 지나간다">
+<defs>
+<pattern id="lat0" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="3" fill="var(--dope)"/></pattern>
+<pattern id="lat1" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(27)"><circle cx="7" cy="7" r="3" fill="var(--dope)"/></pattern>
+<pattern id="lat2" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><circle cx="7" cy="7" r="3" fill="var(--dope)"/></pattern>
+</defs>
+<polygon points="15,15 115,15 85,100 15,80" fill="url(#lat0)"/>
+<polygon points="115,15 180,15 180,125 85,100" fill="url(#lat1)"/>
+<polygon points="15,80 85,100 180,125 180,180 15,180" fill="url(#lat2)"/>
+<g fill="none" stroke="var(--acc)" stroke-width="3"><polyline points="115,15 85,100 15,80"/><polyline points="85,100 180,125"/></g>
+<polyline points="20,140 60,110 75,150 120,95 140,140 175,70" fill="none" stroke="var(--ink)" stroke-width="2.5" marker-end="url(#ari)"/>
+<text x="97" y="202" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">다결정</text>
+<rect x="220" y="15" width="165" height="165" fill="url(#lat0)"/>
+<line x1="225" y1="98" x2="380" y2="98" stroke="var(--ink)" stroke-width="2.5" marker-end="url(#ari)"/>
+<text x="302" y="202" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">단결정</text>
+</svg>
+<div>
+<span class="tag">잠깐</span>
+<h3>순수한 것과 가지런한 것은 다르다</h3>
+<p>폴리실리콘은 순수하지만, 작은 결정 덩어리들이 <b>방향만 다르게</b> 붙어 있습니다(왼쪽). 덩어리끼리 맞닿는 <b>경계</b>(주황 선)에서 전자가 부딪혀서, 전기가 덜 매끄럽게 흐르고 위치마다 성질이 조금씩 다릅니다.</p>
+<p>칩에는 트랜지스터 수백억 개가 <b>똑같이, 예측한 대로</b> 동작해야 합니다. 그래서 트랜지스터 바닥에는 원자가 한 방향으로 줄 선 <b>단결정</b>(오른쪽)이 필요합니다.</p>
+<p class="like"><b>참고</b> 다결정도 전기는 통합니다. 정밀도가 덜 필요한 태양광 패널, 3D 낸드의 통로, 화면 트랜지스터 등에서는 다결정을 씁니다.</p>
+</div>
+</article>
+
+<article class="step">
+<svg viewBox="0 0 400 220" role="img" aria-label="녹은 실리콘에 씨앗 결정을 담갔다가 처음에는 가늘게, 그다음 굵게 돌리며 천천히 끌어올려 단결정 기둥을 키운다">
+<line x1="200" y1="0" x2="200" y2="12" stroke="var(--metal)" stroke-width="4"/>
+<rect x="193" y="12" width="14" height="14" fill="var(--sitop)" stroke="var(--acc)" stroke-width="2"/>
+<rect x="197" y="26" width="6" height="16" fill="var(--si)"/>
+<path d="M197 42L175 58H225L203 42Z" fill="url(#shine)"/>
+<rect x="175" y="58" width="50" height="77" fill="url(#shine)"/>
+<path d="M175 130Q200 150 225 130" fill="var(--si)"/>
+<path d="M183 62V128" stroke="#fff" stroke-width="3" opacity=".5"/>
+<path d="M240 80a40 12 0 1 1-80 0" fill="none" stroke="var(--acc)" stroke-width="2.5" marker-end="url(#ar)"/>
+<line x1="270" y1="120" x2="270" y2="50" stroke="var(--acc)" stroke-width="2.5" marker-end="url(#ar)"/>
+<text x="280" y="88" font-size="13" fill="var(--soft)">돌리며 천천히</text>
+<text x="280" y="105" font-size="13" fill="var(--soft)">끌어올림</text>
+<text x="120" y="20" text-anchor="end" font-size="13" fill="var(--ink)">씨앗 결정</text>
+<line x1="124" y1="16" x2="190" y2="19" stroke="var(--soft)" stroke-width="1"/>
+<text x="120" y="42" text-anchor="end" font-size="12" fill="var(--soft)">가는 목</text>
+<text x="120" y="57" text-anchor="end" font-size="12" fill="var(--soft)">(결함 빼내기)</text>
+<line x1="124" y1="40" x2="194" y2="34" stroke="var(--soft)" stroke-width="1"/>
+<path d="M110 145h180v40q0 20-20 20H130q-20 0-20-20z" fill="var(--metal)"/>
+<path d="M120 152h160v30q0 14-14 14H134q-14 0-14-14z" fill="url(#glow)"/>
+<text x="200" y="182" text-anchor="middle" font-size="12" font-weight="600" fill="#5a2000">녹인 폴리실리콘 (약 1,400℃)</text>
+</svg>
+<div>
+<span class="tag">방향 맞추기</span>
+<h3>4. 씨앗 결정으로 단결정 기둥(잉곳)을 키운다</h3>
+<p>폴리실리콘을 약 1,400℃에서 녹이면 원자 배열이 다 풀립니다. 여기에 원자가 이미 가지런한 작은 단결정 조각, <b>씨앗 결정</b>을 살짝 담급니다. 맞닿은 면의 원자들이 식으면서 씨앗의 배열을 따라 자리를 잡습니다.</p>
+<p>씨앗을 돌리며 <b>시간당 몇 cm</b>씩 천천히 끌어올리면, 기둥 전체가 하나의 단결정으로 자라 <b>지름 30cm, 길이 2m 안팎</b>이 됩니다. 처음 몇 cm는 일부러 <b>가늘게</b> 뽑아서, 담글 때 생긴 결함이 옆으로 빠져나가게 합니다. 이 방법을 <b>초크랄스키법</b>이라고 합니다.</p>
+<p class="like"><b>처음 씨앗은?</b> 씨앗 없이 막대를 담가 아주 가늘게 뽑으면, 좁은 통로에서 결정 덩어리 하나만 살아남아 단결정이 됩니다. 그렇게 키운 기둥에서 작은 조각을 잘라 다음 씨앗으로 쓰고, 그 뒤로는 단결정이 단결정을 계속 낳습니다.</p>
+</div>
+</article>
+
+<article class="step">
+<svg viewBox="0 0 400 220" role="img" aria-label="원기둥을 얇은 원판으로 썰어 여러 장의 웨이퍼를 만든다">
+<rect x="30" y="70" width="190" height="80" rx="10" fill="url(#shine)"/>
+<ellipse cx="220" cy="110" rx="14" ry="40" fill="var(--sitop)"/>
+<g stroke="var(--light)" stroke-width="2" stroke-dasharray="4 4">
+<line x1="80" y1="55" x2="80" y2="165"/><line x1="120" y1="55" x2="120" y2="165"/><line x1="160" y1="55" x2="160" y2="165"/><line x1="200" y1="55" x2="200" y2="165"/>
+</g>
+<text x="125" y="190" text-anchor="middle" font-size="13" fill="var(--soft)">가는 와이어로 썰기</text>
+<line x1="245" y1="110" x2="275" y2="110" stroke="var(--acc)" stroke-width="3" marker-end="url(#ar)"/>
+<g>
+<ellipse cx="300" cy="110" rx="9" ry="40" fill="var(--si)"/>
+<ellipse cx="325" cy="110" rx="9" ry="40" fill="var(--si)"/>
+<ellipse cx="350" cy="110" rx="9" ry="40" fill="var(--si)"/>
+<ellipse cx="375" cy="110" rx="9" ry="40" fill="var(--sitop)"/>
+</g>
+<text x="337" y="190" text-anchor="middle" font-size="13" fill="var(--soft)">얇은 원판들</text>
+</svg>
+<div>
+<span class="tag">재료 준비</span>
+<h3>5. 얇게 썬다</h3>
+<p>먼저 기둥의 <b>위아래 원뿔 부분</b>(씨앗, 가는 목, 어깨, 꼬리)을 잘라 내고 <b>고른 몸통만</b> 씁니다. 겉면도 갈아서 지름을 정확히 맞춥니다. 그다음 다이아몬드 가루가 묻은 아주 가는 와이어로 썰어 <b>두께 약 0.8mm</b>의 원판을 만듭니다. 기둥 하나에서 수천 장이 나옵니다.</p>
+<p class="like"><b>비유</b> 가래떡을 얇게 써는 것과 같습니다. 이 원판 하나가 <b>웨이퍼</b>입니다.</p>
+</div>
+</article>
+
+<article class="step">
+<svg viewBox="0 0 400 220" role="img" aria-label="웨이퍼 표면을 연마 패드로 갈아 거울처럼 매끄럽게 만든다">
+<rect x="120" y="25" width="160" height="26" rx="6" fill="var(--metal)"/>
+<line x1="200" y1="5" x2="200" y2="25" stroke="var(--metal)" stroke-width="6"/>
+<path d="M300 40a30 10 0 1 1-10-12" fill="none" stroke="var(--acc)" stroke-width="2.5" marker-end="url(#ar)"/>
+<text x="200" y="72" text-anchor="middle" font-size="13" fill="var(--soft)">연마 패드</text>
+<ellipse cx="200" cy="150" rx="150" ry="45" fill="var(--si)"/>
+<ellipse cx="200" cy="142" rx="150" ry="45" fill="url(#shine)"/>
+<path d="M110 125Q200 100 290 125" stroke="#fff" stroke-width="5" fill="none" opacity=".7"/>
+<path d="M140 160Q200 148 260 160" stroke="#fff" stroke-width="3" fill="none" opacity=".4"/>
+<text x="200" y="215" text-anchor="middle" font-size="13" fill="var(--soft)">지름 30cm · 거울면</text>
+</svg>
+<div>
+<span class="tag">재료 준비</span>
+<h3>6. 거울처럼 갈아 낸다</h3>
+<p>썬 면은 거칠어서 화학약품과 연마 패드로 갈아 <b>원자 몇 개 높이</b> 차이밖에 없을 만큼 평평하게 만듭니다. 이제 회로를 새길 바탕, <b>웨이퍼</b>가 완성됐습니다.</p>
+<p class="like"><b>비유</b> 그림을 그리기 전에 캔버스를 완벽하게 판판하게 펴는 단계입니다.</p>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- 2부 -->
+<section class="band" id="pattern" style="background:var(--panel)">
+<div class="wrap">
+<h2>2부 · 빛과 가스로 회로를 새긴다</h2>
+<p class="phase">여기부터는 웨이퍼를 <b>옆에서 자른 단면</b>으로 봅니다. 맨 아래 회색이 실리콘입니다. 아래 7~13단계를 한 세트로, 층마다 바꿔 가며 수백 번 반복합니다.</p>
+<div class="steps">
+
+<article class="step" style="background:var(--bg)">
+<svg viewBox="0 0 400 220" role="img" aria-label="실리콘 위에 기체를 흘려 노란 얇은 막을 고르게 입힌다">
+<g fill="var(--film)"><circle cx="90" cy="40" r="5"/><circle cx="150" cy="60" r="5"/><circle cx="210" cy="35" r="5"/><circle cx="270" cy="58" r="5"/><circle cx="320" cy="38" r="5"/><circle cx="120" cy="80" r="5"/><circle cx="240" cy="85" r="5"/><circle cx="300" cy="90" r="5"/></g>
+<g stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="3 4"><line x1="90" y1="48" x2="90" y2="118"/><line x1="210" y1="43" x2="210" y2="118"/><line x1="320" y1="46" x2="320" y2="118"/></g>
+<text x="200" y="20" text-anchor="middle" font-size="13" fill="var(--soft)">재료 기체</text>
+<rect x="40" y="120" width="320" height="22" fill="var(--film)"/>
+<rect x="40" y="142" width="320" height="60" fill="var(--si)"/>
+<text x="375" y="136" font-size="13" fill="var(--ink)" text-anchor="end">막</text>
+<text x="200" y="180" text-anchor="middle" font-size="13" fill="var(--ink)">실리콘</text>
+</svg>
+<div>
+<span class="tag">증착 (蒸着)</span>
+<h3>7. 얇은 막을 입힌다</h3>
+<p>회로의 재료가 될 물질을 <b>기체 상태로 흘려 보내면</b> 웨이퍼 표면에 내려앉아 아주 얇은 막이 됩니다. 절연체 막일 때도 있고, 금속 막일 때도 있습니다. 두께는 원자 몇 층에서 수백 나노미터입니다.</p>
+<p class="like"><b>비유</b> 차가운 유리창에 김이 서려 얇은 물막이 생기는 것과 비슷합니다. 벽에 페인트를 칠하는 단계로 생각해도 됩니다.</p>
+</div>
+</article>
+
+<article class="step" style="background:var(--bg)">
+<svg viewBox="0 0 400 220" role="img" aria-label="웨이퍼를 빠르게 돌리면서 감광액을 떨어뜨려 주황색 층을 고르게 바른다">
+<rect x="190" y="10" width="20" height="40" rx="4" fill="var(--metal)"/>
+<path d="M200 58q-7 10 0 16q7-6 0-16z" fill="var(--acc)"/>
+<path d="M60 75a140 14 0 1 0 280 0" fill="none" stroke="var(--acc)" stroke-width="2.5" marker-end="url(#ar)"/>
+<text x="345" y="66" text-anchor="end" font-size="13" fill="var(--soft)">빠르게 회전</text>
+<rect x="40" y="98" width="320" height="22" fill="var(--accpale)" stroke="var(--acc)" stroke-width="1.5"/>
+<rect x="40" y="120" width="320" height="22" fill="var(--film)"/>
+<rect x="40" y="142" width="320" height="60" fill="var(--si)"/>
+<text x="200" y="114" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="600">감광액</text>
+<text x="200" y="136" text-anchor="middle" font-size="13" fill="var(--ink)">막</text>
+<text x="200" y="180" text-anchor="middle" font-size="13" fill="var(--ink)">실리콘</text>
+</svg>
+<div>
+<span class="tag">도포</span>
+<h3>8. 빛에 반응하는 약(감광액)을 바른다</h3>
+<p>웨이퍼를 빠르게 돌리면서 가운데에 <b>감광액</b>을 떨어뜨리면, 원심력으로 퍼져 얇고 고르게 덮입니다. 감광액은 빛을 받으면 성질이 바뀌는 약품입니다.</p>
+<p class="like"><b>비유</b> 필름 카메라의 필름에 바른 감광 물질과 같습니다. 이제 웨이퍼가 빛을 기억할 수 있는 상태가 됐습니다.</p>
+</div>
+</article>
+
+<article class="step" style="background:var(--bg)">
+<svg viewBox="0 0 400 220" role="img" aria-label="구멍 뚫린 마스크를 통해 빛을 쏘면 구멍 아래의 감광액만 빛을 받아 성질이 바뀐다">
+<g stroke="var(--light)" stroke-width="2.5">
+<line x1="125" y1="5" x2="125" y2="96" marker-end="url(#arl)"/><line x1="145" y1="5" x2="145" y2="96" marker-end="url(#arl)"/>
+<line x1="255" y1="5" x2="255" y2="96" marker-end="url(#arl)"/><line x1="275" y1="5" x2="275" y2="96" marker-end="url(#arl)"/>
+<line x1="70" y1="5" x2="70" y2="38" opacity=".5"/><line x1="200" y1="5" x2="200" y2="38" opacity=".5"/><line x1="330" y1="5" x2="330" y2="38" opacity=".5"/>
+</g>
+<rect x="40" y="40" width="70" height="16" fill="var(--dark)"/>
+<rect x="160" y="40" width="80" height="16" fill="var(--dark)"/>
+<rect x="290" y="40" width="70" height="16" fill="var(--dark)"/>
+<text x="378" y="54" text-anchor="end" font-size="12" fill="var(--soft)">마스크</text>
+<rect x="40" y="98" width="320" height="22" fill="var(--accpale)" stroke="var(--acc)" stroke-width="1.5"/>
+<rect x="115" y="98" width="40" height="22" fill="var(--light)" opacity=".75"/>
+<rect x="245" y="98" width="40" height="22" fill="var(--light)" opacity=".75"/>
+<rect x="40" y="120" width="320" height="22" fill="var(--film)"/>
+<rect x="40" y="142" width="320" height="60" fill="var(--si)"/>
+<text x="200" y="180" text-anchor="middle" font-size="13" fill="var(--ink)">빛 받은 부분만 성질이 바뀜</text>
+</svg>
+<div>
+<span class="tag">노광 (露光) · EUV</span>
+<h3>9. 회로 모양대로 빛을 쏜다</h3>
+<p>회로 모양이 뚫린 판(<b>마스크</b>)을 통과시켜 빛을 쏩니다. 구멍 아래 감광액만 빛을 받아 성질이 바뀝니다. 실제로는 렌즈와 거울로 모양을 <b>4배 줄여서</b> 찍고, 가장 미세한 층은 파장이 아주 짧은 <b>EUV(극자외선)</b>로 그립니다.</p>
+<p class="like"><b>비유</b> 스텐실 판을 대고 스프레이를 뿌리는 것과 같습니다. 이 단계가 회로를 얼마나 가늘게 그릴 수 있는지를 결정해서, 장비 한 대가 수천억 원입니다.</p>
+</div>
+</article>
+
+<article class="step" style="background:var(--bg)">
+<svg viewBox="0 0 400 220" role="img" aria-label="현상액으로 빛 받은 감광액을 씻어 내면 그 자리에 구멍이 생기고 아래 막이 드러난다">
+<g fill="var(--dope)" opacity=".8"><path d="M135 30q-6 10 0 15q6-5 0-15z"/><path d="M265 30q-6 10 0 15q6-5 0-15z"/><path d="M200 45q-6 10 0 15q6-5 0-15z"/></g>
+<text x="200" y="22" text-anchor="middle" font-size="13" fill="var(--soft)">현상액</text>
+<rect x="40" y="98" width="75" height="22" fill="var(--accpale)" stroke="var(--acc)" stroke-width="1.5"/>
+<rect x="155" y="98" width="90" height="22" fill="var(--accpale)" stroke="var(--acc)" stroke-width="1.5"/>
+<rect x="285" y="98" width="75" height="22" fill="var(--accpale)" stroke="var(--acc)" stroke-width="1.5"/>
+<rect x="40" y="120" width="320" height="22" fill="var(--film)"/>
+<rect x="40" y="142" width="320" height="60" fill="var(--si)"/>
+<line x1="135" y1="70" x2="135" y2="92" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ari)"/>
+<line x1="265" y1="70" x2="265" y2="92" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ari)"/>
+<text x="200" y="85" text-anchor="middle" font-size="13" fill="var(--ink)">구멍이 생김</text>
+<text x="200" y="180" text-anchor="middle" font-size="13" fill="var(--ink)">실리콘</text>
+</svg>
+<div>
+<span class="tag">현상</span>
+<h3>10. 빛 받은 부분을 씻어 낸다</h3>
+<p><b>현상액</b>을 뿌리면 빛을 받은 감광액만 녹아 나갑니다. 감광액에 회로 모양의 구멍이 뚫리고, 그 아래 막이 드러납니다. 반대로 빛 받지 않은 쪽이 녹는 감광액도 있습니다.</p>
+<p class="like"><b>비유</b> 사진 필름을 현상하면 상이 드러나는 것과 같습니다. 페인트 비유로는 <b>마스킹 테이프</b>를 붙인 상태입니다.</p>
+</div>
+</article>
+
+<article class="step" style="background:var(--bg)">
+<svg viewBox="0 0 400 220" role="img" aria-label="플라스마 가스가 감광액 구멍으로 드러난 막만 깎아 내 막에도 같은 모양의 구멍이 생긴다">
+<g stroke="var(--acc)" stroke-width="2.5">
+<line x1="125" y1="20" x2="125" y2="86" marker-end="url(#ar)"/><line x1="145" y1="20" x2="145" y2="86" marker-end="url(#ar)"/>
+<line x1="255" y1="20" x2="255" y2="86" marker-end="url(#ar)"/><line x1="275" y1="20" x2="275" y2="86" marker-end="url(#ar)"/>
+</g>
+<text x="200" y="45" text-anchor="middle" font-size="13" fill="var(--soft)">플라스마 가스</text>
+<rect x="40" y="98" width="75" height="22" fill="var(--accpale)" stroke="var(--acc)" stroke-width="1.5"/>
+<rect x="155" y="98" width="90" height="22" fill="var(--accpale)" stroke="var(--acc)" stroke-width="1.5"/>
+<rect x="285" y="98" width="75" height="22" fill="var(--accpale)" stroke="var(--acc)" stroke-width="1.5"/>
+<rect x="40" y="120" width="75" height="22" fill="var(--film)"/>
+<rect x="155" y="120" width="90" height="22" fill="var(--film)"/>
+<rect x="285" y="120" width="75" height="22" fill="var(--film)"/>
+<rect x="40" y="142" width="320" height="60" fill="var(--si)"/>
+<text x="200" y="180" text-anchor="middle" font-size="13" fill="var(--ink)">막에도 구멍이 뚫림</text>
+</svg>
+<div>
+<span class="tag">식각 (蝕刻)</span>
+<h3>11. 드러난 부분만 깎아 낸다</h3>
+<p>번개처럼 들뜬 가스(<b>플라스마</b>)나 약품을 쏘면, 감광액이 덮지 않은 곳의 막만 깎여 나갑니다. 감광액이 방패 역할을 해서 덮인 곳은 그대로 남습니다.</p>
+<p class="like"><b>비유</b> 테이프를 붙이지 않은 부분의 페인트만 긁어 내는 것과 같습니다. Etched라는 회사 이름도 이 식각(etch)에서 왔습니다.</p>
+</div>
+</article>
+
+<article class="step" style="background:var(--bg)">
+<svg viewBox="0 0 400 220" role="img" aria-label="남은 감광액을 벗겨 내면 막에 회로 모양만 남는다">
+<g opacity=".45">
+<rect x="40" y="62" width="75" height="22" fill="var(--accpale)" stroke="var(--acc)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="155" y="62" width="90" height="22" fill="var(--accpale)" stroke="var(--acc)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="285" y="62" width="75" height="22" fill="var(--accpale)" stroke="var(--acc)" stroke-width="1.5" stroke-dasharray="4 3"/>
+</g>
+<line x1="200" y1="58" x2="200" y2="20" stroke="var(--acc)" stroke-width="2.5" marker-end="url(#ar)"/>
+<text x="210" y="32" font-size="13" fill="var(--soft)">벗겨 냄</text>
+<rect x="40" y="120" width="75" height="22" fill="var(--film)"/>
+<rect x="155" y="120" width="90" height="22" fill="var(--film)"/>
+<rect x="285" y="120" width="75" height="22" fill="var(--film)"/>
+<rect x="40" y="142" width="320" height="60" fill="var(--si)"/>
+<text x="200" y="180" text-anchor="middle" font-size="13" fill="var(--ink)">회로 모양의 막만 남음</text>
+</svg>
+<div>
+<span class="tag">세정</span>
+<h3>12. 감광액을 벗겨 낸다</h3>
+<p>할 일을 마친 감광액을 녹이거나 태워서 없애고 깨끗이 씻습니다. 이제 막에 <b>회로 모양</b>이 새겨졌습니다. 한 층이 끝난 겁니다.</p>
+<p class="like"><b>비유</b> 페인트 작업 후 마스킹 테이프를 떼어 내면 깔끔한 무늬만 남는 것과 같습니다.</p>
+</div>
+</article>
+
+<article class="step" style="background:var(--bg)">
+<svg viewBox="0 0 400 220" role="img" aria-label="막의 구멍으로 불순물 원자를 쏘아 넣으면 구멍 아래 실리콘만 파란색으로 성질이 바뀐다">
+<g fill="var(--dope)">
+<circle cx="125" cy="30" r="5"/><circle cx="145" cy="55" r="5"/><circle cx="135" cy="85" r="5"/>
+<circle cx="255" cy="40" r="5"/><circle cx="275" cy="65" r="5"/><circle cx="265" cy="95" r="5"/>
+</g>
+<g stroke="var(--dope)" stroke-width="2"><line x1="125" y1="38" x2="132" y2="78" marker-end="url(#ari)"/><line x1="255" y1="48" x2="262" y2="88" marker-end="url(#ari)"/></g>
+<text x="200" y="22" text-anchor="middle" font-size="13" fill="var(--soft)">불순물 원자</text>
+<rect x="40" y="120" width="75" height="22" fill="var(--film)"/>
+<rect x="155" y="120" width="90" height="22" fill="var(--film)"/>
+<rect x="285" y="120" width="75" height="22" fill="var(--film)"/>
+<rect x="40" y="142" width="320" height="60" fill="var(--si)"/>
+<path d="M115 142h40v20q0 12-12 12h-16q-12 0-12-12z" fill="var(--dope)"/>
+<path d="M245 142h40v20q0 12-12 12h-16q-12 0-12-12z" fill="var(--dope)"/>
+<text x="200" y="195" text-anchor="middle" font-size="13" fill="var(--ink)">성질이 바뀐 실리콘</text>
+</svg>
+<div>
+<span class="tag">이온 주입</span>
+<h3>13. 불순물을 쏘아 넣는다</h3>
+<p>새긴 구멍으로 <b>붕소나 인 같은 원자</b>를 총알처럼 쏘아 실리콘에 박아 넣습니다. 그 자리만 전기가 흐르는 성질이 바뀌어, 트랜지스터의 전기가 드나드는 양쪽 끝(소스·드레인)이 됩니다.</p>
+<p class="like"><b>비유</b> 반죽 특정 위치에만 소금을 넣어 맛을 바꾸는 것과 같습니다. 반도체가 전기로 켜졌다 꺼질 수 있는 비밀이 이 단계에 있습니다.</p>
+</div>
+</article>
+
+<article class="step" style="background:var(--bg)">
+<svg viewBox="0 0 400 220" role="img" aria-label="맨 아래 트랜지스터 층 위로 구리 전선 층이 여러 겹 쌓이고 수직 기둥으로 연결된다">
+<rect x="40" y="170" width="320" height="40" fill="var(--si)"/>
+<path d="M70 170h30v12q0 8-8 8h-14q-8 0-8-8z" fill="var(--dope)"/>
+<path d="M140 170h30v12q0 8-8 8h-14q-8 0-8-8z" fill="var(--dope)"/>
+<path d="M230 170h30v12q0 8-8 8h-14q-8 0-8-8z" fill="var(--dope)"/>
+<path d="M300 170h30v12q0 8-8 8h-14q-8 0-8-8z" fill="var(--dope)"/>
+<rect x="105" y="156" width="30" height="14" rx="2" fill="var(--dark)"/>
+<rect x="265" y="156" width="30" height="14" rx="2" fill="var(--dark)"/>
+<rect x="40" y="40" width="320" height="116" fill="var(--film)" opacity=".35"/>
+<g fill="var(--copper)">
+<rect x="80" y="130" width="8" height="40"/><rect x="152" y="130" width="8" height="40"/><rect x="242" y="130" width="8" height="40"/><rect x="312" y="130" width="8" height="40"/>
+<rect x="60" y="122" width="110" height="9"/><rect x="230" y="122" width="100" height="9"/>
+<rect x="160" y="96" width="8" height="27"/><rect x="240" y="96" width="8" height="27"/>
+<rect x="120" y="88" width="160" height="9"/>
+<rect x="196" y="58" width="9" height="31"/>
+<rect x="70" y="48" width="260" height="11"/>
+</g>
+<text x="372" y="190" text-anchor="end" font-size="12" fill="var(--ink)">트랜지스터 층</text>
+<text x="372" y="34" text-anchor="end" font-size="12" fill="var(--ink)">전선 층 (구리)</text>
+<text x="48" y="34" font-size="12" fill="var(--soft)">7~13단계 반복</text>
+</svg>
+<div>
+<span class="tag">반복 · 배선</span>
+<h3>14. 이 과정을 층마다 반복해 쌓는다</h3>
+<p>7~13단계를 재료와 마스크만 바꿔 가며 <b>수백 번</b> 반복합니다. 맨 아래에는 트랜지스터 수백억 개가 생기고, 그 위로 이들을 잇는 <b>구리 전선 층이 10여 층</b> 쌓입니다. 이 과정에만 <b>석 달 안팎</b>이 걸립니다.</p>
+<p class="like"><b>비유</b> 아주 작은 고층 빌딩을 짓는 것과 같습니다. 1층에 방(트랜지스터)을 만들고, 위층들에 복도와 계단(전선)을 깔아 방끼리 연결합니다.</p>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- 3부 -->
+<section class="band" id="finish">
+<div class="wrap">
+<h2>3부 · 검사하고 잘라서 포장한다</h2>
+<p class="phase">웨이퍼 한 장에 같은 칩이 바둑판처럼 수십~수천 개 새겨져 있습니다. 이제 하나씩 떼어 내 쓸 수 있는 부품으로 만듭니다.</p>
+<div class="steps">
+
+<article class="step">
+<svg viewBox="0 0 400 220" role="img" aria-label="웨이퍼 위 바둑판처럼 놓인 칩들을 검사해 불량에 표시하고 잘라 낸다">
+<defs><clipPath id="wc"><circle cx="140" cy="110" r="95"/></clipPath></defs>
+<circle cx="140" cy="110" r="95" fill="url(#shine)"/>
+<g clip-path="url(#wc)" fill="var(--dope)" opacity=".85">
+<rect x="45" y="15" width="200" height="200" fill="none"/>
+</g>
+<g clip-path="url(#wc)" stroke="var(--bg)" stroke-width="3">
+<path d="M45 40H235M45 70H235M45 100H235M45 130H235M45 160H235M45 190H235M70 15V205M100 15V205M130 15V205M160 15V205M190 15V205M220 15V205"/>
+</g>
+<g stroke="#e0242b" stroke-width="3.5">
+<path d="M106 76l18 18M124 76l-18 18"/><path d="M166 136l18 18M184 136l-18 18"/><path d="M76 106l18 18M94 106l-18 18"/>
+</g>
+<line x1="250" y1="110" x2="290" y2="110" stroke="var(--acc)" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="300" y="80" width="70" height="60" rx="3" fill="url(#shine)" stroke="var(--metal)" stroke-width="2"/>
+<rect x="312" y="92" width="46" height="36" fill="none" stroke="var(--dope)" stroke-width="2"/>
+<text x="335" y="165" text-anchor="middle" font-size="13" fill="var(--soft)">칩 하나 (다이)</text>
+<text x="140" y="15" text-anchor="middle" font-size="12" fill="var(--soft)">✕ 불량</text>
+</svg>
+<div>
+<span class="tag">검사 · 절단</span>
+<h3>15. 검사하고 하나씩 잘라 낸다</h3>
+<p>바늘처럼 가는 탐침으로 칩마다 전기를 흘려 <b>정상인지 검사</b>하고, 불량에는 표시를 합니다. 그다음 다이아몬드 톱이나 레이저로 바둑판 줄을 따라 잘라 냅니다. 잘라 낸 칩 하나를 <b>다이</b>라고 부릅니다.</p>
+<p class="like"><b>비유</b> 구운 쿠키 판에서 탄 쿠키를 골라내고 하나씩 떼어 내는 것과 같습니다. 정상 칩의 비율이 <b>수율</b>입니다.</p>
+</div>
+</article>
+
+<article class="step">
+<svg viewBox="0 0 400 220" role="img" aria-label="칩을 기판 위에 붙이고 작은 납땜 공으로 연결한 뒤 덮개를 씌워 우리가 아는 검은 칩 모양으로 만든다">
+<rect x="50" y="140" width="300" height="24" rx="3" fill="var(--dark)"/>
+<g fill="var(--metal)"><circle cx="70" cy="172" r="6"/><circle cx="100" cy="172" r="6"/><circle cx="130" cy="172" r="6"/><circle cx="160" cy="172" r="6"/><circle cx="190" cy="172" r="6"/><circle cx="220" cy="172" r="6"/><circle cx="250" cy="172" r="6"/><circle cx="280" cy="172" r="6"/><circle cx="310" cy="172" r="6"/><circle cx="335" cy="172" r="6"/></g>
+<g fill="var(--copper)"><circle cx="150" cy="135" r="4"/><circle cx="170" cy="135" r="4"/><circle cx="190" cy="135" r="4"/><circle cx="210" cy="135" r="4"/><circle cx="230" cy="135" r="4"/><circle cx="250" cy="135" r="4"/></g>
+<rect x="140" y="110" width="120" height="21" rx="2" fill="url(#shine)" stroke="var(--metal)" stroke-width="1.5"/>
+<path d="M90 50h220v20H90z" fill="var(--metal)" opacity=".9"/>
+<line x1="200" y1="74" x2="200" y2="102" stroke="var(--acc)" stroke-width="2.5" marker-end="url(#ar)"/>
+<text x="320" y="64" font-size="12" fill="var(--soft)">덮개</text>
+<text x="270" y="126" font-size="12" fill="var(--ink)">칩(다이)</text>
+<text x="358" y="157" text-anchor="end" font-size="12" fill="#e8f1f8">기판</text>
+<text x="200" y="205" text-anchor="middle" font-size="13" fill="var(--soft)">아래 공으로 메인보드에 붙음</text>
+</svg>
+<div>
+<span class="tag">패키징</span>
+<h3>16. 포장해서 부품으로 만든다</h3>
+<p>맨 칩은 너무 작고 약해서 그대로는 쓸 수 없습니다. 아주 작은 납땜 공으로 <b>기판</b>에 연결하고, 열을 빼 주는 <b>덮개</b>를 씌웁니다. 이렇게 하면 우리가 아는 검은 사각형 칩이 됩니다. AI 칩은 이 단계에서 GPU 옆에 <b>HBM</b>을 나란히 붙입니다.</p>
+<p class="like"><b>비유</b> 손목시계의 정밀한 무브먼트를 케이스에 넣고 줄을 다는 것과 같습니다. 이제 메인보드에 꽂아 쓸 수 있습니다.</p>
+</div>
+</article>
+
+</div>
+
+<div class="sum">
+<div><b>수백 단계</b>최신 칩 하나가 거치는 공정 수입니다.</div>
+<div><b>석 달 안팎</b>웨이퍼가 공장에 들어가서 칩이 나오기까지 걸리는 시간입니다.</div>
+<div><b>수 nm</b>층과 층을 맞춰야 하는 정밀도입니다. 조금만 어긋나도 불량이 됩니다.</div>
+</div>
+<p class="note">그림은 이해를 돕기 위한 개념도라 크기와 비율이 실제와 다릅니다. 수치는 업계에서 흔히 쓰는 대략적인 값입니다.</p>
+</div>
+</section>
+
+</body>
+</html>
