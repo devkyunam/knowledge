@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>뜻 섞기 시뮬레이션</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e8f1f8);--soft:light-dark(#4a5d75,#9fb4c8);--sky:light-dark(#4fb3e8,#14395a);--panel:light-dark(#eef7fd,#102236);--box:light-dark(#d3e6f5,#24425f);--line:light-dark(#8a96a4,#7890a8);--a:light-dark(#c94f00,#ff8a35);--b:light-dark(#1769b5,#62b4f2)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.top{background:var(--sky)}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font:800 clamp(28px,4.4vw,44px)/1.15 Outfit,"Noto Sans KR",sans-serif;margin:0 0 10px}
+h2{font:800 22px/1.35 "Noto Sans KR",sans-serif;margin:0 0 4px}
+p{margin:0 0 12px}.lead{font-size:17px;max-width:62ch;margin:0}
+.card{background:var(--panel);border-radius:14px;padding:clamp(16px,3vw,26px);margin-bottom:18px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button{font:600 16px "Noto Sans KR",sans-serif;min-height:44px;padding:8px 18px;border-radius:22px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.sent{font-size:clamp(22px,4vw,32px);font-weight:800;margin:16px 0 0}
+.ca{color:var(--a)}.cb{color:var(--b)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.kk{background:var(--bg);border-radius:12px;padding:14px;border-left:6px solid var(--a)}.kk.k2{border-color:var(--b)}
+.kk b{font-size:19px}.kk strong{display:block;font-size:30px;line-height:1.3}
+input[type=range]{width:100%;height:44px;accent-color:var(--a);margin:8px 0 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--bg);text-align:center}
+th,td{border:1px solid var(--line);padding:9px}
+td{font-size:18px;font-weight:600}
+.diag{position:relative;width:34%;height:62px;padding:0;background:linear-gradient(to top right,transparent calc(50% - 1px),var(--line) 50%,transparent calc(50% + 1px))}
+.diag span{position:absolute;font-size:14px}.diag .r{right:10px;top:6px}.diag .l{left:10px;bottom:6px}
+.mix{display:grid;gap:14px;margin-top:6px}
+.m{display:grid;grid-template-columns:56px minmax(0,1fr) 44px;gap:10px;align-items:center;font-weight:800}
+.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;background:var(--box)}
+.bar i{height:100%;transition:width .25s}.bar .x{background:var(--a)}.bar .y{background:var(--b)}
+.m small{grid-column:2/-1;font-weight:400;font-size:15px;margin-top:-8px}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}
+.pics div{background:var(--bg);border-radius:12px;padding:12px 6px}
+.pics svg{width:100%;height:110px;transition:opacity .25s}.pics b{display:block}
+.say{font-size:19px;font-weight:800;margin:16px 0 0}
+.note{font-size:14px;color:var(--soft);margin:12px 0 0}
+#ans{min-height:3.4em;margin:14px 0 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.sitenav{display:flex;justify-content:space-between;gap:12px;padding:6px max(5vw,16px);background:var(--bg)}.sitenav span{display:flex;gap:18px}.sitenav a{color:var(--ink);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+</style>
+<meta name="description" content="앞말의 뜻을 비율대로 섞어 먹는 배, 타는 배, 사람의 배를 구별합니다."></head>
+<body>
+<nav class="sitenav" aria-label="문서 이동"><a href="./">목차</a><span><a href="how-llm-works.html">← 이전</a><a href="attention.html">다음 →</a></span></nav>
+<header class="band top"><div class="wrap"><h1>"배"는 무슨 뜻일까?</h1>
+<p class="lead">배는 먹는 배, 타는 배, 사람의 배 중 하나입니다. LLM이 앞말의 뜻을 섞어 어떤 배인지 알아내는 과정을 직접 움직여 보세요.</p></div></header>
+<main class="band"><div class="wrap">
+
+<section class="card"><h2>1. 앞말을 골라 보세요</h2>
+<div class="btns" id="pick"></div><p class="sent" id="sent"></p></section>
+
+<section class="card"><h2>2. 누구 말을 얼마나 들을까? (Q와 K)</h2>
+<p>"배를"이 묻습니다. <b>"나는 어떤 배지? 힌트 있는 사람?"</b> 이것이 Q입니다. 각 단어의 이름표 K와 맞춰 보고 비율을 정합니다.</p>
+<div class="two"><div class="kk"><b class="ca wa"></b><br>이름표: "나는 장소야"<strong class="ca" id="pa"></strong></div>
+<div class="kk k2"><b class="cb">배를</b><br>이름표: "나는 배야"<strong class="cb" id="pb"></strong></div></div>
+<input type="range" id="r" min="0" max="100" step="10" value="60" aria-label="앞말을 반영하는 비율">
+<div class="btns"><button type="button" data-r="60">원래대로 60%</button><button type="button" data-r="0">앞말 무시 0%</button><button type="button" data-r="100">앞말만 100%</button></div>
+<p class="note">여기서는 손으로 비율을 바꾸지만, 실제 LLM은 Q와 K를 비교해 스스로 계산합니다.</p></section>
+
+<section class="card"><h2>3. 단어마다 가진 채점표 (V)</h2>
+<p>비율을 바꿔도 이 표는 그대로입니다. 섞는 비율만 달라집니다.</p>
+<div class="scroll"><table><thead><tr><th class="diag" aria-label="왼쪽은 단어, 위쪽은 특징"><span class="r">특징</span><span class="l">단어</span></th><th>과일</th><th>탈것</th><th>몸</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+
+<section class="card"><h2>4. 비율대로 섞기</h2>
+<p><b class="ca">주황</b>은 앞말에서, <b class="cb">파랑</b>은 "배를"에서 온 점수입니다. 두 색을 이어 붙인 길이가 최종 점수입니다.</p>
+<div class="mix" id="mix"></div></section>
+
+<section class="card"><h2>5. 그래서 이 배는?</h2>
+<p>점수가 높은 뜻일수록 그림이 진해지고, 거기에 어울리는 다음 말의 확률이 올라갑니다.</p>
+<div class="pics" id="pics">
+<div><svg viewBox="0 0 120 110" role="img" aria-label="먹는 배"><path d="M60 28C45 28 47 48 36 60C22 78 36 102 60 102C84 102 98 78 84 60C73 48 75 28 60 28Z" fill="#d9a441"/><path d="M60 30Q58 16 66 8" stroke="#7a5230" stroke-width="5" fill="none"/><path d="M64 18Q82 6 92 18Q78 28 64 18Z" fill="#4c9a52"/></svg><b>먹는 배</b><span></span></div>
+<div><svg viewBox="0 0 120 110" role="img" aria-label="타는 배"><path d="M60 10V72" stroke="#7a5230" stroke-width="5"/><path d="M65 14L98 64H65Z" fill="#e8743b"/><path d="M55 24L28 64H55Z" fill="#f0b08a"/><path d="M14 72H106L90 94H30Z" fill="#8a5a34"/><path d="M6 100Q20 92 34 100T62 100T90 100T116 100" stroke="#3d8fd1" stroke-width="5" fill="none"/></svg><b>타는 배</b><span></span></div>
+<div><svg viewBox="0 0 120 110" role="img" aria-label="사람의 배"><circle cx="60" cy="18" r="14" fill="#e0a87e"/><path d="M34 40Q60 28 86 40L92 104H28Z" fill="#4a90c2"/><ellipse cx="60" cy="76" rx="24" ry="21" fill="#e0a87e"/><circle cx="60" cy="79" r="3" fill="#8a5a34"/></svg><b>사람의 배</b><span></span></div></div>
+<p class="say" id="say" aria-live="polite"></p></section>
+
+<section class="card"><h2>6. 확인 문제</h2>
+<p>앞말을 듣는 비율이 0%라면, "배"의 뜻은 어떻게 될까요? 위의 "앞말 무시 0%"를 눌러 보고 답해도 됩니다.</p>
+<div class="btns" id="quiz"><button type="button">타는 배가 된다</button><button type="button">어떤 배인지 모른다</button><button type="button">뜻이 사라진다</button></div><p id="ans" aria-live="polite"></p></section>
+
+<section class="card"><h2>7. 실제 용어로 바꿔 부르기</h2><div class="scroll"><table><thead><tr><th>여기서 쓴 말</th><th>실제 용어</th><th>뜻</th></tr></thead><tbody><tr><td>단어</td><td class="ca">토큰</td><td style="font-weight:400;font-size:16px">채점받는 글 조각</td></tr><tr><td>단어의 채점표 한 줄</td><td class="ca">벡터</td><td style="font-weight:400;font-size:16px">숫자를 한 줄로 늘어놓은 것</td></tr><tr><td>채점표의 칸 수</td><td class="ca">차원</td><td style="font-weight:400;font-size:16px">GPT-3는 12,288칸</td></tr><tr><td>과일, 탈것, 몸</td><td class="ca">특징 (피처)</td><td style="font-weight:400;font-size:16px">숫자들이 나타내는 성질. 보통 여러 칸에 걸쳐 있음</td></tr><tr><td>듣는 비율</td><td class="ca">어텐션 가중치</td><td style="font-weight:400;font-size:16px">Q와 K를 비교해 얼마나 참고할지 정한 것</td></tr></tbody></table></div></section>
+
+<p class="note">점수, 비율, 특징 이름은 모두 이해를 돕기 위한 예시입니다. 실제 모델은 이름 없는 숫자를 수천 개 쓰고, 이런 섞기를 여러 층에서 반복합니다. 확률은 반올림해서 합이 100%와 조금 다를 수 있습니다.</p>
+</div></main>
+<script>
+const W=[['과수원에서',[10,0,0]],['항구에서',[0,10,0]],['병원에서',[0,0,10]]],B=[5,5,5],N=['과일','탈것','몸'],P=['땄다','탔다','진찰했다'],K=['먹는 배','타는 배','사람의 배'];
+let w=0;const $=x=>document.getElementById(x),f=x=>String(+x.toFixed(1));
+$('pick').innerHTML=W.map(x=>`<button type="button">${x[0]}</button>`).join('');
+function draw(){const r=+$('r').value/100,q=(100-$('r').value)/100,[n,V]=W[w];
+[...$('pick').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===w));
+document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===$('r').value));
+document.querySelectorAll('.wa').forEach(e=>e.textContent=n);
+$('sent').innerHTML=`<span class="ca">${n}</span> <span class="cb">배를</span> ___`;
+$('pa').textContent=Math.round(r*100)+'%';$('pb').textContent=Math.round(q*100)+'%';
+$('tb').innerHTML=[[n,V,'ca'],['배를',B,'cb']].map(x=>`<tr><th class="${x[2]}">${x[0]}</th>${x[1].map(v=>`<td>${v}</td>`).join('')}</tr>`).join('');
+const C=V.map((v,i)=>v*r+B[i]*q);
+$('mix').innerHTML=C.map((c,i)=>`<div class="m"><span>${N[i]}</span><div class="bar"><i class="x" style="width:${V[i]*r*10}%"></i><i class="y" style="width:${B[i]*q*10}%"></i></div><span>${f(c)}점</span><small><span class="ca">${V[i]}점의 ${Math.round(r*100)}% = ${f(V[i]*r)}</span> &nbsp;+&nbsp; <span class="cb">${B[i]}점의 ${Math.round(q*100)}% = ${f(B[i]*q)}</span></small></div>`).join('');
+const e=C.map(c=>Math.exp(c/2)),s=e.reduce((a,b)=>a+b),p=e.map(x=>Math.round(x/s*100));
+[...$('pics').children].forEach((d,i)=>{d.querySelector('svg').style.opacity=.12+.88*C[i]/10;d.querySelector('span').textContent=`${P[i]} ${p[i]}%`});
+$('say').textContent=r===0?'세 뜻의 점수가 똑같아서 어떤 배인지 알 수 없습니다.':`${K[w]} 쪽으로 기울었습니다. 다음 말은 "${P[w]}"가 가장 유력합니다.`}
+[...$('pick').children].forEach((b,i)=>b.onclick=()=>{w=i;draw()});
+$('r').oninput=draw;document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{$('r').value=b.dataset.r;draw()});
+const A=['아쉬워요. 타는 배라는 힌트는 앞말에 있는데, 0%면 그 힌트를 하나도 듣지 못합니다.','맞아요! "배를"만으로는 세 뜻의 점수가 모두 5점입니다. 앞말을 들어야 한쪽으로 기울어집니다.','아쉬워요. "배를"이 원래 가진 점수(5, 5, 5)는 그대로 남습니다. 다만 어느 뜻인지 고를 수 없습니다.'];
+[...$('quiz').children].forEach((b,i,l)=>b.onclick=()=>{l.forEach(x=>x.setAttribute('aria-pressed',x===b));$('ans').textContent=A[i]});
+draw();
+</script></body></html>

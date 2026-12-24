@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>눌러 보며 배우는 LLM</title><meta name="description" content="LLM이 글을 쓰는 원리를 그림과 시뮬레이션으로 배우는 한국어 학습 자료">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e8f1f8);--soft:light-dark(#4a5d75,#9fb4c8);--sky:light-dark(#4fb3e8,#14395a);--panel:light-dark(#eef7fd,#102236);--acc:light-dark(#c94f00,#ff8a35)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+header,main{padding:clamp(28px,5vw,60px) max(5vw,16px)}header{background:var(--sky)}.wrap{max-width:860px;margin:0 auto}
+h1{font:800 clamp(30px,5vw,48px)/1.15 Outfit,"Noto Sans KR",sans-serif;margin:0 0 12px}p{margin:0;max-width:60ch;font-size:17px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}a{display:flex;gap:20px;align-items:center;background:var(--panel);color:var(--ink);text-decoration:none;border-radius:14px;padding:20px;border:2px solid transparent}
+a:hover,a:focus-visible{border-color:var(--acc);outline:none}a b{font:600 34px/1 Outfit,sans-serif;color:var(--acc);min-width:28px}strong{display:block;font-size:20px;font-weight:800}
+.note{color:var(--soft);font-size:14px;margin-top:22px}
+</style></head><body><header><div class="wrap"><h1>눌러 보며 배우는 LLM</h1><p>LLM이 어떻게 글을 읽고 쓰는지, 수식 대신 그림과 시뮬레이션으로 따라갑니다. 1번부터 순서대로 보면 좋습니다.</p></div></header>
+<main><div class="wrap"><ol><li><a href="how-llm-works.html"><b>1</b><span><strong>LLM이 글을 쓰는 원리</strong>한 마디씩 쓰기, 어려운 문제 풀기, 명령 처리, 긴 대화 다루기까지 전체 그림을 봅니다.</span></a></li><li><a href="mixing-meaning.html"><b>2</b><span><strong>"배"는 무슨 뜻일까?</strong>앞말의 뜻을 비율대로 섞어 먹는 배, 타는 배, 사람의 배를 구별합니다.</span></a></li><li><a href="attention.html"><b>3</b><span><strong>"어제 버스를" 다음에 올 말은?</strong>Q, K, V부터 다음 단어 고르기까지 여섯 단계를 숫자로 따라갑니다.</span></a></li><li><a href="training.html"><b>4</b><span><strong>특징은 어떻게 저절로 생길까?</strong>작은 모델을 직접 학습시켜 비슷한 단어끼리 모이는 모습을 봅니다.</span></a></li></ol><p class="note">Claude와 대화하며 공부한 내용을 정리한 자료입니다. 숫자와 특징 이름은 대부분 이해를 돕기 위한 예시입니다.</p></div></main></body></html>
