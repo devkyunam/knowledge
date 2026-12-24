@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>전압을 건다는 건 무슨 뜻일까</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css"></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="hat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><path d="M0 0V7" stroke="#0a0a0a" stroke-width="2"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0a0a0a"/></marker><marker id="ari" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0a0a0a"/></marker><marker id="arl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6a3df0"/></marker></defs></svg><article>
+<nav class="top"><a href="index.html">화학</a> 3 / 4</nav>
+<h1>전압을 건다는 건<br>무슨 뜻일까</h1>
+<p class="date">2026년 12월 24일</p>
+<p>트랜지스터에 "전압을 건다"는 말을 계속 쓰면서도 정작 전압이 무엇인지는 몰랐다. 건전지 하나로 돌아가서 다시 봤다.</p>
+<div class="fig"><svg id="bt" viewBox="0 0 460 250" style="display:block;width:100%;max-width:620px;height:auto" role="img" aria-label="건전지와 전구를 이은 회로"></svg><div style="margin-top:20px"><div><div class="lab"><label for="nb">건전지 개수</label><output id="nbv"></output></div><input type="range" id="nb" min="1" max="3" step="1" value="1"></div></div><div class="ctl" style="justify-content:flex-start;gap:8px 20px"><button type="button" id="sw" class="go" style="margin:0">선 끊기</button><button type="button" id="rv">건전지 뒤집기</button></div><p id="bm" aria-live="polite" style="margin:20px 0 0;min-height:3.5em"></p><p class="cap">파란 점은 전자다. B를 기준(0V)으로 잡고 A를 잰다.</p></div>
+<h2>"두 지점이 있어야 전압을 말할 수 있는 건가"</h2>
+<p>그렇다. 전압은 두 지점 사이의 전기적인 높이 차이다. 산이 1,000m라는 말이 해수면을 기준으로 한 것처럼, "게이트 1V"는 기준점보다 1V 높다는 말을 줄인 것이다. 기준으로 삼은 0V 지점을 접지(GND)라고 한다.</p>
+<p>고압선에 앉은 새가 멀쩡한 이유도 같다. 두 발이 같은 전선 위에 있어서 발 사이의 차이가 거의 없다.</p>
+<h2>"건전지가 +를 −보다 1.5V 높게 유지한다고?"</h2>
+<p>건전지가 하는 일은 그것 하나다. 안에서 화학 반응으로 −극에 전자를 밀어 보내고 +극에서 빼 간다. 뒤집어 꽂으면 같은 1.5V가 반대로 걸린다. 그래서 +전압, −전압은 건전지의 종류가 아니라 연결 방향과 기준점의 문제다.</p>
+<h2>"재료 조합으로 볼트를 조절할 순 없나"</h2>
+<p>한 칸의 전압은 두 재료가 전자를 놓으려는 힘의 차이가 정한다. 그러니 재료를 바꾸면 전압이 바뀐다. 크기는 상관없다. AA와 AAA는 둘 다 1.5V이고, 큰 쪽이 더 오래갈 뿐이다.</p>
+<div class="fig"><table class="t"><thead><tr><th class="d" aria-label="왼쪽은 전지, 위쪽은 구분"><i>구분</i><u>전지</u></th><th scope="col">재료</th><th scope="col">한 칸의 전압</th></tr></thead><tbody><tr><th scope="row">알칼라인 건전지</th><td>아연 + 이산화망간</td><td>1.5V</td></tr><tr><th scope="row">스마트폰 배터리</th><td>리튬 화합물 + 흑연</td><td>약 3.7V</td></tr><tr><th scope="row">자동차 배터리</th><td>납 + 황산</td><td>약 2V, 6칸을 이어 12V</td></tr></tbody></table></div>
+<p>더 높은 전압이 필요하면 한 줄로 잇는다. 전기차는 3.7V 안팎의 칸을 100개쯤 이어 400V 정도를 만든다.</p>
+<h2>전압과 길이 있어야 전류가 흐른다</h2>
+<p>전압은 밀어 주는 힘이고, 전류는 전자의 흐름이다. 위 그림에서 선을 끊으면 전압은 그대로인데 전류는 0이 된다. 트랜지스터도 채널이라는 길이 없으면 안 흐른다.</p>
+<p>전자는 −에서 +로 간다. 그런데 회로도에서는 전류를 +에서 −로 그린다. 전자를 발견하기 전에 정한 약속을 그대로 쓰고 있어서다.</p>
+<h2>"결국 전자를 밀어내기만 하면 전압이 걸리는 거네"</h2>
+<p>맞다. 전자를 한쪽으로 몰아 두면 그 차이가 전압이다. 미는 방법은 여러 가지다. 계속 밀어 줄 수 있으면 전원이 되고, 한 번 몰리고 끝나면 <a href="static.html">정전기</a>가 된다.</p>
+<div class="fig"><table class="t"><thead><tr><th class="d" aria-label="왼쪽은 방법, 위쪽은 구분"><i>구분</i><u>방법</u></th><th scope="col">전자를 미는 힘</th><th scope="col">예</th></tr></thead><tbody><tr><th scope="row">화학</th><td>두 재료의 힘 차이</td><td>건전지</td></tr><tr><th scope="row">자석과 움직임</th><td>코일 옆에서 자석이 움직인다</td><td>발전소</td></tr><tr><th scope="row">빛</th><td>빛이 전자를 튀어나오게 한다</td><td>태양전지</td></tr><tr><th scope="row">온도 차이</th><td>뜨거운 쪽에서 찬 쪽으로 퍼진다</td><td>우주 탐사선 전원</td></tr></tbody></table></div>
+<p>태양전지는 N형과 P형을 붙인 <a href="silicon.html">반도체</a>다.</p>
+<h2>"저항을 줘서 낮추기만 하는 거 아닌가?"</h2>
+<p>저항으로는 낮추기만 된다. 남는 전압을 열로 버리는 방식이라 낭비도 크다. 실제로는 스위치를 1초에 수십만 번 켜고 끄는 방법을 많이 쓴다. 이 방법은 높이는 것도 된다.</p>
+<div class="fig"><div class="ctl" style="justify-content:flex-start;margin:0 0 20px"><span class="seg"><button type="button" id="mD">낮추기</button><button type="button" id="mU">높이기</button></span></div><div><div class="lab"><label for="du">스위치가 켜져 있는 시간</label><output id="duv"></output></div><input type="range" id="du" min="10" max="80" step="5" value="50"></div><div id="dc" style="margin-top:28px"></div><p id="dm" aria-live="polite" style="margin:20px 0 0;min-height:3.5em"></p><p class="cap">들어오는 쪽은 3.7V, 1A로 두고, 버려지는 에너지가 없다고 치고 계산했다. 실제 효율은 90% 안팎이 많다.</p></div>
+<h2>"코일이 순간적으로 전압을 높여 낸다?"</h2>
+<p>한 번 한 번은 순간이다. 코일은 흐르던 전류가 갑자기 끊기는 것을 싫어해서, 스위치를 끄는 순간 모아 둔 에너지를 내놓으며 전압을 확 올린다. 수도꼭지를 갑자기 잠그면 배관이 쾅 하고 울리는 것과 비슷하다.</p>
+<p>이걸 모아 두면 계속 높은 전압이 된다. 자전거 펌프와 닮았다. 펌프질은 코일과 스위치, 공기가 되돌아오지 못하게 막는 밸브는 다이오드, 공기가 쌓이는 타이어는 커패시터다.</p>
+<p>공짜는 아니다. 전력은 전압 × 전류라서, 전압을 두 배로 올리면 전류는 절반 이하가 된다. 일회용 카메라는 이 방법으로 1.5V 건전지에서 수백 V를 만들어 플래시를 터뜨린다.</p>
+<h2>칩은 전압을 스스로 바꾼다</h2>
+<p>스마트폰 배터리는 약 3.7V인데 칩은 1V 안팎을 쓴다. 전원 관리 칩(PMIC)이 사이에서 낮춰 준다. CPU와 GPU는 바쁘면 전압을 올려 빨라지고, 쉴 때는 내려서 열과 전기를 아낀다. 이걸 DVFS라고 한다.</p>
+<nav class="end"><a href="silicon.html">이전 글</a><a href="static.html">다음: 겨울에 문고리를 잡으면 왜 따끔할까</a></nav>
+</article><script>
+const $=i=>document.getElementById(i);let on=true,rev=false,t=0,raf=0;const rm=matchMedia('(prefers-reduced-motion: reduce)'),Lp=[[70,205],[70,45],[390,45],[390,205]],SG=[160,320,160,320],TT=960;
+const pos=d=>{d=((d%TT)+TT)%TT;for(let i=0;i<4;i++){if(d<=SG[i]){const a=Lp[i],b=Lp[(i+1)%4],k=d/SG[i];return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}d-=SG[i]}return Lp[0]};
+window.volt=()=>1.5*$('nb').value*(rev?-1:1);
+function draw(){const n=+$('nb').value,V=volt(),h=n*34,y0=125-h/2;let s='<rect x="70" y="45" width="320" height="160" fill="none" stroke="#b4b4b4" stroke-width="4"/>';
+if(!on)s+='<rect x="205" y="38" width="50" height="14" fill="#fff"/><path d="M205 45L245 22" stroke="#0a0a0a" stroke-width="4"/>';
+for(let i=0;i<30;i++){const p=pos(i*32+t);if(!on&&p[1]<50&&p[0]>200&&p[0]<260)continue;s+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#2563eb"/>`}
+for(let i=0;i<n;i++){const y=y0+i*34;s+=`<rect x="50" y="${y}" width="40" height="32" fill="#222"/><rect x="50" y="${rev?y+22:y}" width="40" height="10" fill="#f28b6b"/>`}
+s+=`<text x="26" y="${y0+12}" text-anchor="middle" font-size="18" font-weight="700">${rev?'−':'+'}</text><text x="26" y="${y0+h-2}" text-anchor="middle" font-size="18" font-weight="700">${rev?'+':'−'}</text><text x="70" y="30" text-anchor="middle" font-size="16" font-weight="700">A</text><text x="70" y="234" text-anchor="middle" font-size="16" font-weight="700">B</text><circle cx="390" cy="125" r="27" fill="#fff" stroke="#0a0a0a" stroke-width="2.5"/><circle cx="390" cy="125" r="25" fill="#f2cf4a" opacity="${on?.25*n+.25:0}"/><text x="350" y="130" text-anchor="end" font-size="14">전구</text>`;$('bt').innerHTML=s;
+$('nbv').textContent=n+'개';$('sw').textContent=on?'선 끊기':'선 잇기';$('rv').setAttribute('aria-pressed',rev);
+$('bm').textContent=`A는 B보다 ${Math.abs(V).toFixed(1)}V ${V>0?'높다':'낮다'}. `+(on?'길이 이어져 있어서 전자가 −극에서 나와 전구를 지나 +극으로 간다.':'전압은 그대로지만 길이 끊겨서 전류는 0이다.')}
+function loop(){t+=(rev?1:-1)*$('nb').value*.55;draw();raf=on&&!rm.matches?requestAnimationFrame(loop):0}
+const kick=()=>{draw();if(on&&!raf&&!rm.matches)raf=requestAnimationFrame(loop)};$('nb').oninput=kick;$('sw').onclick=()=>{on=!on;kick()};$('rv').onclick=()=>{rev=!rev;kick()};kick();
+let up=true;window.conv=()=>{const d=$('du').value/100,k=up?1/(1-d):d;return[3.7*k,1/k]};
+function dc(){const [v,i]=conv();$('duv').textContent=$('du').value+'%';$('mD').setAttribute('aria-pressed',!up);$('mU').setAttribute('aria-pressed',up);const r=(n,x,w,c,u)=>`<div class="row cd"><span>${n}</span><div class="track"><i style="width:${w}%;background:${c}"></i></div><strong>${x}${u}</strong></div>`;
+$('dc').innerHTML=r('들어온 전압','3.7',3.7/18.5*100,'#b4b4b4','V')+r('나간 전압',v.toFixed(1),v/18.5*100,'#0a0a0a','V')+r('들어온 전류','1.0',10,'#b4b4b4','A')+r('나간 전류',i.toFixed(1),i*10,'#2563eb','A');$('dm').textContent=up?'켜져 있는 동안 코일에 에너지를 모으고, 끄는 순간 얹어서 내보낸다. 전압이 오른 만큼 전류는 줄어든다.':'켜져 있는 시간만큼만 나눠 보낸다. 코일과 커패시터가 깜빡임을 고르게 편다.'}
+$('du').oninput=dc;$('mD').onclick=()=>{up=false;dc()};$('mU').onclick=()=>{up=true;dc()};dc();
+</script></body></html>

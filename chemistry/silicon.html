@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>실리콘은 왜 전기가 통하다 말다 할까</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css"></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="hat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><path d="M0 0V7" stroke="#0a0a0a" stroke-width="2"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0a0a0a"/></marker><marker id="ari" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0a0a0a"/></marker><marker id="arl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6a3df0"/></marker></defs></svg><article>
+<nav class="top"><a href="index.html">화학</a> 2 / 4</nav>
+<h1>실리콘은 왜 전기가<br>통하다 말다 할까</h1>
+<p class="date">2026년 12월 24일</p>
+<p>반도체는 전기가 통하는 정도를 조절할 수 있는 물질이다. 그 조절이 무엇인지 알려면 원자끼리 어떻게 붙어 있는지부터 봐야 한다.</p>
+<h2>원자는 바깥 전자로 손을 잡는다</h2>
+<p>맨 바깥 껍질의 전자를 최외각 전자라고 한다. 다른 원자와 관계를 맺는 것은 이 전자들이다. 많은 원자는 바깥이 8개로 찼을 때 안정하다. 그래서 이웃과 전자를 하나씩 내놓고 함께 쓴다. 이걸 손을 맞잡는다고 생각하면 된다.</p>
+<div class="fig"><table class="t"><thead><tr><th class="d" aria-label="왼쪽은 원소, 위쪽은 구분"><i>구분</i><u>원소</u></th><th scope="col">바깥 전자</th><th scope="col">이웃 4개와 손을 잡으면</th></tr></thead><tbody><tr><th scope="row">붕소(B)</th><td>3개</td><td>하나가 모자란다</td></tr><tr><th scope="row">실리콘(Si)</th><td>4개</td><td>딱 맞는다</td></tr><tr><th scope="row">인(P)</th><td>5개</td><td>하나가 남는다</td></tr></tbody></table></div>
+<p>실리콘은 이웃 네 개와 손을 잡고, 그 모양이 끝없이 이어져 결정이 된다. 전자가 모두 손잡는 데 쓰여서 돌아다닐 전자가 거의 없다. 순수한 실리콘에 전기가 잘 안 통하는 이유다. 아래에서 가운데 원자를 바꿔 보자.</p>
+<div class="fig"><svg id="la" viewBox="0 0 460 270" style="display:block;width:100%;max-width:620px;height:auto" role="img" aria-label="실리콘 결정과 가운데에 끼운 원자"></svg><div class="ctl" style="justify-content:flex-start"><span class="seg"><button type="button" id="kS">실리콘 그대로</button><button type="button" id="kP">인 넣기</button><button type="button" id="kB">붕소 넣기</button></span></div><div style="margin-top:12px"><div><div class="lab"><label for="ht">온도</label><output id="htv"></output></div><input type="range" id="ht" min="0" max="6" step="1" value="0"></div></div><div class="ctl" style="justify-content:flex-start;gap:8px 20px"><button type="button" id="mv" class="go" style="margin:0">움직여 보기</button></div><p id="lm" aria-live="polite" style="margin:20px 0 0;min-height:3.5em"></p><p class="cap">원자 사이의 파란 점 두 개가 맞잡은 손이다. 큰 파란 점은 자유 전자, 분홍 고리는 빈자리다. 실제 결정은 입체이고, 개수는 보기 좋게 과장했다.</p></div>
+<h2>남거나, 모자라거나</h2>
+<p>인을 넣으면 전자가 하나 남아 돌아다닌다. −를 띤 전자가 많아졌으니 Negative의 N을 따서 N형이라고 한다.</p>
+<p>붕소를 넣으면 빈자리가 생긴다. 옆의 전자가 빈자리를 채우면 이번에는 그 옆이 빈다. 빈자리가 옮겨 다니는 것처럼 보여서 정공(hole)이라는 이름을 붙이고 +를 띤 알갱이처럼 다룬다. Positive의 P를 따서 P형이다. 이렇게 다른 원자를 조금 섞는 것이 도핑이다. N형과 P형을 나눠 놓고 게이트를 올리면 <a href="../semiconductor/transistor.html">트랜지스터</a>가 된다.</p>
+<h2>"원자는 가만히 있고 전자가 움직인다?"</h2>
+<p>원자는 가로수처럼 제자리에 있고, 그 사이를 전자가 지나간다. 다만 원자도 제자리에서 계속 떨고 있다. 이 떨림이 열이다.</p>
+<h2>"규소에 열을 주면 전기가 통한다던데"</h2>
+<p>맞다. 원자가 세게 떨면 전자 일부가 잡고 있던 손을 놓고 튀어나온다. 자유 전자와 빈자리가 한 쌍씩 생기고 둘 다 전기를 나른다. 위 그림에서 온도를 올리면 볼 수 있다.</p>
+<p>금속은 반대다. 자유 전자가 원래 많아서, 뜨거워지면 원자의 떨림이 길을 방해할 뿐이다.</p>
+<div class="fig"><table class="t"><thead><tr><th class="d" aria-label="왼쪽은 종류, 위쪽은 구분"><i>구분</i><u>종류</u></th><th scope="col">전자의 상태</th><th scope="col">예</th></tr></thead><tbody><tr><th scope="row">도체</th><td>자유 전자가 원래 많다</td><td>구리, 금</td></tr><tr><th scope="row">부도체</th><td>전자가 꽉 붙잡혀 있다</td><td>유리, 산화막</td></tr><tr><th scope="row">반도체</th><td>적지만 조절할 수 있다</td><td>실리콘</td></tr></tbody></table></div>
+<h2>그런데 칩은 열을 싫어한다</h2>
+<p>열은 원하는 곳만 골라서 줄 수 없다. 양도 적다. 방 온도의 순수한 실리콘에서는 원자 약 5조 개에 하나꼴로 전자가 튀어나온다. 도핑은 원자 수천에서 수백만 개에 하나꼴로 넣을 수 있고, 위치도 정할 수 있다.</p>
+<p>그래서 칩은 도핑과 전압으로 전기를 조절한다. 열은 오히려 방해가 된다. 전자가 자주 부딪혀 느려지고, 꺼야 할 곳에서도 전류가 샌다. CPU에 쿨러를 다는 이유다. 빛으로도 전자를 튀어나오게 할 수 있는데, 그걸 이용한 것이 태양전지다.</p>
+<h2>"아니 그럼 왜 실리콘을 쓰는 거야"</h2>
+<p>손을 잡는 세기가 적당해서다.</p>
+<div class="fig"><table class="t"><thead><tr><th class="d" aria-label="왼쪽은 손잡는 세기, 위쪽은 구분"><i>구분</i><u>손잡는 세기</u></th><th scope="col">어떻게 되나</th><th scope="col">예</th></tr></thead><tbody><tr><th scope="row">약하다</th><td>조금만 뜨거워도 전류가 샌다</td><td>게르마늄</td></tr><tr><th scope="row">적당하다</th><td>평소엔 막히고 도핑으로 조절된다</td><td>실리콘</td></tr><tr><th scope="row">아주 세다</th><td>전기가 거의 안 통한다</td><td>유리, 다이아몬드</td></tr></tbody></table></div>
+<p>최초의 트랜지스터는 게르마늄으로 만들었다. 그런데 열에 약했고, 표면에 생기는 산화막이 물에 녹았다. 실리콘을 산소와 함께 데우면 단단하고 전기를 잘 막는 산화막(SiO₂)이 표면에 딱 붙어 생긴다. 이 막이 오랫동안 게이트 아래의 절연막이었다. 요즘 첨단 칩은 여기에 다른 절연 재료를 더해 쓴다.</p>
+<p>게다가 흔하다. 지각의 약 28%가 실리콘이라 산소 다음으로 많다. 지름 30cm짜리 단결정도 키울 수 있고, 70년 동안 쌓인 장비와 기술이 모두 실리콘에 맞춰져 있다.</p>
+<h2>실리콘이 아닌 반도체</h2>
+<div class="fig"><table class="t"><thead><tr><th class="d" aria-label="왼쪽은 재료, 위쪽은 구분"><i>구분</i><u>재료</u></th><th scope="col">잘하는 것</th><th scope="col">쓰는 곳</th></tr></thead><tbody><tr><th scope="row">갈륨비소(GaAs)</th><td>전자가 빠르다</td><td>스마트폰 통신 칩</td></tr><tr><th scope="row">질화갈륨(GaN)</th><td>고전압, 고주파</td><td>고속 충전기, 기지국</td></tr><tr><th scope="row">실리콘카바이드(SiC)</th><td>고온, 고전압</td><td>전기차 전력 반도체</td></tr></tbody></table></div>
+<p>비싸고 큰 웨이퍼로 만들기 어려워서 CPU, GPU, 메모리는 여전히 실리콘이다.</p>
+<nav class="end"><a href="atom.html">이전 글</a><a href="voltage.html">다음: 전압을 건다는 건 무슨 뜻일까</a></nav>
+</article><script>
+const $=i=>document.getElementById(i),B=[],BR=[0,21,3,8,11,12],HP=[6,15,2,1,13,4],EP=[6,7,3,2,1,0,4,5];let kind='S',st=0;
+const ax=c=>40+c*95,ay=r=>40+r*95;for(let r=0;r<3;r++)for(let c=0;c<4;c++)B.push([ax(c)+47.5,ay(r),0]);for(let r=0;r<2;r++)for(let c=0;c<5;c++)B.push([ax(c),ay(r)+47.5,1]);
+window.carriers=()=>{const h=+$('ht').value;return[h+(kind=='P'),h+(kind=='B')]};
+function draw(){const h=+$('ht').value,open=new Set(BR.slice(0,h));if(kind=='B')open.add(HP[st%HP.length]);let s='';
+B.forEach(([x,y,v],i)=>{s+=v?`<path d="M${x} ${y-26}V${y+26}" stroke="#dcdcdc" stroke-width="14"/>`:`<path d="M${x-26} ${y}H${x+26}" stroke="#dcdcdc" stroke-width="14"/>`;[-7,7].forEach((d,k)=>{const cx=x+(v?0:d),cy=y+(v?d:0);s+=open.has(i)&&k?`<circle cx="${cx}" cy="${cy}" r="5" fill="#fff" stroke="#d9366f" stroke-width="2.5"/>`:`<circle cx="${cx}" cy="${cy}" r="4" fill="#2563eb"/>`})});
+for(let r=0;r<3;r++)for(let c=0;c<5;c++){const m=r==1&&c==2,k=m?kind:'S';s+=`<circle cx="${ax(c)}" cy="${ay(r)}" r="22" fill="${{S:'#c9d3df',P:'#cfdffc',B:'#fbe6ed'}[k]}" ${m&&kind!='S'?'stroke="#0a0a0a" stroke-width="2"':''}/><text x="${ax(c)}" y="${ay(r)+6}" text-anchor="middle" font-size="16" font-weight="600">${{S:'Si',P:'P',B:'B'}[k]}</text>`}
+const fr=(i,dx,dy)=>`<circle cx="${ax(i%4)+47.5+dx}" cy="${ay(i>>2)+47.5+dy}" r="8" fill="#2563eb"/>`;if(kind=='P')s+=fr(EP[st%8],-8,-6);for(let i=0;i<h;i++)s+=fr(EP[(i*3+1+st)%8],12,10);
+$('la').innerHTML=s;for(const k of 'SPB')$('k'+k).setAttribute('aria-pressed',k==kind);$('htv').textContent=h?'+'+h:'낮음';const [e,o]=carriers();$('mv').disabled=!(e+o);
+$('lm').textContent=`전기를 나르는 것: 자유 전자 ${e}개, 빈자리 ${o}개. `+(e+o==0?'모두 손을 잡고 있어서 전기가 거의 안 통한다.':h?'손을 놓친 전자와 그 빈자리가 한 쌍씩 생겼다.':kind=='P'?'인의 다섯 번째 전자가 남아 돌아다닌다.':'붕소 옆에 손을 못 잡은 자리가 생겼다. 옆 전자가 채우면 빈자리가 옮겨 간다.')}
+for(const k of 'SPB')$('k'+k).onclick=()=>{kind=k;st=0;draw()};$('ht').oninput=draw;$('mv').onclick=()=>{st++;draw()};draw();
+</script></body></html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>다음 말 맞히기로 어떻게 수학을 풀까</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css"></head>
+<body><article>
+<nav class="top"><a href="index.html">LLM</a> 1 / 4</nav>
+<h1>다음 말 맞히기로<br>어떻게 수학을 풀까</h1>
+<p class="date">2026년 12월 24일</p>
+<p>LLM이 하는 일은 하나다. 앞의 글을 읽고 <a href="attention.html">다음에 올 말을 고른다</a>. 고른 말을 뒤에 붙이고, 처음부터 다시 읽고, 또 고른다. 질문에 답하는 것도 시를 쓰는 것도 전부 이 반복이다.</p>
+<p>그런데 이걸로 수학 문제를 풀고, 사람이 못 풀던 문제의 답까지 찾는다. 그게 이상해서 파고들었다.</p>
+<h2>예측을 잘하려면 알아야 한다</h2>
+<p>추리소설의 마지막 문장 "범인은 ___"을 맞히려면 단서를 종합해야 한다. 347 × 29의 답도 통째로 외우기에는 문제가 너무 많으니, 계산하는 법을 익히는 편이 낫다. 시킨 일은 예측인데, 예측을 잘하려다 보니 다른 능력이 따라온다.</p>
+<h2>"올림수를 적어 가며 계산하는 이치네"</h2>
+<p>LLM이 토큰 하나를 쓸 때 할 수 있는 계산의 양은 정해져 있다. 답을 바로 쓰게 하면 암산을 시키는 셈이다. 풀이를 쓰면 방금 쓴 글이 다시 입력으로 들어가서, 어려운 문제 하나가 쉬운 문제 몇 개로 바뀐다.</p>
+<div class="fig"><div class="eq">347 × 30 = 10410<br>한 번 더 곱했으니 347을 뺀다<br>10410 − 347 = 10063</div><p class="cap">한 줄을 쓸 때마다 앞줄을 다시 읽는다. 쓰다가 이상하면 이어서 고쳐 쓴다.</p></div>
+<p>사람은 종이에 안 적고도 오래 생각할 수 있지만, LLM은 보통 더 생각하려면 더 써야 한다. 앞줄이 틀린 걸 모르고 지나가면 뒤가 줄줄이 틀리는 것은 사람과 똑같다.</p>
+<h2>"안 해 본 조합을 해 보고 빠르게 검증하는 건가"</h2>
+<p>답이 없는 문제에서는 LLM이 될 법한 후보를 내고, 프로그램이나 사람이 맞는지 확인한다. 틀리면 결과를 보고 고친다. 많이 틀려도 하나만 맞으면 발견이 된다. AlphaEvolve는 이렇게 4×4 복소수 행렬의 곱셈을 49번에서 48번으로 줄였다.</p>
+<p>아무 조합이나 다 해 보는 것은 아니다. 바둑판만 해도 한 자리에 흰돌, 검은돌, 빈칸이 올 수 있어서 3<sup>361</sup>가지다. 규칙에 맞는 것만 세어도 이렇다.</p>
+<div class="fig"><div class="row cd"><span>우주의 원자</span><div class="track"><i class="ba" style="width:22.22222222222222%"></i></div><strong>10<sup>80</sup></strong></div><div class="row cd"><span>바둑판 모양</span><div class="track"><i class="ba" style="width:47.22222222222222%"></i></div><strong>10<sup>170</sup></strong></div><div class="row cd"><span>두는 순서</span><div class="track"><i class="bb" style="width:100.0%"></i></div><strong>10<sup>360</sup></strong></div><p class="cap">막대는 0의 개수를 비교한 것이다. 두는 순서는 어림값이다.</p></div>
+<p>그래서 학습으로 얻은 직관이 필요하다. 될 법한 쪽을 먼저 고르고, 검증하고, 고친다. 신약처럼 확인에 몇 년이 걸리는 문제에서는 이 방법이 힘을 못 쓴다.</p>
+<h2>"명령어에 살이 붙네"</h2>
+<p>질문이든 명령이든 LLM에게는 앞에 놓인 글이다. "시를 써 줘" 다음에는 시가 온다는 것을 추가 훈련으로 배웠다. 그리고 내가 한마디만 입력해도 실제로 들어가는 글은 훨씬 길다.</p>
+<div class="fig"><div class="pile"><div>기본 지침</div><div>쓸 수 있는 도구 목록</div><div>현재 폴더, 날짜</div><div>지금까지의 대화</div><div class="me">파일 지워 줘</div></div><p class="cap">이걸 이어진 글 하나로 읽는다. "그 파일"이라고만 해도 알아듣는 이유다.</p></div>
+<h2>파일은 누가 지우나</h2>
+<p>LLM은 글만 쓴다. 파일을 지울 때는 지워 달라는 주문서를 쓰고, Claude Code 같은 프로그램이 읽고 실행한다. 결과가 다시 글로 돌아오면 그걸 읽고 다음 말을 쓴다. LLM은 주문서를 쓰는 사람이고 프로그램이 주방이다.</p>
+<h2>그래도 틀린다</h2>
+<p>모르는 것도 그럴듯하게 말한다. 학습한 뒤에 생긴 일은 찾아보지 않으면 모른다. <a href="long.html">한 번에 읽을 수 있는 양에도 한도가 있다</a>. 상대성이론처럼 생각의 틀을 새로 만든 사례는 아직 못 들어 봤다.</p>
+<nav class="end"><span></span><a href="attention.html">다음: LLM은 다음 단어를 어떻게 고를까</a></nav>
+</article></body></html>

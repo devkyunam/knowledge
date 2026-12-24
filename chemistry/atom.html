@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>원자, 원소, 분자는 뭐가 다를까</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css"></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="hat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><path d="M0 0V7" stroke="#0a0a0a" stroke-width="2"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0a0a0a"/></marker><marker id="ari" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0a0a0a"/></marker><marker id="arl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6a3df0"/></marker></defs></svg><article>
+<nav class="top"><a href="index.html">화학</a> 1 / 4</nav>
+<h1>원자, 원소, 분자는<br>뭐가 다를까</h1>
+<p class="date">2026년 12월 24일</p>
+<p>반도체를 공부하다가 이온 주입에서 막혔다. 사실은 전자, 원자, 분자를 잘 몰랐다. 그래서 칩을 이해하는 데 필요한 만큼만 먼저 정리한다.</p>
+<h2>원자는 핵과 전자로 되어 있다</h2>
+<p>물질을 잘게 나누다 보면 원자가 나온다. 가운데에 무거운 핵이 있고, 그 둘레에 아주 가벼운 전자가 있다. 핵 속의 양성자는 +, 전자는 −를 띤다. 핵에는 전기를 띠지 않는 중성자도 있다.</p>
+<p>평소에는 양성자와 전자의 수가 같아서 +와 −가 딱 상쇄된다. 숫자를 바꿔 보자.</p>
+<div class="fig"><div class="two"><div><svg id="at" viewBox="-150 -150 300 300" style="display:block;width:100%;max-width:380px;height:auto" role="img" aria-label="원자의 핵과 전자껍질"></svg></div><div><div><div class="lab"><label for="pn">양성자</label><output id="pnv"></output></div><input type="range" id="pn" min="1" max="18" step="1" value="14"></div><div style="height:16px"></div><div><div class="lab"><label for="en">전자</label><output id="env"></output></div><input type="range" id="en" min="0" max="18" step="1" value="14"></div><div class="ctl" style="justify-content:flex-start;gap:8px 20px"><button type="button" id="nt">전자를 양성자 수에 맞추기</button></div><p id="am" aria-live="polite" style="margin:20px 0 0"></p></div></div><p class="cap">파란 점이 전자다. 전자는 안쪽 껍질부터 2개, 8개, 8개까지 찬다. 실제 전자는 이렇게 줄 맞춰 도는 게 아니라 핵 둘레에 퍼져 있지만, 개수를 세기에는 이 그림이 편하다.</p></div>
+<h2>"원소와 원자는 또 뭐가 다르지"</h2>
+<p>원자는 알갱이 하나고, 원소는 알갱이의 종류다. 양성자가 몇 개인지가 종류를 정한다. 양성자가 14개면 무조건 실리콘이고 15개면 무조건 인이다. 레고로 생각하니 한 번에 정리됐다.</p>
+<div class="fig"><svg viewBox="0 0 460 170" role="img" aria-label="원자는 블록 한 개, 원소는 블록의 종류, 분자는 조립한 것" style="display:block;width:100%;max-width:680px;height:auto"><rect x="54" y="63" width="12" height="7" fill="#c9d3df"/><rect x="48" y="70" width="24" height="30" fill="#c9d3df"/><text x="60" y="90" text-anchor="middle" font-size="13" font-weight="600">H</text><rect x="202" y="33" width="12" height="7" fill="#c9d3df"/><rect x="196" y="40" width="24" height="30" fill="#c9d3df"/><text x="208" y="60" text-anchor="middle" font-size="13" font-weight="600">H</text><rect x="190" y="85" width="12" height="7" fill="#f28b6b"/><rect x="214" y="85" width="12" height="7" fill="#f28b6b"/><rect x="184" y="92" width="48" height="30" fill="#f28b6b"/><text x="208" y="112" text-anchor="middle" font-size="13" font-weight="600">O</text><rect x="372" y="63" width="12" height="7" fill="#f28b6b"/><rect x="396" y="63" width="12" height="7" fill="#f28b6b"/><rect x="366" y="70" width="48" height="30" fill="#f28b6b"/><text x="390" y="90" text-anchor="middle" font-size="13" font-weight="600">O</text><rect x="372" y="32" width="12" height="7" fill="#c9d3df"/><rect x="366" y="39" width="24" height="30" fill="#c9d3df"/><text x="378" y="59" text-anchor="middle" font-size="13" font-weight="600">H</text><rect x="396" y="32" width="12" height="7" fill="#c9d3df"/><rect x="390" y="39" width="24" height="30" fill="#c9d3df"/><text x="402" y="59" text-anchor="middle" font-size="13" font-weight="600">H</text><path d="M390 32V69M366 69.5H414" stroke="#fff" stroke-width="2"/><text x="60" y="146" text-anchor="middle" font-size="15" font-weight="600">원자</text><text x="60" y="165" text-anchor="middle" font-size="13" style="fill:#6e6e6e">블록 한 개</text><text x="208" y="146" text-anchor="middle" font-size="15" font-weight="600">원소</text><text x="208" y="165" text-anchor="middle" font-size="13" style="fill:#6e6e6e">블록의 종류</text><text x="390" y="146" text-anchor="middle" font-size="15" font-weight="600">분자</text><text x="390" y="165" text-anchor="middle" font-size="13" style="fill:#6e6e6e">조립한 것</text></svg><p class="cap">물(H₂O) 분자 하나는 원자로 세면 3개, 원소로 세면 수소와 산소 2종류다.</p></div>
+<p>주기율표는 원소의 목록이고 지금까지 118종이 있다. "웨이퍼는 실리콘으로 되어 있다"는 종류 이야기고, "웨이퍼 한 장에 실리콘 원자가 약 10<sup>24</sup>개 있다"는 개수 이야기다.</p>
+<h2>이온은 전기를 띤 원자</h2>
+<p>위 그림에서 전자만 하나 빼 보자. 양성자가 하나 더 많아져 전체가 +가 된다. 이렇게 전자를 잃거나 얻어 전기를 띤 원자를 이온이라고 한다. 잃으면 양이온(+), 얻으면 음이온(−)이다.</p>
+<p>전기를 띠면 <a href="voltage.html">전압</a>으로 밀고 당길 수 있고, 움직이는 이온은 자석으로 휘게 할 수도 있다. 칩을 만들 때 <a href="../semiconductor/patterning.html">이온을 총알처럼 쏘아 넣는</a> 것이 이래서 가능하다.</p>
+<h2>"원자가 다른 원소로 변해 버리는 상황도 있나?"</h2>
+<p>일상에서는 없다. 불에 타고, 녹고, 깎이는 화학 반응은 모두 바깥 전자를 주고받는 일이다. 핵은 그대로다. 그래서 실리콘은 모래(SiO₂) 속에 있든 기체(SiF₄)가 되든 계속 실리콘이다.</p>
+<p>핵을 건드리면 바뀐다. 이걸 핵반응이라고 한다. 오가는 에너지가 화학 반응의 수백만 배쯤 된다.</p>
+<div class="fig"><table class="t"><thead><tr><th class="d" aria-label="왼쪽은 현상, 위쪽은 구분"><i>구분</i><u>현상</u></th><th scope="col">무슨 일이 생기나</th><th scope="col">예</th></tr></thead><tbody><tr><th scope="row">방사성 붕괴</th><td>핵이 저절로 바뀐다</td><td>우라늄</td></tr><tr><th scope="row">핵분열</th><td>큰 핵이 쪼개진다</td><td>원자력 발전</td></tr><tr><th scope="row">핵융합</th><td>작은 핵이 합쳐진다</td><td>태양</td></tr></tbody></table></div>
+<p>반도체에도 드문 예가 있다. 실리콘 기둥을 원자로에 넣고 중성자를 쬐면 일부 실리콘이 인으로 바뀐다. 중성자 변환 도핑(NTD)이라고 하고, 기둥 전체에 인이 고르게 퍼져서 고전압용 반도체에 쓴다.</p>
+<nav class="end"><span></span><a href="silicon.html">다음: 실리콘은 왜 전기가 통하다 말다 할까</a></nav>
+</article><script>
+const $=i=>document.getElementById(i),EL=['','수소(H)','헬륨(He)','리튬(Li)','베릴륨(Be)','붕소(B)','탄소(C)','질소(N)','산소(O)','플루오린(F)','네온(Ne)','나트륨(Na)','마그네슘(Mg)','알루미늄(Al)','실리콘(Si)','인(P)','황(S)','염소(Cl)','아르곤(Ar)'];
+function draw(){const p=+$('pn').value,e=+$('en').value;let left=e,out=0,s='';[2,8,8].forEach((c,k)=>{const n=Math.min(c,left);left-=n;const R=58+k*36;if(n)out=n;s+=`<circle r="${R}" fill="none" stroke="#dcdcdc"/>`;for(let i=0;i<n;i++){const a=i/n*6.2832-1.5708;s+=`<circle cx="${R*Math.cos(a)}" cy="${R*Math.sin(a)}" r="6" fill="#2563eb"/>`}});
+const d=p-e,sg=d>0?'+'+d:d<0?'−'+(-d):'0';s+=`<circle r="32" fill="#f28b6b"/><text text-anchor="middle" y="7" font-size="20" font-weight="700">+${p}</text>`;$('at').innerHTML=s;$('pnv').textContent=p+'개';$('env').textContent=e+'개';
+$('am').innerHTML=`<b>${EL[p]}</b>, 전체 전기 ${sg}<br>${d==0?'+와 −가 같아서 전기를 띠지 않는다.':d>0?`전자가 ${d}개 모자란 양이온이다.`:`전자가 ${-d}개 더 많은 음이온이다.`}${e?` 맨 바깥 전자는 ${out}개.`:''}`}
+$('pn').oninput=$('en').oninput=draw;$('nt').onclick=()=>{$('en').value=$('pn').value;draw()};draw();
+</script></body></html>

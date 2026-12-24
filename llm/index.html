@@ -1,15 +1,17 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>눌러 보며 배우는 LLM</title><meta name="description" content="LLM이 글을 쓰는 원리를 그림과 시뮬레이션으로 배우는 한국어 학습 자료">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e8f1f8);--soft:light-dark(#4a5d75,#9fb4c8);--sky:light-dark(#4fb3e8,#14395a);--panel:light-dark(#eef7fd,#102236);--acc:light-dark(#c94f00,#ff8a35)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
-header,main{padding:clamp(28px,5vw,60px) max(5vw,16px)}header{background:var(--sky)}.wrap{max-width:860px;margin:0 auto}
-h1{font:800 clamp(30px,5vw,48px)/1.15 Outfit,"Noto Sans KR",sans-serif;margin:0 0 12px}p{margin:0;max-width:60ch;font-size:17px}
-ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}a{display:flex;gap:20px;align-items:center;background:var(--panel);color:var(--ink);text-decoration:none;border-radius:14px;padding:20px;border:2px solid transparent}
-a:hover,a:focus-visible{border-color:var(--acc);outline:none}a b{font:600 34px/1 Outfit,sans-serif;color:var(--acc);min-width:28px}strong{display:block;font-size:20px;font-weight:800}
-.note{color:var(--soft);font-size:14px;margin-top:22px}
-</style></head><body><header><div class="wrap"><h1>눌러 보며 배우는 LLM</h1><p>LLM이 어떻게 글을 읽고 쓰는지, 수식 대신 그림과 시뮬레이션으로 따라갑니다. 1번부터 순서대로 보면 좋습니다.</p></div></header>
-<main><div class="wrap"><ol><li><a href="how-llm-works.html"><b>1</b><span><strong>LLM이 글을 쓰는 원리</strong>한 마디씩 쓰기, 어려운 문제 풀기, 명령 처리, 긴 대화 다루기까지 전체 그림을 봅니다.</span></a></li><li><a href="mixing-meaning.html"><b>2</b><span><strong>"배"는 무슨 뜻일까?</strong>앞말의 뜻을 비율대로 섞어 먹는 배, 타는 배, 사람의 배를 구별합니다.</span></a></li><li><a href="attention.html"><b>3</b><span><strong>"어제 버스를" 다음에 올 말은?</strong>Q, K, V부터 다음 단어 고르기까지 여섯 단계를 숫자로 따라갑니다.</span></a></li><li><a href="training.html"><b>4</b><span><strong>특징은 어떻게 저절로 생길까?</strong>작은 모델을 직접 학습시켜 비슷한 단어끼리 모이는 모습을 봅니다.</span></a></li></ol><p class="note">Claude와 대화하며 공부한 내용을 정리한 자료입니다. 숫자와 특징 이름은 대부분 이해를 돕기 위한 예시입니다.</p></div></main></body></html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LLM · Note.</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="style.css">
+<style>ol{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--head)}li a{display:block;text-decoration:none;padding:28px 0;border-bottom:1px solid var(--line)}li b{display:block;font-size:24px;font-weight:600;letter-spacing:-.035em;line-height:1.4}li span{color:var(--dim);font-size:16px}li a:hover b{text-decoration:underline;text-decoration-thickness:2px}.sort{display:flex;align-items:center;gap:8px;margin:20px 0 0 auto;padding:10px 0;border:0;background:none;color:var(--head);font:600 16px/24px inherit;font-family:inherit;letter-spacing:-.02em;cursor:pointer}
+.sort .w{display:block;height:24px;overflow:hidden}.sort .w i{display:block;height:24px;font-style:normal;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.sort svg{width:12px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.sort.new .w i{transform:translateY(-24px)}.sort.new svg{transform:rotate(180deg)}.sort:focus-visible{outline:2px solid var(--head);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.sort .w i,.sort svg{transition:none}}
+ol{margin-top:4px}li a{display:grid;grid-template-columns:44px 1fr;align-items:baseline}li a::before{content:attr(data-n);color:var(--dim);font-size:18px;font-variant-numeric:tabular-nums}li a span{grid-column:2}</style></head>
+<body><article><nav class="top"><a href="../index.html">Note.</a></nav><h1>LLM</h1><button type="button" class="sort" aria-label="글 순서, 지금 처음순"><span class="w" aria-hidden="true"><i>처음순</i><i>최신순</i></span><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 2v12M2 10l4 4 4-4"/></svg></button><ol><li data-day="2026-12-24"><a href="how.html" data-n="1"><b>다음 말 맞히기로 어떻게 수학을 풀까</b><span>예측, 풀이 쓰기, 검증, 명령과 도구</span></a></li><li data-day="2026-12-24"><a href="attention.html" data-n="2"><b>LLM은 다음 단어를 어떻게 고를까</b><span>벡터, Q·K·V, 참고 비율, 캐시, 96층</span></a></li><li data-day="2026-12-24"><a href="training.html" data-n="3"><b>특징은 누가 만들었을까</b><span>다음 말 맞히기, 특징, 금문교, 인젝션</span></a></li><li data-day="2026-12-24"><a href="long.html" data-n="4"><b>대화가 길어지면 생기는 일</b><span>캐싱, 비용, 컴팩트, 파일로 남기기</span></a></li></ol></article><script>
+{const ol=document.querySelector('ol'),b=document.querySelector('.sort'),n=l=>+l.firstChild.dataset.n,still=matchMedia('(prefers-reduced-motion:reduce)');
+b.onclick=()=>{const late=b.classList.toggle('new'),li=[...ol.children],y=new Map(li.map(l=>[l,l.getBoundingClientRect().top]));
+b.setAttribute('aria-label','글 순서, 지금 '+(late?'최신순':'처음순'));
+li.forEach(l=>l.getAnimations().forEach(a=>a.cancel()));
+li.sort((p,q)=>late?q.dataset.day.localeCompare(p.dataset.day)||n(q)-n(p):n(p)-n(q)).forEach(l=>ol.append(l));
+if(!still.matches)li.forEach((l,i)=>{const d=y.get(l)-l.getBoundingClientRect().top;if(d)l.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:480,delay:i*18,fill:'backwards',easing:'cubic-bezier(.2,.8,.2,1)'})})}}
+</script></body></html>

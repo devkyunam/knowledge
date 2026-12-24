@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>회로는 어떻게 새길까</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css"></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="hat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><path d="M0 0V7" stroke="#0a0a0a" stroke-width="2"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0a0a0a"/></marker><marker id="ari" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0a0a0a"/></marker><marker id="arl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6a3df0"/></marker></defs></svg><article>
+<nav class="top"><a href="index.html">반도체</a> 2 / 6</nav>
+<h1>회로는 어떻게<br>새길까</h1>
+<p class="date">2026년 12월 24일</p>
+<p>칩은 3D 프린터처럼 한 층씩 쌓아 만든다. 다만 필요한 곳에만 뿌리는 게 아니라, 전체에 깔고 필요 없는 곳을 깎는다. 맨 위 마스크의 칸을 눌러 구멍을 바꾸고 단계를 넘겨 보자.</p>
+<div class="fig"><svg id="lith" viewBox="0 0 920 330" style="display:block;width:100%;height:auto" role="group" aria-label="웨이퍼 단면. 마스크 칸을 누르면 구멍이 바뀐다"></svg>
+<div class="ctl" id="lk" style="justify-content:flex-start;gap:4px 20px"></div><p id="lt" style="min-height:3.5em;margin:20px 0 0" aria-live="polite"></p><button class="go" id="ln" type="button" style="margin:12px 0 0">다음 단계</button><p class="cap">마스크의 검은 칸은 막힌 곳, 빈칸은 구멍이다. 주황은 감광액, 노랑은 막, 회색은 실리콘, 파랑은 원자를 넣은 자리다.</p></div>
+<h2>막을 깐다</h2>
+<p>첫 단계는 증착이다. 한 번에 한 가지 재료를 웨이퍼 전체에 고르게 깐다. 아직 무늬는 없다. 차가운 유리창에 김이 서리는 것과 비슷하고, 두께는 원자 몇 층에서 수백 나노미터다. 재료를 가져오는 방법은 여러 가지다.</p>
+<div class="fig"><table class="t"><thead><tr><th class="d" aria-label="왼쪽은 방법, 위쪽은 구분"><i>구분</i><u>방법</u></th><th scope="col">재료의 상태</th><th scope="col">붙이는 법</th></tr></thead><tbody><tr><th scope="row">CVD</th><td>기체</td><td>열이나 플라스마로 반응시켜 쌓는다</td></tr><tr><th scope="row">ALD</th><td>기체</td><td>원자 한 층씩 끊어서 쌓는다</td></tr><tr><th scope="row">스퍼터링</th><td>고체 금속</td><td>때려서 튀어나온 원자를 붙인다</td></tr><tr><th scope="row">도금</th><td>액체</td><td>전기로 구리를 붙인다</td></tr></tbody></table></div>
+<p>잘 안 붙는 재료 사이에는 양면테이프 같은 층을 끼운다. 구리를 깔기 전에는 구리가 스며드는 것을 막는 장벽층과, 도금이 시작될 씨앗층을 먼저 깐다.</p>
+<h2>감광액을 바른다</h2>
+<p>감광액은 빛에 반응하는 플라스틱 용액이다. 웨이퍼를 빠르게 돌리면서 떨어뜨리면 얇게 퍼진다. 구우면 수십에서 수백 나노미터짜리 고체 막이 되어서 웨이퍼를 옮겨도 흐트러지지 않는다.</p>
+<p>빛을 받은 곳에서는 산이 생긴다. 다시 한번 구우면 산이 주변을 바꿔서, 그 부분만 현상액에 녹게 된다. 반대로 빛을 안 받은 쪽이 녹는 감광액도 있다.</p>
+<h2>빛으로 찍는다</h2>
+<p>회로 모양이 그려진 판이 마스크다. 모양자를 대고 색칠하듯, 마스크를 통과한 빛이 닿은 곳만 바뀐다. 실제로는 영사기를 거꾸로 쓰듯 4분의 1로 줄여서, 웨이퍼 위에 도장 찍듯 한 칸씩 찍는다. 이 단계가 노광이다.</p>
+<p>빛의 파장이 짧을수록 가는 선을 그린다. 가장 미세한 층에는 EUV(극자외선)를 쓴다. EUV는 유리에도 흡수되어서 렌즈 대신 거울로 모으고, 마스크도 빛을 통과시키지 않고 반사한다. 찍는 동안에는 나노미터 단위로 꼼짝하지 않아야 한다.</p>
+<h2>마스크 한 벌에 수백억 원</h2>
+<p>일반 마스크는 가로세로 약 15cm인 석영 유리판에 크롬으로 무늬를 그린 것이다. 층마다 무늬가 달라서 칩 하나에 수십 장이 필요하다. 최신 3나노 공정은 한 벌에 1,000만~4,000만 달러라는 추정이 많다. 설계를 고치면 바뀐 층의 마스크만 다시 만든다.</p>
+<p>마스크와 설계는 처음에 한 번 드는 돈이다. 칩을 많이 만들수록 그 돈이 잘게 나뉜다. 대량 생산이 싼 이유다.</p>
+<h2>현상과 식각은 다르다</h2>
+<p>둘 다 구멍을 내지만 뚫는 대상이 다르다. 현상은 감광액에 구멍을 내고, 식각은 그 구멍으로 드러난 막을 깎는다. 현상까지는 잘못 찍혔어도 감광액을 벗기고 다시 할 수 있다. 식각을 하고 나면 되돌리기 어렵다.</p>
+<h2>식각은 긁는 게 아니라 떼어 내는 것</h2>
+<p>식각용 기체에 강한 전기를 주면 기체가 쪼개져 다른 물질과 잘 반응하는 상태가 된다. 고체, 액체, 기체 다음의 네 번째 상태, 플라스마다. 플라스마가 막의 원자와 결합하면 새로운 기체가 되고, 그 기체를 펌프로 빨아낸다. 실리콘을 깎을 때는 SiF₄라는 기체가 나온다. 달걀 껍데기가 식초에 녹는 것과 비슷하다.</p>
+<p>이온을 위에서 아래로 곧게 때려서 옆으로는 덜 파이게 한다. 원하는 막은 잘 깎고 아래층과 감광액은 덜 깎는 기체를 고르는데, 그 차이를 선택비라고 한다. 다 파이면 플라스마의 빛이 달라져서, 그걸 보고 멈춘다. 가장 정밀한 방식은 원자 한 층씩 깎는 ALE다. Etched라는 회사 이름도 식각(etch)에서 왔다.</p>
+<h2>이온을 쏘아 넣는다</h2>
+<p>이온 주입은 붕소나 인을 실리콘에 박아 넣는 단계다. 보통 원자는 전기를 띠지 않아서 밀 방법이 없다. 전자를 떼어 <a href="../chemistry/atom.html">이온</a>으로 만들면 <a href="../chemistry/voltage.html">전압</a>으로 가속할 수 있다. 자석으로 원하는 이온만 골라낸 다음 고전압으로 쏜다.</p>
+<p>깊이는 전압이, 양은 이온의 개수가 정한다. 직접 바꿔 보자.</p>
+<div class="fig"><svg id="imp" viewBox="0 0 460 250" style="display:block;width:100%;max-width:620px;height:auto" role="img" aria-label="감광액 사이의 구멍으로 들어간 이온이 실리콘 속에 박힌 모습"></svg><div class="two" style="margin-top:28px"><div><div class="lab"><label for="ev">전압(깊이)</label><output id="evv"></output></div><input type="range" id="ev" min="1" max="10" step="1" value="5"></div><div><div class="lab"><label for="ds">이온 개수(양)</label><output id="dsv"></output></div><input type="range" id="ds" min="10" max="90" step="10" value="40"></div></div><div class="ctl" style="justify-content:flex-start;gap:8px 20px"><button type="button" id="an" class="go" style="margin:0">열처리하기</button></div><p id="im" aria-live="polite" style="margin:20px 0 0;min-height:3.5em"></p><p class="cap">주황은 감광액, 파랑은 박힌 이온, 옅은 점은 실리콘 원자다. 숫자는 비교용으로 정한 값이다.</p></div>
+<p>쏜 직후에는 이온이 부딪히고 지나간 자리의 결정이 망가져 있다. 짧고 뜨겁게 열처리하면 배열이 회복되고, 박힌 원자도 실리콘 자리에 앉아야 비로소 일을 한다. 이 열처리를 어닐링이라고 한다. 넣은 원자가 무슨 일을 하는지는 <a href="../chemistry/silicon.html">도핑</a>에서 이어진다.</p>
+<h2>위로 갈수록 조건이 까다롭다</h2>
+<p>층을 올릴수록 표면이 울퉁불퉁해지고, 층끼리 어긋난 오차가 쌓인다. 아래층이 상하지 않게 온도도 낮춰야 한다. 그래서 중간중간 CMP로 평평하게 간다. 그래도 가장 미세한 층은 맨 아래의 트랜지스터 층이고, 위쪽 전선은 점점 굵어진다.</p>
+<p>막 입히기, 감광액, 노광, 현상, 식각, 감광액 제거, 필요하면 이온 주입, 그리고 CMP. 이게 한 층이고, 이걸 수십 층 되풀이한다.</p>
+<nav class="end"><a href="chip-making.html">이전 글</a><a href="transistor.html">다음: 트랜지스터는 어떻게 켜질까</a></nav>
+</article><script>
+const $=i=>document.getElementById(i),N=9,X=i=>10+i*100;let mask=[0,1,0,0,1,0,0,1,0],k=0;
+const ST=[['막 입히기','재료를 기체로 흘려 실리콘 위에 얇은 막을 입힌다.'],['감광액','빛에 반응하는 약을 막 위에 고르게 바른다.'],['노광','빛을 쏜다. 마스크의 구멍 아래만 빛을 받아 보라색으로 바뀌었다.'],['현상','빛 받은 감광액을 씻어 낸다. 그 아래 막이 드러난다.'],['식각','드러난 막만 깎는다. 감광액이 덮은 곳은 남는다.'],['감광액 제거','감광액을 벗긴다. 막에 회로 모양만 남았다.'],['이온 주입','원자를 쏘아 넣는다. 구멍 아래 실리콘만 성질이 바뀌었다.']];
+const cell=i=>{const h=!!mask[i];return{film:!(k>=4&&h),resist:k>=1&&k<=4&&!(k>=3&&h),lit:k==2&&h,doped:k==6&&h}};
+const box=(i,y,h,f,e='')=>`<rect x="${X(i)}" y="${y}" width="100.5" height="${h}" fill="${f}" ${e}/>`;
+const ray=(i,a,b)=>[32,68].map(d=>`<path d="M${X(i)+d} ${a}V${b}" stroke="${k==2?'#6a3df0':'#0a0a0a'}" stroke-width="2" marker-end="url(#${k==2?'arl':'ar'})"/>`).join('');
+function flip(i){mask[i]=1-mask[i];draw();$('lith').querySelectorAll('[role=button]')[i].focus()}
+function draw(){let s='';for(let i=0;i<N;i++){const c=cell(i),top=c.resist?130:c.film?170:210;
+s+=box(i,210,110,'#c9d3df');if(c.doped)s+=`<rect x="${X(i)+4}" y="210" width="92" height="42" fill="#2563eb"/>`;
+if(c.film)s+=box(i,170,40,'#f2cf4a');if(c.resist)s+=box(i,130,40,c.lit?'#6a3df0':'#f28b6b');
+if(k==2&&mask[i])s+=ray(i,2,124);if(k==4)s+=ray(i,66,top-6);
+if(k==6)s+=[25,50,75].map((d,j)=>`<circle cx="${X(i)+d}" cy="${mask[i]?100+j*32:80+j*30}" r="5" fill="#2563eb"/>`).join('');
+s+=`<g role="button" tabindex="0" aria-pressed="${!!mask[i]}" aria-label="마스크 ${i+1}번 칸 구멍" style="cursor:pointer" onclick="flip(${i})" onkeydown="if(event.key=='Enter'||event.key==' '){event.preventDefault();flip(${i})}"><rect x="${X(i)}" y="0" width="100" height="64" fill="transparent"/><rect x="${X(i)+1}" y="24" width="98" height="20" fill="${mask[i]?'transparent':'#0a0a0a'}" stroke="${mask[i]?'#b4b4b4':'#0a0a0a'}" ${mask[i]?'stroke-dasharray="5 5"':''} opacity="${k==2?1:.55}"/></g>`}
+$('lith').innerHTML=s;$('lk').innerHTML='<span class="seg" style="flex-wrap:wrap">'+ST.map((x,i)=>`<button type="button" aria-pressed="${i==k}" onclick="k=${i};draw()">${x[0]}</button>`).join('')+'</span>';$('lt').textContent=ST[k][1];$('ln').textContent=k<6?'다음 단계':'다음 층 시작'}
+$('ln').onclick=()=>{k=(k+1)%7;draw()};draw();
+</script><script>
+{const $=i=>document.getElementById(i);let done=false;
+const rn=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+function draw(){const V=+$('ev').value,N=+$('ds').value,r=rn(11),g=()=>(r()+r()+r()-1.5)/1.5;let s='<rect x="10" y="60" width="440" height="180" fill="#e6ecf3"/>';
+const depth=60+V*13,inW=x=>x>150&&x<310;
+for(let y=70;y<236;y+=16)for(let x=20;x<450;x+=16){const hit=!done&&inW(x)&&y<depth+22;s+=`<circle cx="${x+(hit?g()*9:0)}" cy="${y+(hit?g()*9:0)}" r="2.6" fill="#93a5bb"/>`}
+s+='<rect x="10" y="26" width="140" height="34" fill="#f28b6b"/><rect x="310" y="26" width="140" height="34" fill="#f28b6b"/>';
+const used=new Set();for(let i=0;i<N;i++){let x=158+r()*144,y=Math.max(66,Math.min(234,depth+g()*(8+V*3)));if(done){let a=0,b=0,best=1e9;for(let c=9;c<=17;c++)for(let e=0;e<=10;e++){if(used.has(c+','+e))continue;const d=(20+c*16-x)**2+(70+e*16-y)**2;if(d<best){best=d;a=c;b=e}}used.add(a+','+b);x=20+a*16;y=70+b*16}s+=`<circle cx="${x}" cy="${y}" r="4" fill="#2563eb"/>`}
+for(let i=0;i<8;i++)s+=`<circle cx="${28+i*15}" cy="${32+(i*7)%10}" r="4" fill="#2563eb"/><circle cx="${328+i*15}" cy="${32+(i*5)%10}" r="4" fill="#2563eb"/>`;
+for(const x of [190,230,270])s+=`<path d="M${x} 2V50" stroke="#0a0a0a" stroke-width="2" marker-end="url(#ar)"/>`;
+$('imp').innerHTML=s;$('evv').textContent=V;$('dsv').textContent=N+'개';$('an').textContent=done?'다시 쏘기':'열처리하기';
+$('im').textContent=done?'배열이 돌아왔고, 이온이 실리콘 자리에 앉았다. 이제 전기를 나르는 일을 할 수 있다.':'구멍 아래에만 박혔다. 지나간 자리의 실리콘 배열이 흐트러져 있다.'}
+$('ev').oninput=$('ds').oninput=()=>{done=false;draw()};$('an').onclick=()=>{done=!done;draw()};draw()}
+</script></body></html>

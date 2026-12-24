@@ -1,169 +1,117 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>커패시터 크기 비교</title>
-<meta name="claude:search" content="부품용 커패시터와 D램 칩 안의 커패시터를 나란히 그린 설명 그림입니다. 다리 두 개 달린 원통형 부품과, 트랜지스터 옆에 세운 나노 크기 원통형 커패시터의 단면을 비교합니다. 판 두 장과 절연체라는 같은 원리가 어떻게 다른 모양이 되는지 세 단계로 보여 줍니다. 반도체, 메모리 셀, 캐패시터 개념도.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1f8);--soft:light-dark(#4a5d75,#9fb4c8);
---sky:light-dark(#4fb3e8,#14395a);--bandink:light-dark(#10223a,#e8f1f8);
---acc:#ff7a1a;--accpale:light-dark(#ffe3cc,#4a2a12);
---si:light-dark(#c9d6e3,#2a3f55);--dope:light-dark(#9fd3f0,#2f6d93);--metal:light-dark(#7d8a99,#9aa8b8);
---cap1:light-dark(#2b6cb0,#3b82c9);--cap2:light-dark(#173f6b,#1d4f80);--panel:light-dark(#eef7fd,#102236)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",Inter,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.top{background:var(--sky);color:var(--bandink)}
-.wrap{max-width:1100px;margin:0 auto}
-h1{font:800 clamp(28px,4.4vw,46px)/1.1 Outfit,"Noto Sans KR",sans-serif;margin:0 0 10px}
-h2{font:800 clamp(22px,3vw,30px)/1.2 "Noto Sans KR",sans-serif;margin:0 0 14px}
-.lead{font-size:17px;max-width:62ch;margin:0}
-figure{margin:24px 0 0}
-svg{display:block;width:100%;height:auto}
-figcaption{color:var(--soft);font-size:14px;margin-top:8px}
-.pic{background:var(--bg);border-radius:14px;padding:8px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:24px}
-.facts div{background:var(--panel);border-radius:12px;padding:18px}
-.facts b{display:block;font-size:20px;margin-bottom:4px}
-.facts b em{font-style:normal;color:var(--acc)}
-.note{color:var(--soft);font-size:14px;margin-top:20px}
-text{font-family:"Noto Sans KR",system-ui,sans-serif}
-.sitenav{display:flex;justify-content:space-between;gap:12px;padding:6px max(5vw,16px);background:var(--bg)}.sitenav span{display:flex;gap:18px}.sitenav a{color:var(--ink);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
-</style>
-<meta name="description" content="부품용 커패시터와 D램 칩 속 커패시터를 비교합니다."></head>
-<body>
-<nav class="sitenav" aria-label="문서 이동"><a href="./">목차</a><span><a href="transistor.html">← 이전</a></span></nav>
-
-<section class="band top">
-<div class="wrap">
-<h1>같은 커패시터, 크기만 수십만 배 다르다</h1>
-<p class="lead">왼쪽은 검색하면 나오는 부품용 커패시터이고, 오른쪽은 D램 칩 안에 새겨 만든 커패시터입니다. 둘 다 전기를 담는 그릇이고, 원리도 같습니다.</p>
-<figure class="pic">
-<svg viewBox="0 0 960 470" role="img" aria-label="부품용 커패시터는 높이 1~2cm의 다리 두 개 달린 원통이고, D램 커패시터는 폭 수십 나노미터의 가늘고 긴 원통으로 트랜지스터 옆에 서 있다">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>커패시터는 어떻게 칩 안에 들어갔을까</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css"></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="hat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><path d="M0 0V7" stroke="#0a0a0a" stroke-width="2"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0a0a0a"/></marker><marker id="ari" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0a0a0a"/></marker><marker id="arl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6a3df0"/></marker></defs></svg><article>
+<nav class="top"><a href="index.html">반도체</a> 4 / 6</nav>
+<h1>커패시터는 어떻게<br>칩 안에 들어갔을까</h1>
+<p class="date">2026년 12월 24일</p>
+<p>커패시터를 검색하면 다리 두 개 달린 원통이 나온다. D램 안에도 커패시터가 있다는데 크기가 수십만 배 다르다. 둘 다 전기를 담는 그릇이고 원리도 같다.</p>
+<div class="fig"><div style="overflow-x:auto" tabindex="0"><svg style="display:block;width:100%;min-width:680px;height:auto" viewBox="0 0 960 470" role="img" aria-label="부품용 커패시터는 높이 1~2cm의 다리 두 개 달린 원통이고, D램 커패시터는 폭 수십 나노미터의 가늘고 긴 원통으로 트랜지스터 옆에 서 있다">
 <defs>
-<linearGradient id="body" x1="0" x2="1"><stop offset="0" stop-color="var(--cap1)"/><stop offset="1" stop-color="var(--cap2)"/></linearGradient>
-<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker>
+
+<marker id="arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0a0a0a"/></marker>
 </defs>
 
-<!-- 왼쪽: 부품용 커패시터 -->
-<g color="var(--ink)">
-<ellipse cx="205" cy="412" rx="80" ry="10" fill="var(--si)" opacity=".6"/>
-<line x1="185" y1="280" x2="185" y2="410" stroke="var(--metal)" stroke-width="5" stroke-linecap="round"/>
-<line x1="225" y1="280" x2="225" y2="385" stroke="var(--metal)" stroke-width="5" stroke-linecap="round"/>
-<rect x="150" y="92" width="110" height="192" rx="12" fill="url(#body)"/>
-<rect x="232" y="92" width="20" height="192" fill="#d7dee6" opacity=".85"/>
-<text x="242" y="150" text-anchor="middle" font-size="20" font-weight="800" fill="#173f6b">−</text>
-<text x="242" y="210" text-anchor="middle" font-size="20" font-weight="800" fill="#173f6b">−</text>
-<ellipse cx="205" cy="92" rx="55" ry="13" fill="#b9c6d3"/>
-<path d="M180 86L230 98M180 98L230 86" stroke="#8796a6" stroke-width="2"/>
-<line x1="110" y1="80" x2="110" y2="296" stroke="currentColor" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
-<text x="98" y="192" text-anchor="end" font-size="15" font-weight="600" fill="currentColor">약 1~2cm</text>
-<text x="205" y="450" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">부품용 커패시터</text>
+
+<g color="#0a0a0a">
+<ellipse cx="205" cy="412" rx="80" ry="10" fill="#c9d3df" opacity=".6"/>
+<line x1="185" y1="280" x2="185" y2="410" stroke="#98a1ab" stroke-width="5" stroke-linecap="round"/>
+<line x1="225" y1="280" x2="225" y2="385" stroke="#98a1ab" stroke-width="5" stroke-linecap="round"/>
+<rect x="150" y="92" width="110" height="192" fill="#2b3a4d"/>
+<rect x="232" y="92" width="20" height="192" fill="#dcdcdc" opacity=".85"/>
+<text x="242" y="150" text-anchor="middle" font-size="20" font-weight="600" style="fill:#0a0a0a">−</text>
+<text x="242" y="210" text-anchor="middle" font-size="20" font-weight="600" style="fill:#0a0a0a">−</text>
+<ellipse cx="205" cy="92" rx="55" ry="13" fill="#b4b4b4"/>
+<path d="M180 86L230 98M180 98L230 86" stroke="#6e6e6e" stroke-width="2"/>
+<line x1="110" y1="80" x2="110" y2="296" stroke="#0a0a0a" stroke-width="1.5" marker-start="url(#arc)" marker-end="url(#arc)"/>
+<text x="98" y="192" text-anchor="end" font-size="15" font-weight="600" fill="#0a0a0a">약 1~2cm</text>
+<text x="205" y="450" text-anchor="middle" font-size="18" font-weight="600" fill="#0a0a0a">부품용 커패시터</text>
 </g>
 
-<!-- 가운데 화살표 -->
-<g color="var(--ink)">
-<line x1="330" y1="210" x2="515" y2="210" stroke="var(--acc)" stroke-width="3" marker-end="url(#ar)" color="var(--acc)"/>
-<text x="422" y="195" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">같은 원리</text>
-<text x="422" y="236" text-anchor="middle" font-size="14" fill="var(--soft)">칩 안에 새겨서</text>
-<text x="422" y="256" text-anchor="middle" font-size="14" fill="var(--soft)">폭은 수십만 분의 1</text>
+
+<g color="#0a0a0a">
+<line x1="330" y1="210" x2="515" y2="210" stroke="#0a0a0a" stroke-width="3" marker-end="url(#arc)" color="#0a0a0a"/>
+<text x="422" y="195" text-anchor="middle" font-size="16" font-weight="600" fill="#0a0a0a">같은 원리</text>
+<text x="422" y="236" text-anchor="middle" font-size="14" style="fill:#6e6e6e">칩 안에 새겨서</text>
+<text x="422" y="256" text-anchor="middle" font-size="14" style="fill:#6e6e6e">폭은 수십만 분의 1</text>
 </g>
 
-<!-- 오른쪽: D램 칸 하나 단면 -->
-<g color="var(--ink)">
-<rect x="560" y="330" width="380" height="80" fill="var(--si)"/>
-<text x="925" y="398" text-anchor="end" font-size="13" fill="var(--soft)">실리콘 바닥</text>
-<rect x="595" y="330" width="62" height="22" fill="var(--dope)"/>
-<rect x="713" y="330" width="62" height="22" fill="var(--dope)"/>
-<rect x="660" y="326" width="50" height="4" fill="var(--soft)"/>
-<rect x="660" y="294" width="50" height="32" rx="3" fill="var(--ink)"/>
-<text x="685" y="315" text-anchor="middle" font-size="12" font-weight="600" fill="var(--bg)">게이트</text>
 
-<rect x="616" y="246" width="20" height="84" fill="var(--metal)"/>
-<rect x="570" y="232" width="90" height="16" rx="3" fill="var(--metal)"/>
-<text x="570" y="222" font-size="13" fill="var(--soft)">데이터 선</text>
+<g color="#0a0a0a">
+<rect x="560" y="330" width="380" height="80" fill="#c9d3df"/>
+<text x="925" y="398" text-anchor="end" font-size="13" style="fill:#6e6e6e">실리콘 바닥</text>
+<rect x="595" y="330" width="62" height="22" fill="#2563eb"/>
+<rect x="713" y="330" width="62" height="22" fill="#2563eb"/>
+<rect x="660" y="326" width="50" height="4" fill="#6e6e6e"/>
+<rect x="660" y="294" width="50" height="32" fill="#0a0a0a"/>
+<text x="685" y="315" text-anchor="middle" font-size="12" font-weight="600" style="fill:#ffffff">게이트</text>
 
-<rect x="734" y="270" width="20" height="60" fill="var(--metal)"/>
+<rect x="616" y="246" width="20" height="84" fill="#98a1ab"/>
+<rect x="570" y="232" width="90" height="16" fill="#98a1ab"/>
+<text x="570" y="222" font-size="13" style="fill:#6e6e6e">데이터 선</text>
 
-<rect x="714" y="56" width="60" height="218" rx="30" fill="var(--accpale)" stroke="var(--acc)" stroke-width="4"/>
-<rect x="727" y="70" width="34" height="194" rx="17" fill="var(--bg)" stroke="var(--acc)" stroke-width="3"/>
-<g fill="var(--acc)">
+<rect x="734" y="270" width="20" height="60" fill="#98a1ab"/>
+
+<rect x="714" y="56" width="60" height="218" fill="#f2cf4a" stroke="#0a0a0a" stroke-width="4"/>
+<rect x="727" y="70" width="34" height="194" fill="#ffffff" stroke="#0a0a0a" stroke-width="3"/>
+<g fill="#2563eb">
 <circle cx="737" cy="110" r="4"/><circle cx="751" cy="130" r="4"/><circle cx="738" cy="155" r="4"/><circle cx="751" cy="180" r="4"/><circle cx="738" cy="205" r="4"/><circle cx="751" cy="228" r="4"/><circle cx="744" cy="250" r="4"/>
 </g>
 
-<line x1="714" y1="40" x2="774" y2="40" stroke="currentColor" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
-<text x="744" y="28" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">폭 수십 nm</text>
+<line x1="714" y1="40" x2="774" y2="40" stroke="#0a0a0a" stroke-width="1.5" marker-start="url(#arc)" marker-end="url(#arc)"/>
+<text x="744" y="28" text-anchor="middle" font-size="13" font-weight="600" fill="#0a0a0a">폭 수십 nm</text>
 
-<line x1="790" y1="120" x2="830" y2="120" stroke="currentColor" stroke-width="1.5"/>
-<text x="836" y="116" font-size="15" font-weight="800" fill="currentColor">커패시터</text>
-<text x="836" y="136" font-size="13" fill="var(--soft)">전기를 담는 그릇</text>
-<text x="836" y="170" font-size="13" fill="var(--soft)">● = 담긴 전자</text>
-<text x="836" y="186" font-size="13" fill="var(--soft)">차 있으면 1</text>
+<line x1="790" y1="120" x2="830" y2="120" stroke="#0a0a0a" stroke-width="1.5"/>
+<text x="836" y="116" font-size="15" font-weight="600" fill="#0a0a0a">커패시터</text>
+<text x="836" y="136" font-size="13" style="fill:#6e6e6e">전기를 담는 그릇</text>
+<text x="836" y="170" font-size="13" style="fill:#6e6e6e"><tspan style="fill:#2563eb">●</tspan> = 담긴 전자</text>
+<text x="836" y="186" font-size="13" style="fill:#6e6e6e">차 있으면 1</text>
 
-<line x1="690" y1="294" x2="690" y2="270" stroke="currentColor" stroke-width="1.5"/>
-<line x1="690" y1="270" x2="650" y2="270" stroke="currentColor" stroke-width="1.5"/>
-<text x="560" y="282" font-size="15" font-weight="800" fill="currentColor">트랜지스터</text>
-<text x="560" y="300" font-size="13" fill="var(--soft)">여닫는 문</text>
+<path d="M595 358v6H775v-6" fill="none" stroke="#0a0a0a" stroke-width="1.5"/><text x="685" y="383" text-anchor="middle" font-size="15" font-weight="600" fill="#0a0a0a">트랜지스터</text><text x="685" y="401" text-anchor="middle" font-size="13" fill="#6e6e6e">여닫는 문</text>
 
-<text x="750" y="450" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">D램 칸 하나 (단면)</text>
+<text x="750" y="450" text-anchor="middle" font-size="18" font-weight="600" fill="#0a0a0a">D램 칸 하나 (단면)</text>
 </g>
-</svg>
-<figcaption>개념도라 크기 비율은 맞추지 않았습니다. 실제 D램 커패시터는 폭이 수십 nm로 바이러스(약 100nm)보다 가늘고, 높이는 폭의 수십 배입니다.</figcaption>
-</figure>
-</div>
-</section>
-
-<section class="band">
-<div class="wrap">
-<h2>판 두 장과 절연체, 모양만 바꿔 넣는다</h2>
-<figure>
-<svg viewBox="0 0 960 280" role="img" aria-label="커패시터의 기본은 판 두 장 사이의 절연체이고, 부품은 이를 말아 통에 넣고, D램은 깊은 원통 벽에 입혀 세운다">
-<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--acc)"/></marker></defs>
+</svg></div><p class="hint">옆으로 밀면 이어진다.</p><p class="cap">개념도라 비율은 맞추지 않았다. D램 커패시터는 폭이 수십 nm로 바이러스(약 100nm)보다 가늘고, 높이는 폭의 수십 배다.</p></div>
+<h2>판 두 장과 절연체</h2>
+<p>커패시터는 판 두 장 사이에 전기가 안 통하는 절연체를 끼운 것이다. 판이 넓을수록 전기를 많이 담는다. 그래서 부품은 판을 길게 말아 통에 넣고, D램은 깊은 원통 벽에 입혀 위로 세운다. 좁은 자리에서 넓이를 버는 방법이 다를 뿐이다. 그림의 노란 부분이 절연체다.</p>
+<div class="fig"><div style="overflow-x:auto" tabindex="0"><svg style="display:block;width:100%;min-width:680px;height:auto" viewBox="0 0 960 280" role="img" aria-label="커패시터의 기본은 판 두 장 사이의 절연체이고, 부품은 이를 말아 통에 넣고, D램은 깊은 원통 벽에 입혀 세운다">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0a0a0a"/></marker></defs>
 <g>
-<rect x="110" y="50" width="14" height="140" fill="var(--metal)"/>
-<rect x="124" y="50" width="42" height="140" fill="var(--accpale)"/>
-<rect x="166" y="50" width="14" height="140" fill="var(--metal)"/>
-<text x="117" y="214" text-anchor="middle" font-size="13" fill="var(--soft)">판</text>
-<text x="145" y="214" text-anchor="middle" font-size="13" fill="var(--soft)">절연체</text>
-<text x="173" y="214" text-anchor="middle" font-size="13" fill="var(--soft)">판</text>
-<text x="145" y="250" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">기본: 판 두 장 + 절연체</text>
+<rect x="110" y="50" width="14" height="140" fill="#6b7683"/>
+<rect x="124" y="50" width="42" height="140" fill="#f2cf4a"/>
+<rect x="166" y="50" width="14" height="140" fill="#6b7683"/>
+<text x="117" y="214" text-anchor="middle" font-size="13" style="fill:#6e6e6e">판</text>
+<text x="145" y="214" text-anchor="middle" font-size="13" style="fill:#6e6e6e">절연체</text>
+<text x="173" y="214" text-anchor="middle" font-size="13" style="fill:#6e6e6e">판</text>
+<text x="145" y="250" text-anchor="middle" font-size="16" font-weight="600" style="fill:#0a0a0a">기본: 판 두 장 + 절연체</text>
 </g>
-<line x1="235" y1="120" x2="345" y2="120" stroke="var(--acc)" stroke-width="3" marker-end="url(#ar2)"/>
+<line x1="235" y1="120" x2="345" y2="120" stroke="#0a0a0a" stroke-width="3" marker-end="url(#ar2)"/>
 <g fill="none" stroke-width="7">
-<circle cx="480" cy="120" r="74" stroke="var(--metal)"/>
-<circle cx="480" cy="120" r="62" stroke="var(--accpale)"/>
-<circle cx="480" cy="120" r="50" stroke="var(--metal)"/>
-<circle cx="480" cy="120" r="38" stroke="var(--accpale)"/>
-<circle cx="480" cy="120" r="26" stroke="var(--metal)"/>
-<circle cx="480" cy="120" r="14" stroke="var(--accpale)"/>
+<circle cx="480" cy="120" r="74" stroke="#6b7683"/>
+<circle cx="480" cy="120" r="62" stroke="#f2cf4a"/>
+<circle cx="480" cy="120" r="50" stroke="#6b7683"/>
+<circle cx="480" cy="120" r="38" stroke="#f2cf4a"/>
+<circle cx="480" cy="120" r="26" stroke="#6b7683"/>
+<circle cx="480" cy="120" r="14" stroke="#f2cf4a"/>
 </g>
-<text x="480" y="232" text-anchor="middle" font-size="13" fill="var(--soft)">위에서 본 모습</text>
-<text x="480" y="250" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">부품: 길게 말아 통에 넣음</text>
-<line x1="600" y1="120" x2="710" y2="120" stroke="var(--acc)" stroke-width="3" marker-end="url(#ar2)"/>
+<text x="480" y="232" text-anchor="middle" font-size="13" style="fill:#6e6e6e">위에서 본 모습</text>
+<text x="480" y="250" text-anchor="middle" font-size="16" font-weight="600" style="fill:#0a0a0a">부품: 길게 말아 통에 넣음</text>
+<line x1="600" y1="120" x2="710" y2="120" stroke="#0a0a0a" stroke-width="3" marker-end="url(#ar2)"/>
 <g>
-<path d="M770 30V170a30 30 0 0 0 60 0V30" fill="none" stroke="var(--metal)" stroke-width="12"/>
-<path d="M782 30V170a18 18 0 0 0 36 0V30" fill="none" stroke="var(--accpale)" stroke-width="10"/>
-<path d="M792 30V170a8 8 0 0 0 16 0V30" fill="none" stroke="var(--metal)" stroke-width="8"/>
-<text x="800" y="232" text-anchor="middle" font-size="13" fill="var(--soft)">옆에서 자른 모습</text>
-<text x="800" y="250" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">D램: 깊은 원통 벽에 입힘</text>
+<path d="M770 30V170a30 30 0 0 0 60 0V30" fill="none" stroke="#6b7683" stroke-width="12"/>
+<path d="M782 30V170a18 18 0 0 0 36 0V30" fill="none" stroke="#f2cf4a" stroke-width="10"/>
+<path d="M792 30V170a8 8 0 0 0 16 0V30" fill="none" stroke="#6b7683" stroke-width="8"/>
+<text x="800" y="232" text-anchor="middle" font-size="13" style="fill:#6e6e6e">옆에서 자른 모습</text>
+<text x="800" y="250" text-anchor="middle" font-size="16" font-weight="600" style="fill:#0a0a0a">D램: 깊은 원통 벽에 입힘</text>
 </g>
-</svg>
-<figcaption>판이 넓을수록 전기를 많이 담습니다. 부품은 판을 말아서, D램은 위로 세워서 넓이를 확보합니다.</figcaption>
-</figure>
-
-<div class="facts">
-<div><b>부품 커패시터</b>몇 mm~몇 cm 크기입니다. 회로 기판에 꽂아 전기를 많이 담는 데 씁니다.</div>
-<div><b>D램 커패시터</b>폭이 <b style="display:inline;font-size:inherit;color:var(--acc)">수십 nm</b>입니다. 칩 안에 노광·식각·증착으로 새겨 만듭니다.</div>
-<div><b>담기는 양</b>D램 칸 하나에 전자 수만 개 정도입니다. 새어 나가서 약 64ms마다 다시 채웁니다.</div>
-</div>
-<p class="note">수치는 업계에서 흔히 쓰는 대략적인 값입니다.</p>
-</div>
-</section>
-
-</body>
-</html>
+</svg></div><p class="hint">옆으로 밀면 이어진다.</p></div>
+<h2>같은 원리, 다른 쓰임</h2>
+<div class="fig"><table class="t"><thead><tr><th class="d" aria-label="왼쪽은 구분, 위쪽은 종류"><i>종류</i><u>구분</u></th><th scope="col">부품 커패시터</th><th scope="col">D램 커패시터</th></tr></thead><tbody><tr><th scope="row">크기</th><td>몇 mm~몇 cm</td><td>폭 수십 nm</td></tr><tr><th scope="row">만드는 법</th><td>말아서 통에 넣는다</td><td><a href="patterning.html">노광, 식각, 증착</a>으로 새긴다</td></tr><tr><th scope="row">하는 일</th><td>기판에 꽂아 전기를 많이 담는다</td><td>0과 1을 기억한다</td></tr></tbody></table></div>
+<h2>D램은 자꾸 잊어버린다</h2>
+<p>D램 칸 하나는 <a href="transistor.html">트랜지스터</a> 하나와 커패시터 하나다. 트랜지스터가 문을 열면 전자가 드나든다. 전자가 차 있으면 1, 비어 있으면 0이다.</p>
+<p>한 칸에 담기는 전자는 수만 개 정도인데 조금씩 새어 나간다. 그래서 약 64ms마다 읽어서 다시 채운다. 숫자는 업계에서 흔히 쓰는 대략적인 값이다.</p>
+<nav class="end"><a href="transistor.html">이전 글</a><a href="yield.html">다음: 불량 칩은 그냥 버릴까</a></nav>
+</article></body></html>

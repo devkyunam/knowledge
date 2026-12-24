@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>화학 · Note.</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css"><style>ol{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--head)}li a{display:block;text-decoration:none;padding:28px 0;border-bottom:1px solid var(--line)}li b{display:block;font-size:24px;font-weight:600;letter-spacing:-.035em;line-height:1.4}li span{color:var(--dim);font-size:16px}li a:hover b{text-decoration:underline;text-decoration-thickness:2px}.sort{display:flex;align-items:center;gap:8px;margin:20px 0 0 auto;padding:10px 0;border:0;background:none;color:var(--head);font:600 16px/24px inherit;font-family:inherit;letter-spacing:-.02em;cursor:pointer}
+.sort .w{display:block;height:24px;overflow:hidden}.sort .w i{display:block;height:24px;font-style:normal;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.sort svg{width:12px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.sort.new .w i{transform:translateY(-24px)}.sort.new svg{transform:rotate(180deg)}.sort:focus-visible{outline:2px solid var(--head);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.sort .w i,.sort svg{transition:none}}
+ol{margin-top:4px}li a{display:grid;grid-template-columns:44px 1fr;align-items:baseline}li a::before{content:attr(data-n);color:var(--dim);font-size:18px;font-variant-numeric:tabular-nums}li a span{grid-column:2}</style></head>
+<body><article><nav class="top"><a href="../index.html">Note.</a></nav><h1>화학</h1><p>칩을 이해하는 데 필요한 만큼만 정리한 화학과 전기 이야기다.</p>
+<button type="button" class="sort" aria-label="글 순서, 지금 처음순"><span class="w" aria-hidden="true"><i>처음순</i><i>최신순</i></span><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 2v12M2 10l4 4 4-4"/></svg></button><ol><li data-day="2026-12-24"><a href="atom.html" data-n="1"><b>원자, 원소, 분자는 뭐가 다를까</b><span>핵과 전자, 레고, 이온, 핵반응</span></a></li><li data-day="2026-12-24"><a href="silicon.html" data-n="2"><b>실리콘은 왜 전기가 통하다 말다 할까</b><span>결합, 도핑, 정공, 열, 실리콘을 쓰는 이유</span></a></li><li data-day="2026-12-24"><a href="voltage.html" data-n="3"><b>전압을 건다는 건 무슨 뜻일까</b><span>두 지점, 건전지, 전류, 전압 바꾸기</span></a></li><li data-day="2026-12-24"><a href="static.html" data-n="4"><b>겨울에 문고리를 잡으면 왜 따끔할까</b><span>정전기, 도체와 부도체, 칩을 지키는 법</span></a></li></ol></article><script>
+{const ol=document.querySelector('ol'),b=document.querySelector('.sort'),n=l=>+l.firstChild.dataset.n,still=matchMedia('(prefers-reduced-motion:reduce)');
+b.onclick=()=>{const late=b.classList.toggle('new'),li=[...ol.children],y=new Map(li.map(l=>[l,l.getBoundingClientRect().top]));
+b.setAttribute('aria-label','글 순서, 지금 '+(late?'최신순':'처음순'));
+li.forEach(l=>l.getAnimations().forEach(a=>a.cancel()));
+li.sort((p,q)=>late?q.dataset.day.localeCompare(p.dataset.day)||n(q)-n(p):n(p)-n(q)).forEach(l=>ol.append(l));
+if(!still.matches)li.forEach((l,i)=>{const d=y.get(l)-l.getBoundingClientRect().top;if(d)l.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:480,delay:i*18,fill:'backwards',easing:'cubic-bezier(.2,.8,.2,1)'})})}}
+</script></body></html>

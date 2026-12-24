@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>불량 칩은 그냥 버릴까</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css"></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="hat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><path d="M0 0V7" stroke="#0a0a0a" stroke-width="2"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0a0a0a"/></marker><marker id="ari" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0a0a0a"/></marker><marker id="arl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6a3df0"/></marker></defs></svg><article>
+<nav class="top"><a href="index.html">반도체</a> 5 / 6</nav>
+<h1>불량 칩은<br>그냥 버릴까</h1>
+<p class="date">2026년 12월 24일</p>
+<p>회로는 몇 나노미터만 어긋나도, 먼지 하나만 앉아도 불량이 된다. 웨이퍼 한 장에서 정상 칩이 나오는 비율을 수율이라고 한다. 웨이퍼 한 장에 드는 돈은 거의 같으니, 수율이 곧 회사의 실력이고 수익이다.</p>
+<div class="fig"><div class="two"><div><svg id="wf" viewBox="0 0 300 300" style="display:block;width:100%;max-width:420px;height:auto" role="img" aria-label="칩이 놓인 웨이퍼와 결함 위치"></svg></div><div><div><div class="lab"><label for="df">결함 개수</label><output id="dfv"></output></div><input type="range" id="df" min="0" max="60" step="1" value="24"></div><div style="margin-top:12px"><div class="lab"><label for="sz">칩 크기</label><output id="szv"></output></div><input type="range" id="sz" min="0" max="2" step="1" value="1"></div><div class="ctl" style="justify-content:flex-start;gap:8px 20px"><button type="button" id="bn" aria-pressed="false">코어 하나를 끄고 팔기</button></div><div id="yr" style="margin-top:20px"></div></div></div><p class="cap">칩 하나를 코어 4개짜리로 두었다. 빨간 점이 결함이다. 회색은 정상, 노랑은 코어 하나를 끈 칩, 흰색은 버리는 칩이다. 결함 위치는 지어낸 예시다.</p></div>
+<p>같은 수의 결함이 떨어져도 칩이 크면 수율이 더 크게 떨어진다. 큰 칩 하나를 버릴 때 잃는 면적이 넓기 때문이다.</p>
+<h2>불량을 살리는 두 가지 방법</h2>
+<p><a href="capacitor.html">D램</a>은 처음부터 예비 칸을 만들어 둔다. 고장 난 칸이 나오면 예비 칸으로 바꿔 연결한다.</p>
+<p>CPU와 GPU는 고장 난 코어를 끄고 하위 모델로 판다. 칩은 한 종류로 만들고 검사 결과에 따라 등급을 나누는 것이라서 비닝(binning)이라고 부른다.</p>
+<h2>멀쩡한 코어를 끄기도 한다</h2>
+<p>하위 모델을 찾는 사람이 많으면 정상 칩의 코어도 꺼서 채운다. 고장을 내는 것이 아니라 기능을 막아 두는 것이다. 다만 끄는 부분이 너무 크면 낭비라서, 그때는 작은 칩을 따로 설계한다.</p>
+<p>예전에는 꺼 둔 코어를 사용자가 다시 켜는 일도 있었다. 요즘은 회로를 물리적으로 끊어 두는 경우가 많다.</p>
+<h2>애플은 둘을 섞어 쓴다</h2>
+<div class="fig"><table class="t"><thead><tr><th class="d" aria-label="왼쪽은 나누는 단위, 위쪽은 구분"><i>구분</i><u>나누는 단위</u></th><th scope="col">나누는 방법</th><th scope="col">예</th></tr></thead><tbody><tr><th scope="row">큰 등급</th><td>칩을 따로 설계한다</td><td>M 기본, Pro, Max</td></tr><tr><th scope="row">세부 옵션</th><td>같은 칩에서 코어를 끈다</td><td>M4 Pro 12코어와 14코어</td></tr></tbody></table></div>
+<p>광고에서는 가격대별 선택지로 보여 준다. 적힌 사양대로 작동하니 속이는 것은 아니다.</p>
+<h2>엔비디아 중국판은 이유가 다르다</h2>
+<p>성능을 일부러 낮춘다는 점은 비닝과 비슷하다. 하지만 수요나 불량 때문이 아니라 미국의 수출 규제에 맞추려고 만든 모델이다.</p>
+<div class="fig"><table class="t"><thead><tr><th class="d" aria-label="왼쪽은 모델, 위쪽은 구분"><i>구분</i><u>모델</u></th><th scope="col">낮춘 것</th></tr></thead><tbody><tr><th scope="row">A800, H800</th><td>칩끼리 주고받는 속도</td></tr><tr><th scope="row">H20</th><td>계산 성능을 크게</td></tr><tr><th scope="row">RTX 4090D</th><td>코어 수 (16,384개 → 14,592개)</td></tr></tbody></table></div>
+<p>규칙은 자주 바뀐다. 2026년 12월에 찾아본 바로는, 더 높은 성능의 H200도 건별 허가를 받으면 중국에 팔 수 있다. 다만 엔비디아는 11월에 출하를 멈췄다고 밝혔다.</p>
+<nav class="end"><a href="capacitor.html">이전 글</a><a href="fab.html">다음: 칩 공장에는 누가 있을까</a></nav>
+</article><script>
+{const $=i=>document.getElementById(i),SZ=[['작게',24],['보통',36],['크게',54]];let bin=false;
+let s0=5;const r=()=>(s0=(s0*16807)%2147483647)/2147483647,DF=[];while(DF.length<60){const x=r()*280-140,y=r()*280-140;if(x*x+y*y<138*138)DF.push([x,y])}
+window.yieldOf=(n,k,b)=>{const s=SZ[k][1],C=[],m=Math.ceil(140/s);for(let i=-m;i<m;i++)for(let j=-m;j<m;j++){const x=i*s,y=j*s;if([[0,0],[s,0],[0,s],[s,s]].every(([a,c])=>(x+a)**2+(y+c)**2<=140*140)){const bad=new Set();DF.slice(0,n).forEach(([p,q])=>{if(p>=x&&p<x+s&&q>=y&&q<y+s)bad.add((p>=x+s/2)+2*(q>=y+s/2))});C.push({x,y,s,bad,st:bad.size==0?0:bad.size==1&&b?1:2})}}return C};
+function draw(){const n=+$('df').value,k=+$('sz').value,C=yieldOf(n,k,bin),c=[0,1,2].map(t=>C.filter(z=>z.st==t).length);
+$('wf').innerHTML='<g transform="translate(150 150)"><circle r="146" fill="#e6ecf3"/>'+C.map(z=>`<rect x="${z.x+1}" y="${z.y+1}" width="${z.s-2}" height="${z.s-2}" fill="${['#93a5bb','#f2cf4a','#fff'][z.st]}"/>`+(z.st==1?[...z.bad].map(q=>`<rect x="${z.x+1+(q%2)*z.s/2}" y="${z.y+1+(q>1)*z.s/2}" width="${z.s/2-2}" height="${z.s/2-2}" fill="#fff"/>`).join(''):'')).join('')+DF.slice(0,n).map(d=>`<circle cx="${d[0]}" cy="${d[1]}" r="2.6" fill="#e0242b"/>`).join('')+'</g>';
+$('dfv').textContent=n+'개';$('szv').textContent=SZ[k][0];$('bn').setAttribute('aria-pressed',bin);
+const pct=Math.round((c[0]+c[1])/C.length*100);$('yr').innerHTML=`<div class="row cd"><span>팔 수 있는 칩</span><div class="stack"><i style="width:${c[0]/C.length*100}%;background:#93a5bb"></i><i style="width:${c[1]/C.length*100}%;background:#f2cf4a"></i></div><strong>${pct}%</strong></div><p style="margin:12px 0 0">전체 ${C.length}개 중 정상 ${c[0]}개${bin?`, 하위 모델 ${c[1]}개`:''}, 폐기 ${c[2]}개</p>`}
+$('df').oninput=$('sz').oninput=draw;$('bn').onclick=()=>{bin=!bin;draw()};draw()}
+</script></body></html>

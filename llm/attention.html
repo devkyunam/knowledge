@@ -1,152 +1,108 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>어텐션 한 바퀴</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e8f1f8);--soft:light-dark(#4a5d75,#9fb4c8);--sky:light-dark(#4fb3e8,#14395a);--panel:light-dark(#eef7fd,#102236);--box:light-dark(#d3e6f5,#24425f);--line:light-dark(#8a96a4,#7890a8);--a:light-dark(#c94f00,#ff8a35);--b:light-dark(#1769b5,#62b4f2)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
-.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.top{background:var(--sky)}
-.wrap{max-width:1000px;margin:0 auto}
-h1{font:800 clamp(28px,4.4vw,44px)/1.15 Outfit,"Noto Sans KR",sans-serif;margin:0 0 10px}
-h2{font:800 22px/1.35 "Noto Sans KR",sans-serif;margin:0 0 4px}
-p{margin:0 0 12px}.lead{font-size:17px;max-width:62ch;margin:0}
-.card{background:var(--panel);border-radius:14px;padding:clamp(16px,3vw,26px);margin-bottom:18px}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-button{font:600 16px "Noto Sans KR",sans-serif;min-height:44px;padding:8px 18px;border-radius:22px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-button:focus-visible,input:focus-visible{outline:3px solid var(--a);outline-offset:2px}
-.sent{font-size:clamp(22px,4vw,32px);font-weight:800;margin:16px 0 0}
-.ca{color:var(--a)}.cb{color:var(--b)}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
-.kk{background:var(--bg);border-radius:12px;padding:14px;border-left:6px solid var(--a)}.kk.k2{border-color:var(--b)}
-.kk b{font-size:19px}.kk strong{display:block;font-size:30px;line-height:1.3}
-input[type=range]{width:100%;height:44px;accent-color:var(--a);margin:8px 0 0}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;background:var(--bg);text-align:center}
-th,td{border:1px solid var(--line);padding:9px}
-td{font-size:18px;font-weight:600}
-.diag{position:relative;width:34%;height:62px;padding:0;background:linear-gradient(to top right,transparent calc(50% - 1px),var(--line) 50%,transparent calc(50% + 1px))}
-.diag span{position:absolute;font-size:14px}.diag .r{right:10px;top:6px}.diag .l{left:10px;bottom:6px}
-.mix{display:grid;gap:14px;margin-top:6px}
-.m{display:grid;grid-template-columns:56px minmax(0,1fr) 44px;gap:10px;align-items:center;font-weight:800}
-.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;background:var(--box)}
-.bar i{height:100%;transition:width .25s}.bar .x{background:var(--a)}.bar .y{background:var(--b)}
-.m small{grid-column:2/-1;font-weight:400;font-size:15px;margin-top:-8px}
-.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}
-.pics div{background:var(--bg);border-radius:12px;padding:12px 6px}
-.pics svg{width:100%;height:110px;transition:opacity .25s}.pics b{display:block}
-.say{font-size:19px;font-weight:800;margin:16px 0 0}
-.note{font-size:14px;color:var(--soft);margin:12px 0 0}
-#ans{min-height:3.4em;margin:14px 0 0}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+<title>LLM은 다음 단어를 어떻게 고를까</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css"></head>
+<body><article>
+<nav class="top"><a href="index.html">LLM</a> 2 / 4</nav>
+<h1>LLM은 다음 단어를<br>어떻게 고를까</h1>
+<p class="date">2026년 12월 24일</p>
+<p>"어제 버스를" 다음에는 "탔다"가 온다. 사람은 그냥 아는데, LLM은 이걸 계산으로 해낸다. 단어를 바꿔 보자.</p>
 
-h3{font:800 19px/1.4 "Noto Sans KR",sans-serif;margin:0 0 8px}html{scroll-padding-top:16px}
-.nav{margin-top:18px}.nav a{background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600;padding:9px 16px;border-radius:999px;min-height:44px}a:focus-visible,summary:focus-visible{outline:3px solid var(--a);outline-offset:2px}
-.map{list-style:none;padding:0;margin:18px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
-.map button{width:100%;height:100%;border-radius:12px;text-align:left;font-size:15px;padding:8px 12px;line-height:1.4}.map button b{display:block;color:var(--a);font-size:18px}
-.map [aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.map [aria-current] b{color:inherit}
-#view{background:var(--bg);border-radius:12px;padding:clamp(14px,2.5vw,24px)}
-#view table{margin:0 0 14px}#view th,#view td{font-size:16px}.mut{color:var(--soft);font-weight:400;font-size:14px}
-.sm td{font-size:16px;font-weight:400}
-.easy{background:var(--panel);border-radius:10px;padding:12px 14px;margin:14px 0 0}.easy b{color:var(--a);margin-right:4px}
-details{background:var(--bg);border-radius:12px;padding:12px 16px;margin:10px 0}summary{font-weight:800;cursor:pointer;min-height:28px}details[open] summary{margin-bottom:10px}#view details{background:var(--panel)}
-.pair{margin-top:22px}.kk p{margin:6px 0}.kk p b{font-size:inherit}.kk label{display:block}.q{margin-top:20px}.fb{min-height:1.7em;margin:8px 0 0}.stat{font-weight:800;font-size:18px}button:disabled{opacity:.45;cursor:default}
-@media(max-width:560px){th,td{padding:7px 4px}#view th,#view td{font-size:14px}.diag span{font-size:12px}}
-.sitenav{display:flex;justify-content:space-between;gap:12px;padding:6px max(5vw,16px);background:var(--bg)}.sitenav span{display:flex;gap:18px}.sitenav a{color:var(--ink);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
-</style><meta name="description" content="Q, K, V부터 다음 단어 고르기까지 여섯 단계를 숫자로 따라갑니다."></head><body>
-<nav class="sitenav" aria-label="문서 이동"><a href="./">목차</a><span><a href="mixing-meaning.html">← 이전</a><a href="training.html">다음 →</a></span></nav>
-<header class="band top"><div class="wrap"><h1>"어제 버스를" 다음에 올 말은?</h1>
-<p class="lead">LLM이 다음 단어 하나를 고르는 과정을 처음부터 끝까지 따라갑니다. 단어를 바꾸면 모든 숫자가 다시 계산됩니다.</p>
-<nav class="btns nav"><a href="#walk">한 바퀴 따라가기</a><a href="#layers">96층</a><a href="#two">계산은 두 가지뿐</a><a href="#mix">헷갈리는 짝</a><a href="#more">건너뛴 것들</a><a href="#quiz">확인 문제</a></nav></div></header>
-<main class="band"><div class="wrap">
+<div class="fig">
+<svg viewBox="0 0 720 270" role="img" id="hero" aria-label="마지막 단어가 앞 단어와 자신을 돌아보고 다음 단어를 고르는 그림"></svg>
+<div class="ctl"><span class="seg sa"></span><span class="seg sb"></span></div>
+<p class="cap">선이 굵을수록 많이 참고한다는 뜻이다. 아래 숫자들도 고른 단어에 맞춰 전부 다시 계산된다.</p>
+</div>
 
-<section class="card" id="walk"><h2>한 바퀴 따라가기</h2>
-<p>문장을 고르고 한 단계씩 넘겨 보세요.</p>
-<div class="btns"><span id="p1" class="btns"></span><span id="p2" class="btns"></span></div>
-<p class="sent" id="sent"></p>
-<ol class="map" id="map"></ol>
-<div id="view" aria-live="polite"></div>
-<div class="btns" style="margin-top:18px"><button id="prev" type="button">이전</button><button id="next" type="button">다음 단계</button></div>
-<p class="note">숫자와 특징 이름은 이해를 돕기 위해 작게 만든 예시입니다. 계산 순서는 실제 어텐션과 같고, 생략한 것은 아래 "건너뛴 것들"에 있습니다.</p></section>
+<p>빈칸 바로 앞의 단어가 앞을 돌아보고, 누구 말을 얼마나 들을지 정하고, 들은 내용을 섞어 다음 단어를 고른다. 이 돌아보기가 어텐션이다. 숫자는 손으로 풀 수 있게 작게 지어냈지만, 계산 순서는 진짜와 같다.</p>
 
-<section class="card" id="layers"><h2>계산은 96번, 고르기는 한 번</h2>
-<p>위의 2~5단계에 "혼자 정리하기"를 더한 한 세트가 <b>한 층</b>입니다. GPT-3는 이런 층이 96개이고, 앞 층에서 나온 벡터가 다음 층으로 들어갑니다. 딥러닝의 "딥"이 이렇게 <b>층이 깊다</b>는 뜻입니다.</p>
-<p class="sent" id="ls"></p>
-<div class="bar" style="margin-top:14px"><i class="x" id="lb" style="transition:none"></i></div>
-<div class="two" style="margin-top:14px"><div class="kk"><b class="ca">층을 지난 횟수</b><strong class="ca" id="l1"></strong></div><div class="kk k2"><b class="cb">단어를 고른 횟수</b><strong class="cb" id="l2"></strong></div></div>
-<p id="lm" aria-live="polite" style="min-height:3.4em;margin-top:12px"></p>
-<div class="btns"><button id="lgo" type="button">다음 토큰 쓰기</button><button id="lre" type="button">처음부터</button></div>
-<p style="margin-top:16px">층을 지나는 동안 고쳐지는 것은 <b>벡터(뜻)</b>입니다. 단어를 96번 고쳐 쓰는 것이 아닙니다. 층마다 숫자표가 달라서 서로 다른 것을 찾아냅니다.</p>
-<p class="easy"><b>적어 가며 생각하는 이유</b> 토큰 하나에 쓸 수 있는 층은 쉬운 문제든 어려운 문제든 똑같습니다. 그래서 어려운 문제는 중간 과정을 글로 써서 토큰을 늘려야 계산을 더 많이 할 수 있습니다.</p></section>
+<h2>"채점표가 엄청 많은 건가?"</h2>
+<p>컴퓨터는 글자로 계산을 못 하니 토큰(글 조각)마다 숫자 한 줄을 갖고 있다. 이 줄이 벡터고, 칸의 개수가 차원이다. GPT-3는 토큰 하나가 12,288칸이다. 과일인지, 탈것인지, 과거인지 같은 성질을 특징이라고 부르는데, 모두 이 숫자들에 담겨 있다.</p>
+<p>같은 "배"라도 앞말에 따라 뜻이 달라지는 것은, 앞말의 숫자가 비율대로 섞여 들어오기 때문이다.</p>
+<div class="fig"><div class="big ctl" id="bw" style="justify-content:flex-start;margin-top:0"></div><div id="bm"></div><div class="lab" style="margin-top:28px"><label for="br">앞말을 듣는 비율</label><span id="bp"></span></div><input type="range" id="br" min="0" max="100" step="10" value="60"><p class="cap" id="bc"></p></div>
+<p>칸마다 "과일" 같은 이름이 붙어 있지는 않다. 특징 하나가 여러 칸에 걸쳐 있고, 이름은 사람이 나중에 붙인다. 빨강, 초록, 파랑 세 숫자가 섞여 주황이 되는 것과 비슷하다.</p>
+<h2>"키-밸류인데 쿼리가 끼여 있네"</h2>
+<p>단어의 벡터에 숫자표 세 장을 각각 곱하면 Query, Key, Value가 나온다. Q는 "이런 정보 구해요", K는 "이런 정보 있어요", V는 실제로 건네주는 내용이다. 한 단어가 묻기도 하고 답하기도 하니까 따로 만든다.</p>
 
-<section class="card" id="two"><h2>계산은 두 가지뿐</h2>
-<p>여섯 단계가 길어 보여도, 하는 계산은 <b>곱해서 더하기</b>와 <b>100%로 바꾸기</b>가 거의 전부입니다.</p>
-<div class="two"><div class="kk"><b class="ca">곱해서 더하기</b><p>같은 번호의 칸끼리 곱하고 전부 더합니다.</p><p>[1, 3] 과 [2, 4]<br>1×2 + 3×4 = <b>14</b></p><p>Q·K·V 만들기, 점수 내기, V 섞기, 후보 비교에 씁니다. 두 벡터를 이렇게 계산하는 것을 <b>내적</b>이라고 합니다.</p></div>
-<div class="kk k2"><b class="cb">100%로 바꾸기 (소프트맥스)</b><p>점수를 움직여 보세요. 점수 차이가 조금만 나도 비율은 크게 벌어집니다.</p>
-<label>가 점수 <b id="sa"></b><input type="range" id="ra" min="-3" max="5" step="1" value="1"></label><label>나 점수 <b id="sb"></b><input type="range" id="rb" min="-3" max="5" step="1" value="2"></label>
-<div class="bar"><i class="x" id="ba"></i><i class="y" id="bb"></i></div><p id="sm" style="margin-top:8px"></p></div></div></section>
+<div class="fig" id="qkv"></div>
+<p>DB에서 키로 값을 찾는 것과 닮았다. 다만 키가 딱 맞는 것 하나를 꺼내는 게 아니라, 맞는 만큼씩 여러 개를 섞어 온다.</p>
 
-<section class="card" id="mix"><h2>헷갈리는 짝</h2>
-<div class="pair"><h3>특징 점수와 참고 비율</h3><div class="two"><div class="kk"><b class="ca">특징 점수</b><p>단어가 <b>가진 내용</b>. 시험 점수와 같습니다.</p></div><div class="kk k2"><b class="cb">참고 비율</b><p>그 단어를 <b>얼마나 들을지</b>. 중간고사 60% 같은 반영 비율입니다. 실제 이름은 어텐션 가중치입니다.</p></div></div></div>
-<div class="pair"><h3>참고 비율과 다음 단어 확률</h3><div class="two"><div class="kk"><b class="ca">참고 비율</b><p><b>이미 나온 단어</b>에 붙는 퍼센트. 4단계에서 나옵니다.</p></div><div class="kk k2"><b class="cb">다음 단어 확률</b><p><b>앞으로 올 후보</b>에 붙는 퍼센트. 마지막 6단계에서 나옵니다.</p></div></div></div>
-<div class="pair"><h3>거리와 어텐션 점수</h3><div class="two"><div class="kk"><b class="ca">거리</b><p>칸마다 <b>빼고</b> 제곱해서 더한 뒤 루트. <b>작을수록</b> 비슷합니다. 사람이 비슷한 단어를 찾을 때 따로 쓰고, 이 한 바퀴에는 나오지 않습니다.</p></div><div class="kk k2"><b class="cb">어텐션 점수</b><p>Q와 K를 칸마다 <b>곱해서</b> 더하기. <b>클수록</b> 많이 참고합니다.</p></div></div></div>
-<div class="pair"><h3>모델 가중치와 어텐션 가중치</h3><div class="two"><div class="kk"><b class="ca">모델 가중치</b><p>숫자표에 적힌 숫자. 학습할 때 정해지고 <b>고정</b>입니다. "파라미터 1,750억 개"가 이 숫자의 개수입니다.</p></div><div class="kk k2"><b class="cb">어텐션 가중치</b><p>참고 비율. 문장, 묻는 토큰, 층이 바뀔 때마다 <b>새로 계산</b>합니다.</p></div></div><p class="note">계산기의 계산 방법은 그대로여도, 누르는 숫자가 다르면 답이 달라지는 것과 같습니다.</p></div>
-<div class="pair"><h3>학습과 추론</h3><div class="two"><div class="kk"><b class="ca">학습</b><p>다음 말을 맞혀 보고 틀릴 때마다 <b>숫자표를 고치는</b> 시기입니다.</p></div><div class="kk k2"><b class="cb">추론</b><p>완성된 숫자표로 <b>읽고 쓰는</b> 시기입니다. 이 문서의 한 바퀴는 모두 추론입니다.</p></div></div></div>
-<div class="pair"><h3>숫자표와 Q, K, V</h3><div class="two"><div class="kk"><b class="ca">숫자표</b><p>학습할 때 만들어지고, 대화하는 동안에는 <b>고정</b>입니다. 모든 단어가 같은 표를 씁니다.</p></div><div class="kk k2"><b class="cb">Q, K, V</b><p>그 표에 단어 벡터를 곱해서 <b>그때그때</b> 만듭니다.</p></div></div></div>
-<div class="pair"><h3>토큰, 벡터, 차원, 특징</h3><div class="scroll"><table><thead><tr><th class="diag" aria-label="왼쪽은 용어, 위쪽은 설명"><span class="r">설명</span><span class="l">용어</span></th><th>설문지로 비유하면</th><th>LLM에서는</th></tr></thead><tbody class="sm"><tr><th>토큰</th><td>답한 사람</td><td>글 조각</td></tr><tr><th>벡터</th><td>한 사람의 답안지</td><td>숫자 한 줄</td></tr><tr><th>차원</th><td>문항 번호</td><td>숫자 칸 하나하나</td></tr><tr><th>특징</th><td>답에서 드러나는 성격</td><td>시제, 탈것 같은 성질</td></tr></tbody></table></div></div></section>
+<p>숫자표를 곱한다는 건 이런 뜻이다. 벡터의 칸마다 표의 숫자를 곱하고, 가로로 전부 더한다.</p>
+<div class="fig"><div id="mk"></div><p class="cap">표는 모든 단어가 같이 쓴다. 단어의 벡터가 다르니 결과가 달라진다. 표의 숫자는 학습할 때 정해지고 그 뒤로는 바뀌지 않는다.</p></div>
+<h2>"그 벡터들로 거리를 구하는 거네"</h2>
+<p>아니었다. 거리는 칸끼리 빼서 구하고, 작을수록 비슷한 단어다. 여기서는 Q와 K를 칸끼리 곱해서 더한다. 클수록 지금 필요한 단어다.</p>
+<div class="fig"><div class="eq">사과 [1, 2, 3]　버스 [3, 5, 9]<br>√(2² + 3² + 6²) = 7</div><p class="cap">거리 구하기. 칸이 12,288개여도 똑같이 빼고, 제곱하고, 더하고, 루트를 씌운다. 눈으로 볼 수 있는 건 3차원까지지만 계산은 몇 차원이든 된다.</p></div>
+<p>"항구에서 배를"을 생각하면 쉽다. "항구에서"와 "배를"은 비슷한 말이 아니지만, 무슨 배인지 알려면 꼭 봐야 한다. 비슷한 정도(유사도)와 지금 필요한 정도(중요도)는 다르다. 유사도는 의미 검색이나 추천에서 따로 쓰고, 글을 쓸 때 구하는 것은 중요도다.</p>
+<div class="fig"><div id="score"></div><p class="cap">점수를 퍼센트로 바꿀 때는 2.718을 점수만큼 거듭제곱한 뒤 전체 합으로 나눈다. 소프트맥스라고 부른다.</p></div>
 
-<section class="card" id="more"><h2>건너뛴 것들</h2><p>실제 LLM에는 위의 한 바퀴에 이런 것들이 더해집니다. 제목을 누르면 열립니다.</p>
-<details><summary>내가 질문하면 맨 처음 무슨 일이 일어날까?</summary><p>질문을 토큰으로 쪼개고, 모든 토큰의 Q, K, V를 <b>한꺼번에</b> 만듭니다. 층을 모두 지난 뒤 <b>마지막 토큰의 결과</b>로 답의 첫 단어를 고릅니다. 실제로는 기본 지침과 앞의 대화도 질문 앞에 붙어서 함께 처리됩니다.</p></details>
-<details><summary>단어의 순서는 어떻게 알까?</summary><p>곱해서 더하기만 하면 "개가 사람을"과 "사람이 개를"의 순서를 구별하기 어렵습니다. 그래서 <b>몇 번째 단어인지</b> 또는 얼마나 떨어져 있는지를 알려 주는 정보를 숫자에 함께 넣습니다.</p></details>
-<details><summary>비율표는 왜 여러 개일까?</summary><p>한 번에 여러 관점으로 보기 위해서입니다. 어떤 표는 시간을, 어떤 표는 주어를 찾는 식입니다. 표 하나하나를 <b>헤드</b>라고 하고, 결과를 모아서 합칩니다. 역할은 사람이 정하지 않고 학습하면서 생깁니다.</p></details>
-<details><summary>섞은 다음에는 무엇을 할까?</summary><p>섞은 결과를 원래 단어의 벡터에 <b>더합니다</b>. 그냥 "버스를"이 "어제 일 속의 버스를"이 됩니다. 이어서 단어마다 벡터를 한 번 더 가공합니다. 어텐션이 <b>다른 단어에게 듣는 시간</b>이라면, 이 단계는 <b>들은 것을 혼자 정리하는 시간</b>입니다.</p><p>듣기와 정리하기를 합친 것이 <b>한 층</b>이고, 이것을 수십 번 반복합니다. GPT-3는 96층입니다.</p></details>
-<details><summary>다음 단어도 처음부터 다시 계산할까?</summary><p>"탔다"가 나오면 이번에는 "탔다"가 Q로 묻습니다. 앞 단어들의 K와 V는 <b>저장해 둔 것</b>을 꺼내 씁니다. 이것이 <b>KV 캐시</b>입니다. 새로 만드는 것은 "탔다"의 Q, K, V뿐이고, 참고는 앞 단어 전부를 합니다.</p></details>
-<details><summary>숫자표는 어떻게 고쳐질까?</summary><p>안개 낀 산에서 내려오는 것과 비슷합니다. 전체 지형은 안 보여도 <b>발밑의 기울기</b>는 알 수 있으니, 낮은 쪽으로 한 걸음씩 갑니다.</p><p>여기서 높이는 <b>틀린 정도</b>입니다. 숫자 하나하나를 어느 쪽으로 움직이면 덜 틀리는지 계산하고, 모두 조금씩 옮깁니다. 이 방법이 <b>경사 하강법</b>입니다.</p></details>
-<details><summary>이 과정을 속이거나 건드릴 수 있을까?</summary><p><b>숫자표를 바꾸는 것</b>: 추가로 학습시키는 파인튜닝, 학습할 글에 나쁜 글을 섞는 데이터 오염이 있습니다.</p><p><b>입력을 속이는 것</b>: 읽을 글 속에 가짜 명령을 숨기는 <b>프롬프트 인젝션</b>입니다. 숫자표는 그대로입니다. LLM이 내 명령과 문서 내용을 이어진 글 하나로 읽기 때문에 생기는 문제입니다.</p></details></section>
+<h2>"지금까지 한 게 참고 비율이었어?"</h2>
+<p>그렇다. 방금 나온 퍼센트는 다음 단어의 확률이 아니다. 이미 나온 단어를 각각 얼마나 들을지 정했을 뿐이다. 이 비율이 어텐션 가중치다.</p>
+<p>이제 비율대로 V를 섞는다. 중간고사와 기말고사를 반영 비율대로 합쳐 성적을 내는 것과 같은 계산이다.</p>
+<div class="fig"><div id="mix"></div><p class="cap" id="mean"></p></div>
 
-<section class="card" id="quiz"><h2>확인 문제</h2><div id="qs"></div><p class="stat" id="qr" aria-live="polite"></p>
-<h3 style="margin-top:26px">안 보고 설명해 보기</h3><p>친구에게 말하듯 네 문장으로 설명해 보세요. 그런 다음 아래와 비교해 보세요.</p>
-<details><summary>예시 답 보기</summary><p>1. 단어를 숫자 한 줄(벡터)로 바꾼다.<br>2. 마지막 단어의 Q를 앞 단어들과 자신의 K에 맞춰 보고, 얼마나 참고할지 비율을 정한다.<br>3. 그 비율대로 V를 섞는다. 이것을 여러 층 반복한다.<br>4. 마지막에 한 번, 결과를 후보 단어들과 맞춰 보고 다음 단어를 고른다. 그 단어를 붙이고 다시 반복한다.</p></details></section>
+<p>섞은 결과는 묻던 단어의 벡터에 더해진다. 그냥 "버스를"이 "어제 일 속의 버스를"이 되는 것이다. 원래 V는 그대로 남아서 다음에 또 쓴다.</p>
+<h2>"그럼 확률 높은 특징을 뽑는 건가?"</h2>
+<p>특징은 뽑지 않고 다 쓴다. 뽑는 것은 단어다. 섞은 결과를 후보 단어들과 다시 곱하고 더해서 점수를 내고, 한 번 더 소프트맥스를 한다. 다음 단어의 확률은 여기서 처음 나온다.</p>
+<div class="fig"><div id="cand"></div><div class="ctl" style="margin-top:30px"><span class="seg sa"></span><span class="seg sb"></span></div><p class="cap">후보가 넷뿐이라 한쪽으로 심하게 쏠렸다. 실제로는 수만 개가 넘는 후보와 비교하고, 가끔은 1등이 아닌 단어를 고른다.</p></div>
+<p id="why"></p>
 
-<section class="card"><h2>같이 보면 좋은 자료</h2><div class="btns nav"><a href="how-llm-works.html">전체 그림</a><a href="mixing-meaning.html">V 섞기 자세히</a><a href="training.html">숫자표가 학습되는 모습</a></div></section>
-</div></main>
-<script>
-const $=x=>document.getElementById(x),XF=['과거·미래','탈것','먹을 것','시간을 나타냄'],VF=['과거·미래','탈것','먹을 것'];
+<h2>"계산값을 캐싱해서 같이 쓰는 건가?"</h2>
+<p>맞는데, 값 하나로 뭉쳐 두지 않고 토큰마다 K와 V를 따로 적어 둔다. 이게 KV 캐시다. "탔다"를 고른 다음 차례에는 이렇게 된다.</p>
+<div class="fig"><table class="t"><thead><tr><th class="d" aria-label="왼쪽은 토큰, 위쪽은 하는 일"><i>하는 일</i><u>토큰</u></th><th scope="col">Q</th><th scope="col">K와 V</th><th scope="col">참고</th></tr></thead><tbody><tr><th scope="row">어제</th><td>필요 없음</td><td>적어 둔 것</td><td>한다</td></tr><tr><th scope="row">버스를</th><td>필요 없음</td><td>적어 둔 것</td><td>한다</td></tr><tr><th scope="row">탔다</th><td>새로 계산</td><td>새로 계산</td><td>한다</td></tr></tbody></table><p class="cap">새로 계산하는 건 방금 나온 토큰뿐이고, 참고는 전부 한다. 내가 한참 헷갈린 부분이다.</p></div>
+<p>질문을 처음 읽을 때는 모든 토큰의 Q, K, V를 한꺼번에 만든다. 토큰마다 자기 Q로 앞을 돌아보며 뜻을 다듬고, 맨 마지막 토큰의 결과로 답의 첫 단어를 고른다.</p>
+<h2>"계산은 96번, 고르는 건 마지막에 한 번"</h2>
+<p>Q, K, V를 만들고, 비율을 구하고, 섞고, 단어마다 한 번 더 정리한다. 이 한 세트가 한 층이다. GPT-3는 96층이고, 딥러닝의 "딥"이 이 깊이를 말한다.</p>
+<p>층마다 숫자표가 달라서 찾아내는 것도 다르다. 앞 층이 고친 벡터를 다음 층이 받아 또 고친다. 96번 고치는 것은 벡터고, 단어는 다 지난 다음에 한 번 고른다.</p>
+
+<div class="fig"><p id="sent"></p><div id="ticks" aria-hidden="true"></div><div class="cnt" aria-live="polite"><span>지나온 층 <b id="n1"></b></span><span>고른 횟수 <b id="n2"></b></span><span><button class="go" id="go" type="button">토큰 하나 쓰기</button><button id="re" type="button">지우기</button></span></div></div>
+<p>쉬운 문제든 어려운 문제든 토큰 하나에 쓸 수 있는 층은 똑같다. 그래서 어려운 문제는 풀이를 길게 적게 해야 잘 푼다. 세 자리 곱셈을 할 때 올림수를 적어 두는 것과 같은 이치다.</p>
+
+<h2>가중치가 두 개라서 헷갈렸다</h2>
+<p>모델 가중치는 Q, K, V를 만들 때 곱한 숫자표다. 학습할 때 정해지고 대화 중에는 안 바뀐다. "파라미터 1,750억 개"가 이 숫자들의 개수다. 어텐션 가중치는 위에서 구한 참고 비율이다. 문장이 바뀌면 같이 바뀐다.</p>
+<p>숫자표를 만드는 때가 <a href="training.html">학습</a>, 그 표로 읽고 쓰는 때가 추론이다. 이 글은 전부 추론 이야기였다.</p>
+<p>계산에서 뺀 것도 있다. "개가 사람을"과 "사람이 개를"을 구별하려면 단어의 순서를 알려 주는 정보가 필요하다. 비율표도 한 장이 아니라 여러 장(헤드)을 만들어 서로 다른 관점으로 본다. 점수가 너무 커지지 않게 나눠 주는 과정도 있다.</p>
+
+<nav class="end"><a href="how.html">이전 글</a><a href="training.html">다음: 특징은 누가 만들었을까</a></nav>
+</article><script>
+const $=i=>document.getElementById(i),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),mul=(W,x)=>W.map(r=>dot(r,x));
 const E={'어제':[1,0,0,1],'내일':[-1,0,0,1],'버스를':[0,1,0,0],'사과를':[0,0,1,0]};
 const WQ=[[0,1,1,0],[0,1,1,0]],WK=[[0,1,1,1],[0,1,1,0]],WV=[[10,0,0,0],[0,10,0,0],[0,0,10,0]];
-const CA={'탔다':[1,1,0],'탈 것이다':[-1,1,0],'먹었다':[1,0,1],'먹을 것이다':[-1,0,1]};
-const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),mul=(W,x)=>W.map(r=>dot(r,x)),f=v=>String(+(+v).toFixed(1)).replace('-','−'),pc=v=>v<.0001?'거의 0%':(v*100).toFixed(v<.001?2:v<.1||v>.99?1:0).replace(/\.0$/,'')+'%';
+const CA={'탔다':[1,1,0],'탈 것이다':[-1,1,0],'먹었다':[1,0,1],'먹을 것이다':[-1,0,1]},VN=['과거/미래','탈것','먹을 것'];
 const soft=z=>{const e=z.map(Math.exp),s=e.reduce((a,b)=>a+b);return e.map(v=>v/s)};
-let a='어제',b='버스를',k=0;
-function calc(){const w=[a,b],q=mul(WQ,E[b]),K=w.map(x=>mul(WK,E[x])),V=w.map(x=>mul(WV,E[x])),s=K.map(x=>dot(q,x)),r=soft(s),m=V[0].map((_,i)=>r[0]*V[0][i]+r[1]*V[1][i]),n=Object.keys(CA),cs=n.map(x=>dot(m,CA[x]));return{w,q,K,V,s,r,m,n,cs,p:soft(cs)}}
-const br=v=>'['+v.map(f).join(', ')+']',col=i=>i?'cb':'ca';
-const T=(l,r,h,rows)=>`<div class="scroll"><table><thead><tr><th class="diag" aria-label="왼쪽은 ${l}, 위쪽은 ${r}"><span class="r">${r}</span><span class="l">${l}</span></th>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(([n,c,v])=>`<tr><th class="${c}">${n}</th>${v.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-const easy=t=>`<p class="easy"><b>쉽게 말하면</b> ${t}</p>`,eq=(p,q)=>p.map((v,i)=>`${f(v)}×${f(q[i])}`).join(' + ');
-const S=['벡터로 바꾸기','Q, K, V 만들기','점수 내기','참고 비율 정하기','V 섞기','다음 단어 고르기'];
-const view=[
-c=>`<p>컴퓨터는 글자를 계산할 수 없으니, 단어마다 정해진 숫자 한 줄을 꺼냅니다. 이 한 줄이 <b>벡터</b>입니다.</p>${T('단어','특징',XF,c.w.map((x,i)=>[x,col(i),E[x].map(f)]))}<p>"과거·미래" 칸은 과거면 1, 미래면 −1입니다. "어제"와 "내일"은 이 칸만 반대입니다.</p>${easy('단어마다 답안지를 한 장씩 꺼내 놓는 단계입니다.')}`,
-c=>`<p>벡터 하나에 <b>세 가지 숫자표</b>를 각각 곱해서 더하면 Q, K, V가 나옵니다. 쓰임이 달라서 따로 만듭니다.</p>${T('단어','만든 것',['Q (찾는 것)','K (이름표)','V (내용)'],c.w.map((x,i)=>[x,col(i),[i?br(c.q):'<span class="mut">이 장면에선 안 씀</span>',br(c.K[i]),br(c.V[i])]]))}<p>지금 묻는 쪽은 <b class="cb">마지막 단어 "${b}"</b>라서 이 단어의 Q만 씁니다. 답하는 쪽인 K와 V는 두 단어 것을 모두 씁니다.</p><p class="note">질문을 처음 읽을 때는 모든 토큰이 자기 Q로 앞을 돌아보며 뜻을 다듬습니다. 여기서는 다음 단어를 고르는 장면만 보여 줍니다.</p><details><summary>"${b}"의 K를 직접 계산해 보기</summary>${T('만들 칸','벡터의 칸',XF.map((x,i)=>`${x}<br>(${f(E[b][i])})`).concat('결과'),WK.map((r,i)=>['K '+(i+1)+'번','',r.map(v=>'×'+f(v)).concat(`<b>${f(c.K[1][i])}</b>`)]))}<p>괄호 안의 벡터 값에 표의 숫자를 곱하고, 가로로 전부 더하면 결과가 됩니다.</p></details>${easy('Q는 "구해요", K는 "팝니다" 글이고, V는 실제로 받는 물건입니다.')}`,
-c=>`<p>"${b}"의 Q를 각 단어의 K와 <b>같은 칸끼리 곱해서 더합니다</b>.</p><p>"${b}"의 Q = <b>${br(c.q)}</b></p>${T('단어','계산',['K','Q와 곱해서 더하기','점수'],c.w.map((x,i)=>[x,col(i),[br(c.K[i]),eq(c.q,c.K[i]),`<b>${f(c.s[i])}</b>`]]))}<p>점수가 클수록 지금 필요한 단어라는 뜻입니다. "${b}"은 묻는 쪽이면서 자기 K로 답하기도 합니다.</p>${easy('"구해요" 글과 "팝니다" 글이 얼마나 맞는지 점수를 매깁니다.')}`,
-c=>`<p>점수를 합이 <b>100%</b>가 되게 바꿉니다. 이 계산이 <b>소프트맥스</b>이고, 나온 비율이 <b>어텐션 가중치</b>입니다.</p>${T('단어','계산',['점수','키운 값','참고 비율'],c.w.map((x,i)=>[x,col(i),[f(c.s[i]),f(Math.exp(c.s[i])),`<b>${pc(c.r[i])}</b>`]]))}<div class="bar"><i class="x" style="width:${c.r[0]*100}%"></i><i class="y" style="width:${c.r[1]*100}%"></i></div><p style="margin-top:10px">"키운 값"은 약 2.7을 점수만큼 거듭제곱한 것입니다. 마이너스 점수도 플러스가 되고, 높은 점수가 더 돋보입니다. 그다음 두 값의 합으로 나눕니다.</p>${easy(`"${a}" 말은 ${pc(c.r[0])}, "${b}" 말은 ${pc(c.r[1])}만큼 듣기로 정했습니다. 아직 다음 단어의 확률은 아닙니다.`)}`,
-c=>`<p>각 단어의 V에 참고 비율을 곱한 다음, <b>세로로 더해서 한 줄</b>로 만듭니다.</p>${T('단어','특징',VF,c.w.map((x,i)=>[`${x}<br>× ${pc(c.r[i])}`,col(i),c.V[i].map(v=>`<span class="mut">${f(v)} →</span> ${f(v*c.r[i])}`)]).concat([['섞은 것','',c.m.map(v=>`<b>${f(v)}</b>`)]]))}<p>이 한 줄에 <b>${a=='어제'?'지난':'앞으로의'} 일</b>이라는 뜻과 <b>${b=='버스를'?'탈것':'먹을 것'}</b>이라는 뜻이 함께 담겼습니다. 원래 V는 그대로 남아 있어서 다음에 또 씁니다.</p>${easy('두 가지 물감을 비율대로 섞어 새로운 색 하나를 만듭니다.')}`,
-c=>{const o=c.n.map((x,i)=>[x,i]).sort((x,y)=>c.cs[y[1]]-c.cs[x[1]]);return`<p>섞은 결과를 후보 단어들과 맞춰 봅니다. 3단계와 4단계에서 한 계산을 그대로 다시 합니다.</p><p>섞은 것 = <b>${br(c.m)}</b></p>${T('후보 단어','계산',['후보의 숫자','점수','확률'],o.map(([x,i],j)=>[x,j?'':'ca',[br(CA[x]),f(c.cs[i]),`<b>${pc(c.p[i])}</b>`]]))}<p class="say">${a} ${b} <span class="ca">${o[0][0]}</span></p><p>특징 하나만 뽑지 않고 <b>전부</b> 사용했습니다. "${b=='버스를'?'탈것':'먹을 것'}"만 봤다면 과거형과 미래형을 구별하지 못했을 것입니다. 위에서 단어를 바꿔 결과가 어떻게 달라지는지 보세요.</p>${easy('가장 잘 어울리는 단어를 골라 글 뒤에 붙이고, 1단계부터 다시 시작합니다.')}<p class="note">후보가 4개뿐이라 확률이 한쪽으로 크게 쏠립니다. 실제로는 수만 개가 넘는 후보와 비교하고, 1등이 아닌 단어를 고를 때도 있습니다.</p>`}];
-function draw(){const c=calc();$('p1').innerHTML=['어제','내일'].map(x=>`<button type="button" aria-pressed="${x==a}" onclick="a='${x}';draw()">${x}</button>`).join('');$('p2').innerHTML=['버스를','사과를'].map(x=>`<button type="button" aria-pressed="${x==b}" onclick="b='${x}';draw()">${x}</button>`).join('');
-$('sent').innerHTML=`<span class="ca">${a}</span> <span class="cb">${b}</span> ___`;
-$('map').innerHTML=S.map((s,i)=>`<li><button type="button" ${i==k?'aria-current="step"':''} onclick="k=${i};draw()"><b>${i+1}</b>${s}</button></li>`).join('');
-$('view').innerHTML=`<h3>${k+1}단계. ${S[k]}</h3>`+view[k](c);$('prev').disabled=k==0;$('next').disabled=k==5}
-$('prev').onclick=()=>{k--;draw()};$('next').onclick=()=>{k++;draw()};
-function sm(){const z=[+$('ra').value,+$('rb').value],p=soft(z);$('sa').textContent=f(z[0]);$('sb').textContent=f(z[1]);$('ba').style.width=p[0]*100+'%';$('bb').style.width=p[1]*100+'%';$('sm').innerHTML=`<b class="ca">가 ${pc(p[0])}</b> · <b class="cb">나 ${pc(p[1])}</b>`}
-$('ra').oninput=$('rb').oninput=sm;
-const Q=[['"어제 버스를 ___"에서 질문(Q)을 던지는 단어는?',['어제','버스를','탔다'],1,'맨 마지막 단어의 Q로 앞을 돌아봅니다.'],['Q와 K를 곱해서 더한 뒤 100%로 바꾼 것은?',['다음 단어의 확률','두 단어의 거리','앞 단어를 참고할 비율'],2,'어텐션 가중치입니다. 다음 단어의 확률은 맨 마지막에 나옵니다.'],['참고 비율대로 섞는 것은?',['Q','K','V'],2,'Q와 K는 비율을 정하는 데 쓰고, 실제로 섞이는 내용은 V입니다.'],['"어제"를 "내일"로 바꾸면 무엇이 달라질까?',['V의 과거·미래 값','숫자표','버스를의 Q'],0,'숫자표는 고정이고 "버스를"도 그대로입니다. "내일"의 V가 미래 쪽이라 "탈 것이다"가 올라갑니다.'],['LLM과 대화하는 동안 숫자표는?',['계속 바뀐다','바뀌지 않는다'],1,'학습할 때 정해지고, 대화할 때는 그 표로 계산만 합니다.'],['96층 모델이 토큰 하나를 쓸 때, 단어는 몇 번 고를까?',['96번','1번'],1,'벡터를 96층에 걸쳐 다듬고, 단어는 마지막에 한 번만 고릅니다.'],['문장이 바뀌면 함께 바뀌는 것은?',['모델 가중치','어텐션 가중치'],1,'모델 가중치는 고정이고, 참고 비율인 어텐션 가중치는 매번 새로 계산합니다.']];
-const done={};
-$('qs').innerHTML=Q.map((q,i)=>`<div class="q"><p><b>${i+1}. ${q[0]}</b></p><div class="btns">${q[1].map((o,j)=>`<button type="button" aria-pressed="false" onclick="ans(${i},${j},this)">${o}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`).join('');
-function ans(i,j,el){const q=Q[i],box=el.closest('.q');box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==el));box.querySelector('.fb').textContent=(j==q[2]?'맞아요! ':'다시 생각해 보세요. ')+(j==q[2]?q[3]:'위의 단계를 다시 봐도 좋습니다.');done[i]=j==q[2];const n=Object.values(done).filter(Boolean).length;$('qr').textContent=n==Q.length?'모두 맞혔습니다. 한 바퀴를 이해하셨어요!':`${n} / ${Q.length}`}
-draw();sm();
-const LT=['탔다','.','<끝>'];let ln=0,ll=0,lt=null;
-function ld(){const run=lt!==null;$('ls').textContent='어제 버스를 '+LT.slice(0,ln).filter(x=>x!='<끝>').join('')+(ln<3?' ___':'');$('lb').style.width=(run?ll:ln?96:0)/96*100+'%';$('l1').textContent=(ln*96+(run?ll:0))+'번';$('l2').textContent=ln+'번';
-$('lm').textContent=run?`${ll}층: 벡터를 다듬는 중입니다. 아직 단어를 고르지 않았습니다.`:ln==0?'버튼을 눌러 보세요. 벡터가 96층을 다 지난 다음에야 단어를 하나 고릅니다.':ln==3?'"끝" 신호를 골라서 멈췄습니다. 토큰 3개를 쓰는 데 층을 288번 지났고, 고르기는 3번 했습니다.':`96층을 다 지나고 "${LT[ln-1]}"를 골랐습니다. 다음 토큰은 1층부터 다시 시작합니다.`.replace('"."를','마침표를');
-$('lgo').disabled=run||ln==3}
-$('lgo').onclick=()=>{ll=0;lt=setInterval(()=>{ll+=2;if(ll>=96){clearInterval(lt);lt=null;ln++}ld()},35);ld()};$('lre').onclick=()=>{clearInterval(lt);lt=null;ln=ll=0;ld()};ld();
+const f=v=>String(+v.toFixed(1)).replace('-','−'),pc=v=>v<.001?'0.1% 미만':(v*100).toFixed(v<.1||v>.99?1:0)+'%';
+let a='어제',b='버스를';
+const vec=(v,c)=>`<span class="v on-${c}">${v.map(x=>`<s class="${x?'x':''}">${f(x)}</s>`).join('')}</span>`;
+function draw(){
+const w=[a,b],q=mul(WQ,E[b]),K=w.map(x=>mul(WK,E[x])),V=w.map(x=>mul(WV,E[x])),s=K.map(k=>dot(q,k)),r=soft(s),m=VN.map((_,i)=>r[0]*V[0][i]+r[1]*V[1][i]);
+const n=Object.keys(CA),cs=n.map(x=>dot(m,CA[x])),p=soft(cs),o=n.map((_,i)=>i).sort((x,y)=>cs[y]-cs[x]),c=['a','b'],chip=w.map((x,i)=>`<span class="${c[i]}">${x}</span>`);
+const ans=n[o[0]],aw=[...ans].reduce((t,x)=>t+(x==' '?11:42),0),dx=360-(82+490+aw)/2;
+$('hero').innerHTML=`<g transform="translate(${dx} 0)"><path d="M316 156C306 50 138 50 128 156" fill="none" stroke="var(--a)" stroke-width="${3+r[0]*18}" stroke-linecap="butt"/><path d="M344 156C328 50 410 50 394 156" fill="none" stroke="var(--b)" stroke-width="${3+r[1]*18}" stroke-linecap="butt"/>
+<text x="222" y="54" text-anchor="middle" font-size="24" font-weight="700">${pc(r[0])}</text><text x="369" y="54" text-anchor="middle" font-size="24" font-weight="700">${pc(r[1])}</text>
+<text x="128" y="216" text-anchor="middle" font-size="46" font-weight="700" letter-spacing="-2">${a}</text><text x="345" y="216" text-anchor="middle" font-size="46" font-weight="700" letter-spacing="-2">${b}</text>
+<path d="M430 200H470M458 189L470 200L458 211" fill="none" stroke="var(--dim)" stroke-width="2"/>
+<text x="490" y="216" font-size="46" font-weight="700" letter-spacing="-2">${ans}</text><path d="M490 236h${aw}" stroke="var(--b)" stroke-width="2"/></g>`;
+document.querySelectorAll('.sa').forEach(e=>e.innerHTML=['어제','내일'].map(x=>`<button type="button" aria-pressed="${x==a}" onclick="a='${x}';draw()">${x}</button>`).join(''));
+document.querySelectorAll('.sb').forEach(e=>e.innerHTML=['버스를','사과를'].map(x=>`<button type="button" aria-pressed="${x==b}" onclick="b='${x}';draw()">${x}</button>`).join(''));
+$('qkv').innerHTML=`<table><thead><tr><th class="d" aria-label="왼쪽은 단어, 위쪽은 만든 것"><i>만든 것</i><u>단어</u></th><th>Q 찾는 것</th><th>K 이름표</th><th>V 내용</th></tr></thead><tbody>${w.map((x,i)=>`<tr><th>${chip[i]}</th><td>${i?vec(q,'b'):'<span class="slot">여기선 안 씀</span>'}</td><td>${vec(K[i],c[i])}</td><td>${vec(V[i],c[i])}</td></tr>`).join('')}</tbody></table><p class="cap">빈칸 바로 앞의 단어가 Q로 묻고, 두 단어가 모두 K로 답한다. 자기 질문에 자기도 답하는 셈이다. V의 세 칸은 차례로 과거/미래, 탈것, 먹을 것이다. 진짜 모델에는 이런 이름이 없고 칸도 훨씬 많다.</p>`;
+$('score').innerHTML=w.map((x,i)=>`<div class="row sc">${chip[i]}<span>${f(s[i])}점</span><div class="track"><i class="b${c[i]}" style="width:${r[i]*100}%"></i></div><strong>${pc(r[i])}</strong><small>Q와 K를 곱해서 더하면 ${q.map((v,j)=>`${f(v)}×${f(K[i][j])}`).join(' + ')} = ${f(s[i])}</small></div>`).join('');
+$('mix').innerHTML=VN.map((t,i)=>{const x=V[0][i]*r[0],y=V[1][i]*r[1],U=7,bar=(st,v,k)=>`<i class="b${k}" style="left:${30+(v<0?st+v:st)*U}%;width:${Math.abs(v)*U}%"></i>`;return`<div class="row mx"><span>${t}</span><div class="zero">${bar(0,x,'a')}${bar(x*y>0?x:0,y,'b')}</div><strong>${f(m[i])}</strong><small>${f(V[0][i])} × ${r[0].toFixed(2)} + ${f(V[1][i])} × ${r[1].toFixed(2)}</small></div>`}).join('');
+const bus=b=='버스를',past=a=='어제';
+$('mean').textContent=`두 단어의 내용이 한 줄로 합쳐졌다. "${past?'지난 일':'앞으로의 일'}"이면서 "${bus?'탈것':'먹을 것'}" 이야기라는 뜻이다.`;
+$('cand').innerHTML=o.map(i=>`<div class="row cd"><span>${n[i]}</span><div class="track"><i class="bb" style="width:${p[i]*100}%"></i></div><strong>${pc(p[i])}</strong><small>${m.map((v,j)=>`${f(v)} × ${CA[n[i]][j]<0?'('+f(CA[n[i]][j])+')':f(CA[n[i]][j])}`).join(' + ')} = ${f(cs[i])}점</small></div>`).join('');
+$('why').textContent=`"${bus?'탈것':'먹을 것'}" 하나만 봤으면 "${bus?'탔다':'먹었다'}"와 "${bus?'탈 것이다':'먹을 것이다'}"를 구별하지 못했을 것이다. "${past?'어제를 내일로':'내일을 어제로'}" 바꾸면 첫 칸의 부호가 뒤집히고 답도 바뀐다.`.replace(/"(어제를 내일로|내일을 어제로)"/,'$1');
+}
+const L=['탔다','.','<끝>'];let n=0,k=0,tm=null;$('ticks').innerHTML='<s></s>'.repeat(96);
+function tick(){const on=tm?k:n?96:0;[...$('ticks').children].forEach((x,i)=>x.className=i<on?'on':'');$('sent').textContent='어제 버스를'+(n?' '+L.slice(0,Math.min(n,2)).join(''):'')+(n<3?' ___':'');$('n1').textContent=(n*96+(tm?k:0))+'개';$('n2').textContent=n+'번'+(n==3?' (마지막은 끝 신호)':'');$('go').disabled=!!tm||n==3}
+$('go').onclick=()=>{k=0;tm=setInterval(()=>{k+=2;if(k>=96){clearInterval(tm);tm=null;n++}tick()},25);tick()};
+$('re').onclick=()=>{clearInterval(tm);tm=null;n=k=0;tick()};
+draw();tick();
+
+const BW=[['과수원에서',[10,0,0],'먹는 배'],['항구에서',[0,10,0],'타는 배'],['병원에서',[0,0,10],'사람의 배']];let bi=1;
+function bd(){const r=$('br').value/100,[x,V,t]=BW[bi];$('bw').innerHTML='<span class="seg">'+BW.map((z,i)=>`<button type="button" aria-pressed="${i==bi}" onclick="bi=${i};bd()">${z[0]}</button>`).join('')+'</span>';
+$('bm').innerHTML=['과일','탈것','몸'].map((n,i)=>{const p=V[i]*r,q=5*(1-r);return`<div class="row mx"><span>${n}</span><div class="stack"><i class="ba" style="width:${p*10}%"></i><i class="bb" style="width:${q*10}%"></i></div><strong>${f(p+q)}</strong><small>${V[i]} × ${r.toFixed(1)} + 5 × ${(1-r).toFixed(1)}</small></div>`}).join('');
+$('bp').textContent=Math.round(r*100)+'%';$('bc').textContent=(r==0?'앞말을 안 들으면 세 점수가 똑같아서 무슨 배인지 알 수 없다.':`${x} 배를: ${t} 쪽으로 기울었다.`)+' 회색은 앞말, 검정은 "배를"에서 온 점수다.'}
+$('br').oninput=bd;bd();
+function mk(){const v=E[b],h=['과거/미래','탈것','먹을 것','시간 말'];$('mk').innerHTML=`<table><thead><tr><th class="d" aria-label="왼쪽은 만들 칸, 위쪽은 벡터의 칸"><i>벡터의 칸</i><u>만들 칸</u></th>${h.map((x,i)=>`<th>${x}<br>${f(v[i])}</th>`).join('')}<th>결과</th></tr></thead><tbody>${WK.map((r,i)=>`<tr><th>"${b}"의 K ${i+1}번</th>${r.map(x=>`<td>× ${x}</td>`).join('')}<td class="k">${f(dot(r,v))}</td></tr>`).join('')}</tbody></table>`}
+const d0=draw;draw=()=>{d0();mk()};draw();
 </script></body></html>
